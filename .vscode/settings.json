@@ -1,0 +1,9 @@
+{
+    "diffEditor.renderSideBySide": false,
+    "files.exclude": {
+        "**/bin": true,
+        "**/obj": true,
+        "**/.build": true,
+        "**/dist": true
+    }
+}

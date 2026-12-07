@@ -1,6 +1,6 @@
 using System;
-using System.Linq;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace CycleForsakenPower
 {
@@ -16,24 +16,25 @@ namespace CycleForsakenPower
             new PowerDefinition("GP_Moder"),
             new PowerDefinition("GP_Yagluth"),
             new PowerDefinition("GP_Queen"),
-            new PowerDefinition("GP_Fader")
+            new PowerDefinition("GP_Fader"),
         };
 
         private const string DiscoveryPrefix = Plugin.PluginId + ".selectedAtStone.v1.";
 
-        internal static bool ContainsPower(string powerId) =>
-            Powers.Any(power => power.Id == powerId);
+        internal static bool ContainsPower(string powerId) => Powers.Any(power => power.Id == powerId);
 
         internal static void RememberPower(Player player, string powerId)
         {
             HashSet<string> discovered = GetDiscoveredPowers(player);
             if (discovered.Add(powerId))
-                player.m_customData[DiscoveryKey] = string.Join(";", Powers
-                    .Where(power => discovered.Contains(power.Id)).Select(power => power.Id));
+                player.m_customData[DiscoveryKey] = string.Join(
+                    ";",
+                    Powers.Where(power => discovered.Contains(power.Id)).Select(power => power.Id)
+                );
         }
 
-        private static string DiscoveryKey => DiscoveryPrefix +
-            ZNet.instance.GetWorldUID().ToString(System.Globalization.CultureInfo.InvariantCulture);
+        private static string DiscoveryKey =>
+            DiscoveryPrefix + ZNet.instance.GetWorldUID().ToString(System.Globalization.CultureInfo.InvariantCulture);
 
         private static HashSet<string> GetDiscoveredPowers(Player player)
         {
@@ -46,9 +47,9 @@ namespace CycleForsakenPower
         internal static void CyclePower(Player player)
         {
             HashSet<string> discovered = GetDiscoveredPowers(player);
-            PowerDefinition[] available = Powers.Where(power =>
-                discovered.Contains(power.Id) &&
-                ObjectDB.instance.GetStatusEffect(power.Id.GetStableHashCode()) != null).ToArray();
+            PowerDefinition[] available = Powers
+                .Where(power => discovered.Contains(power.Id) && ObjectDB.instance.GetStatusEffect(power.Id.GetStableHashCode()) != null)
+                .ToArray();
             if (available.Length == 0)
                 return;
 
@@ -65,7 +66,6 @@ namespace CycleForsakenPower
         {
             public string Id { get; }
 
-
             public PowerDefinition(string id)
             {
                 Id = id;
@@ -73,6 +73,3 @@ namespace CycleForsakenPower
         }
     }
 }
-
-
-

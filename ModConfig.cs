@@ -9,9 +9,12 @@ namespace CycleForsakenPower
 
         internal ModConfig(ConfigFile config)
         {
-            CycleKey = config.Bind("Controls", "CycleKey", new KeyboardShortcut(KeyCode.F8),
-                "Select the next power selected at sacrificial stones in the current world.");
+            CycleKey = config.Bind(
+                "Controls",
+                "CycleKey",
+                new KeyboardShortcut(KeyCode.F8),
+                "Select the next power selected at sacrificial stones in the current world."
+            );
         }
     }
 }
-

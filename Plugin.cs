@@ -16,7 +16,6 @@ namespace CycleForsakenPower
             harmony = new Harmony(PluginId);
             harmony.PatchAll(typeof(Plugin).Assembly);
             modConfig = new ModConfig(Config);
-
         }
 
         private void Update()
@@ -31,13 +30,13 @@ namespace CycleForsakenPower
 
         private static bool IsInterfaceOpen()
         {
-            return (Chat.instance && Chat.instance.HasFocus()) ||
-                Console.IsVisible() ||
-                TextInput.IsVisible() ||
-                Menu.IsVisible() ||
-                InventoryGui.IsVisible() ||
-                StoreGui.IsVisible() ||
-                (TextViewer.instance && TextViewer.instance.IsVisible());
+            return (Chat.instance && Chat.instance.HasFocus())
+                || Console.IsVisible()
+                || TextInput.IsVisible()
+                || Menu.IsVisible()
+                || InventoryGui.IsVisible()
+                || StoreGui.IsVisible()
+                || (TextViewer.instance && TextViewer.instance.IsVisible());
         }
 
         private void OnDestroy()
@@ -46,9 +45,3 @@ namespace CycleForsakenPower
         }
     }
 }
-
-
-
-
-
-
