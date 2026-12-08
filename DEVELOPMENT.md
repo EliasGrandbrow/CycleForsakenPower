@@ -8,6 +8,7 @@ Use PowerShell, a .NET SDK, an installed copy of Valheim, and BepInEx 5 for Valh
 ./format.ps1
 ./format.ps1 -Check
 ./analyze.ps1 -Check
+./check.ps1
 ./build.ps1
 ```
 
@@ -26,3 +27,7 @@ Disable the original CycleForsakenPower if installed. When upgrading a previous 
 A Harmony postfix on `ItemStand.DelayedPowerActivation` records completed trophy selections. Unlocks are stored in `Player.m_customData` per world UID and saved with the character. Switching calls `Player.SetGuardianPower`; the mod does not preserve or restore the cooldown timer.
 
 // [todo] Run the manual checks in [Testing](TESTING.md), including a remote-server session. In-game behavior has not yet been verified.
+
+## Shared tooling
+
+The local format.ps1, analyze.ps1, and check.ps1 delegate to ../scripts. Keep that folder next to the repository. Formatting uses this repository's pinned CSharpier and configuration. Analysis uses the shared diagnostics and discovers this repository's root C# projects and projects in folders ending in Checks. The check runner executes only those check projects; if none exist, it reports that no automated checks are available. Build scripts remain local to each repository.

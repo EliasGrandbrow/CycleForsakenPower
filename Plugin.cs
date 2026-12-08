@@ -42,7 +42,7 @@ namespace CycleForsakenPower
 
         private void Update()
         {
-            Player player = Player.m_localPlayer;
+            var player = Player.m_localPlayer;
             if (!player || !ZNet.instance || !ObjectDB.instance)
             {
                 return;

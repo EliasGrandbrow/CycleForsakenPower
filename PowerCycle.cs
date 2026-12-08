@@ -28,7 +28,7 @@ namespace CycleForsakenPower
 
         internal static void RememberPower(Player player, string powerId)
         {
-            HashSet<string> discovered = GetDiscoveredPowers(player);
+            var discovered = GetDiscoveredPowers(player);
             if (discovered.Add(powerId))
             {
                 player.m_customData[DiscoveryKey] = string.Join(
@@ -51,8 +51,8 @@ namespace CycleForsakenPower
 
         internal static void CyclePower(Player player)
         {
-            HashSet<string> discovered = GetDiscoveredPowers(player);
-            PowerDefinition[] available = _powers
+            var discovered = GetDiscoveredPowers(player);
+            var available = _powers
                 .Where(power => discovered.Contains(power.Id) && ObjectDB.instance.GetStatusEffect(power.Id.GetStableHashCode()) != null)
                 .ToArray();
             if (available.Length == 0)
@@ -60,9 +60,9 @@ namespace CycleForsakenPower
                 return;
             }
 
-            string current = player.GetGuardianPowerName();
-            int currentIndex = Array.FindIndex(available, power => power.Id == current);
-            string next = available[(currentIndex + 1) % available.Length].Id;
+            var current = player.GetGuardianPowerName();
+            var currentIndex = Array.FindIndex(available, power => power.Id == current);
+            var next = available[(currentIndex + 1) % available.Length].Id;
             if (next == current)
             {
                 return;

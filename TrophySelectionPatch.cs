@@ -8,13 +8,13 @@ namespace CycleForsakenPower
     {
         private static void Postfix(ItemStand __instance)
         {
-            Player player = Player.m_localPlayer;
+            var player = Player.m_localPlayer;
             if (!player || !ZNet.instance || !__instance.m_guardianPower || !__instance.HaveAttachment())
             {
                 return;
             }
 
-            string powerId = __instance.m_guardianPower.name;
+            var powerId = __instance.m_guardianPower.name;
             if (player.GetGuardianPowerName() != powerId || !PowerCycle.ContainsPower(powerId))
             {
                 return;
