@@ -5,11 +5,11 @@ using Valheim.UI;
 
 namespace CycleForsakenPower
 {
-    internal sealed class PowerWheelController
+    internal sealed class Controller
     {
         private readonly PowerSelection _powerSelection;
-        private readonly PowerIconProvider _powerIconProvider;
-        private readonly PowerRadialConfig _powerRadialConfig;
+        private readonly IconProvider _iconProvider;
+        private readonly RadialConfig _radialConfig;
         private readonly Func<bool> _isInputBlocked;
         private readonly Action<string> _logError;
         private readonly Dictionary<RadialMenuElement, PowerDefinition> _powersByElement = [];
@@ -20,19 +20,14 @@ namespace CycleForsakenPower
         private int _openFrame;
         private bool _closing;
         private Func<bool> _getConfirm;
-        private PowerWheelOrientation _powerWheelOrientation;
-        private PowerIconLayout _powerIconLayout;
+        private Orientation _orientation;
+        private IconLayout _iconLayout;
 
-        internal PowerWheelController(
-            MonoBehaviour monoBehaviour,
-            PowerIconProvider powerIconProvider,
-            Func<bool> isInputBlocked,
-            Action<string> logError
-        )
+        internal Controller(MonoBehaviour monoBehaviour, IconProvider iconProvider, Func<bool> isInputBlocked, Action<string> logError)
         {
-            _powerIconProvider = powerIconProvider;
+            _iconProvider = iconProvider;
             _powerSelection = new PowerSelection(monoBehaviour, logError);
-            _powerRadialConfig = new PowerRadialConfig(this);
+            _radialConfig = new RadialConfig(this);
             _isInputBlocked = isInputBlocked;
             _logError = logError;
         }
@@ -46,7 +41,7 @@ namespace CycleForsakenPower
 
         internal bool Owns(RadialBase radial)
         {
-            return radial && radial == _radialBase && radial.CurrentConfig == _powerRadialConfig;
+            return radial && radial == _radialBase && radial.CurrentConfig == _radialConfig;
         }
 
         internal bool IsDisplaying(RadialBase radial)
@@ -93,7 +88,7 @@ namespace CycleForsakenPower
                 return;
             }
 
-            if (!PowerWheelAccess.EnsureRadialData(Hud.instance))
+            if (!RadialAccess.EnsureRadialData(Hud.instance))
             {
                 _logError("Power wheel cannot open: native radial settings are unavailable.");
                 return;
@@ -115,9 +110,9 @@ namespace CycleForsakenPower
                 if (Owns(_radialBase))
                 {
                     ZInput.SetMousePosition(_radialBase.InfoPosition);
-                    PowerWheelAccess.Deselect.Invoke(_radialBase, null);
+                    RadialAccess.Deselect.Invoke(_radialBase, null);
                     UpdateCenter(_radialBase);
-                    _powerWheelOrientation.KeepIconsUpright();
+                    _orientation.KeepIconsUpright();
                 }
             }
             catch (Exception exception)
@@ -140,28 +135,26 @@ namespace CycleForsakenPower
 
             radial.OnInteractionDelay = PlayerController.SetTakeInputDelay;
             radial.ShouldAnimateIn = true;
-            radial.Open(_powerRadialConfig);
+            radial.Open(_radialConfig);
             return true;
         }
 
         internal void Construct(RadialBase radial)
         {
             RestoreOrientation();
-            _powerWheelOrientation = new PowerWheelOrientation(radial, _powerIconProvider.UseOriginalSize ? 0.6f : 1f);
-            _powerIconLayout = new PowerIconLayout();
+            _orientation = new Orientation(radial, _iconProvider.UseOriginalSize ? 0.6f : 1f);
+            _iconLayout = new IconLayout();
             _powersByElement.Clear();
             var elements = new List<RadialMenuElement>();
             foreach (var power in PowerCatalog.Powers)
             {
                 var unlocked = PowerCatalog.IsUnlocked(_player, power.Id) && power.StatusEffect;
                 var emoteElement = UnityEngine.Object.Instantiate(RadialData.SO.EmoteElement);
-                _powerWheelOrientation.TrackIcon(emoteElement.Icon.transform);
-                emoteElement.Init(
-                    new EmoteDataMapping { Emote = Emotes.Count, Sprite = unlocked ? _powerIconProvider.GetIcon(power) : null }
-                );
+                _orientation.TrackIcon(emoteElement.Icon.transform);
+                emoteElement.Init(new EmoteDataMapping { Emote = Emotes.Count, Sprite = unlocked ? _iconProvider.GetIcon(power) : null });
                 if (unlocked)
                 {
-                    _powerIconLayout.Apply(emoteElement.Icon, _powerIconProvider.UseOriginalSize, _powerWheelOrientation.Scale);
+                    _iconLayout.Apply(emoteElement.Icon, _iconProvider.UseOriginalSize, _orientation.Scale);
                     _powersByElement.Add(emoteElement, power);
                 }
 
@@ -173,8 +166,8 @@ namespace CycleForsakenPower
             radial.SetXYControls();
             var nativeMouseDirection = radial.GetMouseDirection;
             var nativeControllerDirection = radial.GetControllerDirection;
-            radial.GetMouseDirection = () => PowerWheelOrientation.ToNativeDirection(nativeMouseDirection());
-            radial.GetControllerDirection = () => PowerWheelOrientation.ToNativeDirection(nativeControllerDirection());
+            radial.GetMouseDirection = () => Orientation.ToNativeDirection(nativeMouseDirection());
+            radial.GetControllerDirection = () => Orientation.ToNativeDirection(nativeControllerDirection());
             radial.SetItemInteractionControls();
             var nativeClose = radial.GetClose;
             _getConfirm = radial.GetConfirm;
@@ -218,19 +211,19 @@ namespace CycleForsakenPower
 
             if (IsPointerInCenter(radial))
             {
-                PowerWheelAccess.Deselect.Invoke(radial, null);
+                RadialAccess.Deselect.Invoke(radial, null);
             }
             else
             {
-                PowerWheelAccess.UpdateSelection.Invoke(radial, null);
+                RadialAccess.UpdateSelection.Invoke(radial, null);
                 if (radial.Selected && !_powersByElement.ContainsKey(radial.Selected))
                 {
-                    PowerWheelAccess.Deselect.Invoke(radial, null);
+                    RadialAccess.Deselect.Invoke(radial, null);
                 }
             }
 
             UpdateCenter(radial);
-            _powerWheelOrientation.KeepIconsUpright();
+            _orientation.KeepIconsUpright();
             if (Time.frameCount > _openFrame && _getConfirm())
             {
                 Confirm(radial);
@@ -249,7 +242,7 @@ namespace CycleForsakenPower
                 {
                     if (_radialBase && (IsDisplaying(_radialBase) || IsOpening))
                     {
-                        PowerWheelAccess.Close.Invoke(_radialBase, [true]);
+                        RadialAccess.Close.Invoke(_radialBase, [true]);
                     }
                 }
                 finally
@@ -333,7 +326,7 @@ namespace CycleForsakenPower
                 return false;
             }
 
-            var rectTransform = PowerWheelAccess.ElementInfo(radial).InfoTransform;
+            var rectTransform = RadialAccess.ElementInfo(radial).InfoTransform;
             var radiusPixels = rectTransform.TransformVector(Vector3.right * rectTransform.rect.width * 0.5f).magnitude;
             return ((Vector2)ZInput.pointerPosition - radial.InfoPosition).sqrMagnitude <= radiusPixels * radiusPixels;
         }
@@ -386,10 +379,10 @@ namespace CycleForsakenPower
 
         private void RestoreOrientation()
         {
-            _powerIconLayout?.Dispose();
-            _powerIconLayout = null;
-            _powerWheelOrientation?.Dispose();
-            _powerWheelOrientation = null;
+            _iconLayout?.Dispose();
+            _iconLayout = null;
+            _orientation?.Dispose();
+            _orientation = null;
         }
 
         private void UpdateCenter(RadialBase radial)
@@ -398,9 +391,9 @@ namespace CycleForsakenPower
                 radial.Selected && _powersByElement.TryGetValue(radial.Selected, out var hoveredPower)
                     ? hoveredPower
                     : PowerCatalog.GetPower(_player.GetGuardianPowerName());
-            var image = PowerWheelAccess.CenterIcon(PowerWheelAccess.ElementInfo(radial));
-            image.sprite = power == null ? null : _powerIconProvider.GetIcon(power);
-            _powerIconLayout.Apply(image, _powerIconProvider.UseOriginalSize, _powerWheelOrientation.Scale, 1.5f);
+            var image = RadialAccess.CenterIcon(RadialAccess.ElementInfo(radial));
+            image.sprite = power == null ? null : _iconProvider.GetIcon(power);
+            _iconLayout.Apply(image, _iconProvider.UseOriginalSize, _orientation.Scale, 1.5f);
             image.gameObject.SetActive(image.sprite);
         }
     }

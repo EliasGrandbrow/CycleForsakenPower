@@ -7,15 +7,15 @@ using UnityEngine.UI;
 
 namespace CycleForsakenPower
 {
-    internal sealed class PowerWheelInput
+    internal sealed class InputHandler
     {
         private readonly ModConfig _modConfig;
-        private readonly PowerWheelController _powerWheelController;
+        private readonly Controller _controller;
 
-        internal PowerWheelInput(ModConfig modConfig, PowerWheelController powerWheelController)
+        internal InputHandler(ModConfig modConfig, Controller controller)
         {
             _modConfig = modConfig;
-            _powerWheelController = powerWheelController;
+            _controller = controller;
         }
 
         internal void Update()
@@ -33,7 +33,7 @@ namespace CycleForsakenPower
                 && shortcut.Modifiers.All(modifier => UnityInput.Current.GetKey(modifier))
             )
             {
-                _powerWheelController.Toggle();
+                _controller.Toggle();
             }
         }
 

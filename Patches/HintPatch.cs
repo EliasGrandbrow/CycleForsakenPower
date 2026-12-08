@@ -4,14 +4,14 @@ using Valheim.UI;
 namespace CycleForsakenPower
 {
     [HarmonyPatch(typeof(KeyHintsRadial), nameof(KeyHintsRadial.UpdateRadialHints))]
-    internal static class PowerWheelHintPatch
+    internal static class HintPatch
     {
         private static void Postfix(KeyHintsRadial __instance, RadialBase radial)
         {
-            var powerWheelController = Plugin.Runtime?.PowerWheelController;
-            if (powerWheelController?.IsDisplaying(radial) == true)
+            var controller = Plugin.Runtime?.Controller;
+            if (controller?.IsDisplaying(radial) == true)
             {
-                powerWheelController.HideHints(__instance);
+                controller.HideHints(__instance);
             }
         }
     }

@@ -4,12 +4,12 @@ using Valheim.UI;
 namespace CycleForsakenPower
 {
     [HarmonyPatch(typeof(RadialBase), "get_InRadialBlockingPlaceMode")]
-    internal static class PowerWheelPlaceModePatch
+    internal static class PlaceModePatch
     {
         private static bool Prefix(RadialBase __instance, ref bool __result)
         {
-            var powerWheelController = Plugin.Runtime?.PowerWheelController;
-            if (powerWheelController == null || (!powerWheelController.IsOpeningFor(__instance) && !powerWheelController.Owns(__instance)))
+            var controller = Plugin.Runtime?.Controller;
+            if (controller == null || (!controller.IsOpeningFor(__instance) && !controller.Owns(__instance)))
             {
                 return true;
             }

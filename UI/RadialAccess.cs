@@ -5,7 +5,7 @@ using Valheim.UI;
 
 namespace CycleForsakenPower
 {
-    internal static class PowerWheelAccess
+    internal static class RadialAccess
     {
         internal static readonly AccessTools.FieldRef<RadialBase, int> MaxElements = AccessTools.FieldRefAccess<RadialBase, int>(
             "<MaxElementsPerLayer>k__BackingField"

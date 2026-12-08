@@ -11,14 +11,14 @@ namespace CycleForsakenPower
 
         private Harmony _harmony;
 
-        internal static PowerWheelRuntime Runtime { get; private set; }
+        internal static Runtime Runtime { get; private set; }
 
         private void Awake()
         {
             try
             {
                 var modConfig = new ModConfig(Config);
-                Runtime = new PowerWheelRuntime(this, modConfig, Logger);
+                Runtime = new Runtime(this, modConfig, Logger);
                 _harmony = new Harmony(PluginId);
                 _harmony.PatchAll(typeof(Plugin).Assembly);
                 _ = new Terminal.ConsoleCommand("forsakenpowerwheel", "reload - reload settings from disk", ReloadSettings);
@@ -76,12 +76,12 @@ namespace CycleForsakenPower
 
         private void Cleanup()
         {
-            var powerWheelRuntime = Runtime;
+            var runtime = Runtime;
             Runtime = null;
             enabled = false;
             try
             {
-                powerWheelRuntime?.Dispose();
+                runtime?.Dispose();
             }
             catch (Exception exception)
             {

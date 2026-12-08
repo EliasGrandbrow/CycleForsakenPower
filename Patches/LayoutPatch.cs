@@ -4,17 +4,17 @@ using Valheim.UI;
 namespace CycleForsakenPower
 {
     [HarmonyPatch(typeof(RadialBase), "SetElementsPerLayer")]
-    internal static class PowerWheelLayoutPatch
+    internal static class LayoutPatch
     {
         private static bool Prefix(RadialBase __instance)
         {
-            if (Plugin.Runtime?.PowerWheelController.Owns(__instance) != true)
+            if (Plugin.Runtime?.Controller.Owns(__instance) != true)
             {
                 return true;
             }
 
-            PowerWheelAccess.MaxElements(__instance) = PowerCatalog.Powers.Count;
-            PowerWheelAccess.UpdateSegmentInfo.Invoke(__instance, null);
+            RadialAccess.MaxElements(__instance) = PowerCatalog.Powers.Count;
+            RadialAccess.UpdateSegmentInfo.Invoke(__instance, null);
             return false;
         }
     }

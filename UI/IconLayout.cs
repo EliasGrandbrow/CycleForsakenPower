@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace CycleForsakenPower
 {
-    internal sealed class PowerIconLayout : IDisposable
+    internal sealed class IconLayout : IDisposable
     {
         private readonly Dictionary<RectTransform, Vector2> _originalSizes = [];
 

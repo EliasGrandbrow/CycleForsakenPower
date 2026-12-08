@@ -5,13 +5,13 @@ using UnityEngine;
 
 namespace CycleForsakenPower
 {
-    internal sealed class PowerIconProvider : IDisposable
+    internal sealed class IconProvider : IDisposable
     {
         private readonly ModConfig _modConfig;
         private readonly Dictionary<string, Sprite> _sprites = [];
         private readonly Action<string> _logError;
 
-        internal PowerIconProvider(ModConfig modConfig, Action<string> logError)
+        internal IconProvider(ModConfig modConfig, Action<string> logError)
         {
             _modConfig = modConfig;
             _logError = logError;
@@ -31,7 +31,7 @@ namespace CycleForsakenPower
             Texture2D texture = null;
             try
             {
-                using var stream = typeof(PowerIconProvider).Assembly.GetManifestResourceStream(name);
+                using var stream = typeof(IconProvider).Assembly.GetManifestResourceStream(name);
                 if (stream == null)
                 {
                     throw new InvalidOperationException("Missing embedded icon: " + name);

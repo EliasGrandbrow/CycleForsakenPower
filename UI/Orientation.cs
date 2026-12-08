@@ -5,7 +5,7 @@ using Valheim.UI;
 
 namespace CycleForsakenPower
 {
-    internal sealed class PowerWheelOrientation : IDisposable
+    internal sealed class Orientation : IDisposable
     {
         private readonly Transform _wheelTransform;
         private readonly Quaternion _originalWheelRotation;
@@ -14,14 +14,14 @@ namespace CycleForsakenPower
         private readonly Quaternion _originalCenterRotation;
         private readonly Dictionary<Transform, Quaternion> _iconRotations = [];
 
-        internal PowerWheelOrientation(RadialBase radial, float scale)
+        internal Orientation(RadialBase radial, float scale)
         {
             _wheelTransform = radial.transform;
             _originalWheelRotation = _wheelTransform.localRotation;
             _originalWheelScale = _wheelTransform.localScale;
             Scale = float.IsNaN(scale) || float.IsInfinity(scale) ? 1f : Mathf.Clamp(scale, 0.25f, 1.5f);
             _wheelTransform.localScale = _originalWheelScale * Scale;
-            _centerIconTransform = PowerWheelAccess.CenterIcon(PowerWheelAccess.ElementInfo(radial)).transform;
+            _centerIconTransform = RadialAccess.CenterIcon(RadialAccess.ElementInfo(radial)).transform;
             _originalCenterRotation = _centerIconTransform.localRotation;
             TrackIcon(_centerIconTransform);
             _wheelTransform.localRotation = _originalWheelRotation * Quaternion.Euler(0f, 0f, -StartAngleDegrees);
