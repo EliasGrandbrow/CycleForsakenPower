@@ -2,7 +2,7 @@
 
 Use a disposable character and two test worlds, A and B. Close the console before pressing F8. Record the game/mod build and results when repeating this regression plan.
 
-The user reported that all checks in this manual plan passed on 2026-12-09. Multiplayer remains outside this completed pass.
+The user reported that all checks in this manual plan passed on 2026-12-09. A shared world with other players has not been tested; see the pending multiplayer check below.
 
 ## Setup
 
@@ -67,4 +67,16 @@ spawn TrophyDragonQueen 1
 2. With a hammer equipped, select/cancel without placing or destroying anything or changing the selected building piece. Power selection must not attack or activate the buff.
 3. Test F8 while holding W, W+D and Shift+W. Change `Controls.CycleKey`, reload, and confirm the new shortcut replaces F8. Required modifiers must be respected while extra movement keys remain allowed. An empty shortcut must do nothing. Restart and verify configuration persists.
 
-Inspect `BepInEx/LogOutput.log` for plugin, Harmony, artwork-loading and radial-menu errors. Multiplayer and dedicated boss-death-event testing are outside this manual pass.
+Inspect `BepInEx/LogOutput.log` for plugin, Harmony, artwork-loading and radial-menu errors. The multiplayer check below remains pending. Dedicated boss-death-event testing is outside this manual pass.
+
+## Pending: shared world with other players
+
+This scenario has not been verified. Use two clients in the same world: only player A installs Forsaken Power Wheel; player B runs without it. Record whether the world is hosted by a player or a dedicated server.
+
+1. A claims two powers at the stones. Position B nearby with a clear view of A.
+2. A opens F8 and selects a different power. B must see the normal burst/visual effects of power selection at A's position. A's power must change after the native delay, without activating the ability or independently resetting its cooldown. B's selected power must remain unchanged.
+3. Repeat in both directions. Neither client nor the server should report missing-prefab/RPC errors, disconnect, leave persistent effect objects, or disrupt movement and other interactions. B must not need the mod to observe the effect.
+4. A opens and cancels the wheel, then selects the already current power. Neither action should produce a selection burst for B or change either player's power.
+5. Activate A's newly selected ability using the normal game control and verify its ordinary shared effects and cooldown, without duplicate activation caused by the preceding switch.
+
+The local use of native effects is not proof that their visibility is synchronized to another client. Do not mark this scenario passed until both players have observed the results in game.
