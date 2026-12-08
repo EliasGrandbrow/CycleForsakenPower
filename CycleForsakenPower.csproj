@@ -3,8 +3,14 @@
         <TargetFramework>netstandard2.1</TargetFramework>
         <LangVersion>latest</LangVersion>
         <ImplicitUsings>disable</ImplicitUsings>
-        <DefaultItemExcludes>$(DefaultItemExcludes);.build/**;dist/**</DefaultItemExcludes>
+        <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     </PropertyGroup>
     <Import Project="GameReferences.props" />
+    <ItemGroup>
+        <Compile Include="*.cs" />
+        <Compile Include="Powers/**/*.cs" />
+        <Compile Include="UI/**/*.cs" />
+        <Compile Include="Patches/**/*.cs" />
+    </ItemGroup>
 </Project>
