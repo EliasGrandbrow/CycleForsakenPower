@@ -9,7 +9,7 @@ namespace CycleForsakenPower
     {
         private readonly Dictionary<RectTransform, Vector2> _originalSizes = [];
 
-        internal void Apply(Image image, bool useOriginalSize)
+        internal void Apply(Image image, bool useOriginalSize, float wheelScale)
         {
             image.preserveAspect = true;
             var rectTransform = image.rectTransform;
@@ -18,15 +18,16 @@ namespace CycleForsakenPower
                 _originalSizes.Add(rectTransform, rectTransform.sizeDelta);
             }
             rectTransform.sizeDelta = _originalSizes[rectTransform];
-            if (!useOriginalSize || !image.sprite)
+            var size = rectTransform.rect.size;
+            if (useOriginalSize && image.sprite)
             {
-                return;
+                var nativeSize = image.sprite.rect.size;
+                var fit = Mathf.Min(1f, Mathf.Min(size.x / nativeSize.x, size.y / nativeSize.y));
+                size = nativeSize * fit;
             }
-            var size = image.sprite.rect.size;
-            var available = rectTransform.rect.size;
-            var scale = Mathf.Min(1f, Mathf.Min(available.x / size.x, available.y / size.y));
-            rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x * scale);
-            rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y * scale);
+            // Counteract root scaling for artwork only; sector geometry and center hit area still follow the wheel.
+            rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x / wheelScale);
+            rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y / wheelScale);
         }
 
         public void Dispose()

@@ -19,8 +19,8 @@ namespace CycleForsakenPower
             _wheelTransform = radial.transform;
             _originalWheelRotation = _wheelTransform.localRotation;
             _originalWheelScale = _wheelTransform.localScale;
-            _wheelTransform.localScale =
-                _originalWheelScale * (float.IsNaN(scale) || float.IsInfinity(scale) ? 1f : Mathf.Clamp(scale, 0.25f, 1.5f));
+            Scale = float.IsNaN(scale) || float.IsInfinity(scale) ? 1f : Mathf.Clamp(scale, 0.25f, 1.5f);
+            _wheelTransform.localScale = _originalWheelScale * Scale;
             _centerIconTransform = PowerWheelAccess.CenterIcon(PowerWheelAccess.ElementInfo(radial)).transform;
             _originalCenterRotation = _centerIconTransform.localRotation;
             TrackIcon(_centerIconTransform);
@@ -28,6 +28,8 @@ namespace CycleForsakenPower
         }
 
         private static float StartAngleDegrees => 180f - (3f * (360f / PowerCatalog.Powers.Count));
+
+        internal float Scale { get; }
 
         internal static Vector2 ToNativeDirection(Vector2 direction)
         {

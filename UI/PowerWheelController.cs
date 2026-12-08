@@ -164,7 +164,7 @@ namespace CycleForsakenPower
                 );
                 if (unlocked)
                 {
-                    _powerIconLayout.Apply(emoteElement.Icon, _powerIconProvider.UseOriginalSize);
+                    _powerIconLayout.Apply(emoteElement.Icon, _powerIconProvider.UseOriginalSize, _powerWheelOrientation.Scale);
                     _powersByElement.Add(emoteElement, power);
                 }
 
@@ -403,7 +403,7 @@ namespace CycleForsakenPower
                     : PowerCatalog.GetPower(_player.GetGuardianPowerName());
             var image = PowerWheelAccess.CenterIcon(PowerWheelAccess.ElementInfo(radial));
             image.sprite = power == null ? null : _powerIconProvider.GetIcon(power);
-            _powerIconLayout.Apply(image, _powerIconProvider.UseOriginalSize);
+            _powerIconLayout.Apply(image, _powerIconProvider.UseOriginalSize, _powerWheelOrientation.Scale);
             image.gameObject.SetActive(image.sprite);
         }
     }

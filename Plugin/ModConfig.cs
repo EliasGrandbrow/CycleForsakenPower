@@ -17,7 +17,7 @@ namespace CycleForsakenPower
                 "WheelScale",
                 1f,
                 new ConfigDescription(
-                    "Uniform wheel scale, including icons, sectors and center. 1 is the original size. Applies on next opening.",
+                    "Wheel geometry scale; icon screen sizes stay unchanged. 1 is the original wheel size. Applies on next opening.",
                     new AcceptableValueRange<float>(0.25f, 1.5f)
                 )
             );
