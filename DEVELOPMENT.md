@@ -44,3 +44,5 @@ See [Testing](TESTING.md) for the manual test plan and excluded scenarios. Prior
 ## Shared tooling
 
 The local format.ps1 and analyze.ps1 delegate to ../scripts. Keep that folder next to the repository. Formatting uses the CSharpier version pinned in ../scripts/.config/dotnet-tools.json and this repository's formatting configuration. Analysis uses the shared diagnostics and discovers this repository's root C# projects and projects in folders ending in Checks. Build scripts remain local to each repository.
+
+The native RadialBase.Awake deactivates its object. Toggle activates the object before calling Open so first-use Awake cannot undo Open's activation. Native element reparenting preserves world rotation; power elements reset local rotation after ConstructRadial to avoid inherited compensation under the rotated wheel root. Verify F8 before ever opening T in a fresh session, even sector geometry after T, repeated opens, and native T after closing our wheel.

@@ -102,6 +102,8 @@ namespace CycleForsakenPower
             try
             {
                 // Enter through the game's root config so input, state, and death cleanup are initialized normally.
+                // Awake deactivates the native wheel on its first activation; finish that before Open sets its state.
+                _radialBase.gameObject.SetActive(true);
                 _radialBase.CanOpen = true;
                 _radialBase.Open(Hud.instance.m_config);
                 if (Owns(_radialBase))
@@ -190,6 +192,8 @@ namespace CycleForsakenPower
             radial.ConstructRadial(elements);
             for (var index = 0; index < elements.Count; index++)
             {
+                // Native reparenting preserves world rotation; discard it under our rotated wheel root.
+                elements[index].transform.localRotation = Quaternion.identity;
                 var angleRadians = index * (2f * Mathf.PI / elements.Count);
                 elements[index].LocalPosition =
                     new Vector2(Mathf.Sin(angleRadians), Mathf.Cos(angleRadians)) * RadialData.SO.ElementsDistance;
