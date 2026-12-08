@@ -9,14 +9,14 @@ namespace CycleForsakenPower
     {
         public const string PluginId = "zortnag.cycleforsakenpower";
 
-        private ModConfig modConfig;
-        private Harmony harmony;
+        private ModConfig _modConfig;
+        private Harmony _harmony;
 
         private void Awake()
         {
-            harmony = new Harmony(PluginId);
-            harmony.PatchAll(typeof(Plugin).Assembly);
-            modConfig = new ModConfig(Config);
+            _harmony = new Harmony(PluginId);
+            _harmony.PatchAll(typeof(Plugin).Assembly);
+            _modConfig = new ModConfig(Config);
             _ = new Terminal.ConsoleCommand("cycleforsakenpower", "reload - reload settings from disk", ReloadSettings);
         }
 
@@ -44,10 +44,14 @@ namespace CycleForsakenPower
         {
             Player player = Player.m_localPlayer;
             if (!player || !ZNet.instance || !ObjectDB.instance)
+            {
                 return;
+            }
 
-            if (modConfig.CycleKey.Value.IsDown() && !IsInterfaceOpen())
+            if (_modConfig.CycleKey.Value.IsDown() && !IsInterfaceOpen())
+            {
                 PowerCycle.CyclePower(player);
+            }
         }
 
         private static bool IsInterfaceOpen()
@@ -63,7 +67,7 @@ namespace CycleForsakenPower
 
         private void OnDestroy()
         {
-            harmony?.UnpatchSelf();
+            _harmony?.UnpatchSelf();
         }
     }
 }
