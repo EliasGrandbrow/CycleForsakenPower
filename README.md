@@ -36,11 +36,9 @@ Save your changes, then run `forsakenpowerwheel reload` in the game console to a
 
 Set `IconPack` to `Rendered` for trophy model images or `Original` for the game's standard trophy icons.
 
-## Compatibility
-
-Forsaken Power Wheel is a client-side mod: install it on your client only. No server installation is required, and other players do not need the mod.
-
 ## Installation
+
+Client-side only: no installation needed on the server or other players' clients.
 
 - **Manual installation.** Install BepInEx 5 for Valheim, create a `ForsakenPowerWheel` folder under `BepInEx/plugins`, and copy `ForsakenPowerWheel.dll` into it.
 - **Mod manager.** Follow your mod manager's installation instructions.
