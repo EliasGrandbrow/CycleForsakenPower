@@ -5,6 +5,7 @@
         <ImplicitUsings>disable</ImplicitUsings>
         <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <AssemblyName>ForsakenPowerWheel</AssemblyName>
     </PropertyGroup>
     <Import Project="GameReferences.props" />
     <ItemGroup>

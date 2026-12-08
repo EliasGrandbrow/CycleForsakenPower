@@ -11,7 +11,7 @@ Use PowerShell, a .NET SDK, an installed copy of Valheim, and BepInEx 5 for Valh
 ./build.ps1
 ```
 
-The formatter restores the pinned CSharpier tool on first use. The analyzer uses CycleForsakenPower.csproj and GameReferences.props to check SDK code-style diagnostics. Run ./analyze.ps1 without -Check to apply supported fixes. The existing build.ps1 remains the packaging build. The build writes `dist/CycleForsakenPower.dll`. Copy it to `BepInEx/plugins/CycleForsakenPower/` in the active client profile.
+The formatter restores the pinned CSharpier tool on first use. The analyzer uses ForsakenPowerWheel.csproj and GameReferences.props to check SDK code-style diagnostics. Run ./analyze.ps1 without -Check to apply supported fixes. The existing build.ps1 remains the packaging build. The build writes `dist/ForsakenPowerWheel.dll`. Copy it to `BepInEx/plugins/ForsakenPowerWheel/` in the active client profile.
 
 Automatic C# source discovery is disabled. The project explicitly includes the Plugin, Input, Powers, UI, and Patches folders. Sources are grouped by responsibility: Plugin contains initialization, configuration, and runtime composition; the other folders contain input handling, power selection, the wheel interface, and Harmony patches. The direct compiler build reads the project's evaluated Compile items, so source inclusion is maintained in the project file only.
 
@@ -27,7 +27,7 @@ Build paths default to the standard Windows Steam installation and Thunderstore 
 
 ## Integration notes
 
-Disable other mods that provide the same power-selection functionality. Replace an earlier DLL instead of keeping both copies. Harmony is supplied by BepInEx; JР вЂњР’В¶tunn is not required.
+Disable other mods that provide the same power-selection functionality. Replace an earlier DLL instead of keeping both copies. Harmony is supplied by BepInEx; JР В РІР‚СљР вЂ™Р’В¶tunn is not required.
 
 A Harmony postfix on `ItemStand.DelayedPowerActivation` records completed trophy selections. Unlocks are stored in `Player.m_customData` per world UID and saved with the character. The existing selectedAtStone.v1 keys and saved power IDs are unchanged.
 
@@ -54,3 +54,5 @@ The pack-specific fixed wheel scale (Rendered 1.0, Original 0.6) multiplies the 
 PowerIconLayout divides artwork dimensions by the opening's captured wheel scale, so root scaling changes geometry and spacing without shrinking sector or center icons. It restores baseline dimensions before each application to avoid cumulative scaling, and restores original sizeDelta on close. Verify constant icon sizes across 0.5/0.75/1.0, repeated hover changes, Original sprite bounds and native T restoration.
 
 A fixed factor of 1.5 multiplies only the center Image dimensions after native sprite sizing and wheel-scale compensation. Baseline sizeDelta is restored before each update and on close, preventing accumulation while hovering. It does not change the ElementInfo circle or center hit-test radius. Verify both Original and Rendered, repeated hover changes, reload, and native T restoration.
+
+Product/project/assembly name is ForsakenPowerWheel. The stable BepInEx GUID zortnag.cycleforsakenpower, configuration filename, saved character keys, internal namespace and embedded resource names remain compatible with earlier builds. The reload command is forsakenpowerwheel reload, with cycleforsakenpower retained as a legacy alias. When updating, remove the old CycleForsakenPower.dll from the active profile before installing ForsakenPowerWheel.dll; both share the same plugin identity.

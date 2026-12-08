@@ -1,4 +1,4 @@
-# Cycle Forsaken Power
+# Forsaken Power Wheel
 
 You've been running with Bonemass ever since you unlocked it. Now you're crossing half the map and wish you had Eikthyr. You're sailing into a headwind and want Moder. You're sowing crops and could use Yagluth's Farming bonus. Each time, changing powers means another trip to the sacrificial stones.
 
@@ -12,7 +12,7 @@ Honestly, this feels like it should be part of the base game. Being able to swit
 
 ## What it does
 
-Cycle Forsaken Power remembers powers you select by interacting with mounted boss trophies. Wait for the game's selection to finish. Walking near the stones or mounting a trophy alone does not unlock its power for cycling.
+Forsaken Power Wheel remembers powers you select by interacting with mounted boss trophies. Wait for the game's selection to finish. Walking near the stones or mounting a trophy alone does not unlock its power for cycling.
 
 Having to visit the stones is intentional. Cycling through powers based only on world progress could let you use a newly defeated boss's power before ever claiming it at the stones. This mod keeps that journey part of progression: in each world, your character must visit the stones and select each power at least once. Defeated another boss? Bring its trophy back, mount it, and claim the power before you can cycle to it anywhere else.
 
@@ -36,13 +36,13 @@ CycleKey = F8
 IconPack = Rendered
 ```
 
-Save your changes, then run `cycleforsakenpower reload` in the game console to apply them without leaving the world. Restarting the game also loads the changes.
+Save your changes, then run `forsakenpowerwheel reload` in the game console to apply them without leaving the world. Restarting the game also loads the changes.
 
 Choose `Rendered` for game-model trophy captures (with eye glow added to The Elder and Moder), or `Original` for native inventory trophy icons. Rendered resources are included in the DLL; Original uses the loaded game sprites. Artwork changes apply the next time the wheel opens; the center uses the same pack for the current or hovered power.
 
 ## Installation
 
-- **Manual installation.** Install BepInEx 5 for Valheim, create a `CycleForsakenPower` folder under `BepInEx/plugins`, and copy `CycleForsakenPower.dll` into it.
+- **Manual installation.** Install BepInEx 5 for Valheim, create a `ForsakenPowerWheel` folder under `BepInEx/plugins`, and copy `ForsakenPowerWheel.dll` into it.
 - **Mod manager.** Follow your mod manager's installation instructions.
 
 Only the client needs the mod.
@@ -55,3 +55,5 @@ Set Appearance.IconPack to Original to use the game's native trophy sprites in b
 
 
 Wheel geometry uses a fixed scale of 1.0 for Rendered and 0.6 for Original. Sector icons keep their screen sizes; the center artwork is enlarged by a fixed factor of 1.5. Scale settings are not exposed.
+
+When updating from Cycle Forsaken Power, remove the old CycleForsakenPower.dll before installing ForsakenPowerWheel.dll. Existing configuration and character unlocks remain compatible; the configuration file is still zortnag.cycleforsakenpower.cfg.
