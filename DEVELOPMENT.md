@@ -21,13 +21,17 @@ Build paths default to the standard Windows Steam installation and Thunderstore 
 
 ## Integration notes
 
-Disable the original CycleForsakenPower if installed. When upgrading a previous Clean build, replace its DLL instead of keeping both copies. Harmony is supplied by BepInEx; Jötunn is not required.
+Disable other mods that provide the same power-selection functionality. Replace an earlier DLL instead of keeping both copies. Harmony is supplied by BepInEx; Jötunn is not required.
 
-A Harmony postfix on `ItemStand.DelayedPowerActivation` records completed trophy selections. Unlocks are stored in `Player.m_customData` per world UID and saved with the character. Switching calls `Player.SetGuardianPower`; the mod does not preserve or restore the cooldown timer.
+A Harmony postfix on `ItemStand.DelayedPowerActivation` records completed trophy selections. Unlocks are stored in `Player.m_customData` per world UID and saved with the character. The existing selectedAtStone.v1 keys and saved power IDs are unchanged.
+
+The power wheel reuses Hud.instance.m_radialMenu, RadialBase, IRadialConfig, the native emote-element prefab, segment shader, cursor handling, mouse capture, input blocking, and open/close animations. The root OpenRadialConfig initializes the native state and death cleanup before a scoped patch redirects only our opening request to PowerRadialConfig. Seven equal segments override the native 8/12 layout and rounded segment angles only while our config is active. Native hover auto-confirm is disabled for this wheel. Text hints are hidden temporarily and restored afterward; native LastUsed is not replaced with our elements. Other radial menus retain their normal configuration and controls.
+
+Boss-sector icons come from the corresponding loaded ItemStand's supported trophy; the status-effect icon is a fallback if the trophy reference is unavailable. The center uses the status-effect icon. Selection reuses that ItemStand's m_activatePowerEffects, m_activatePowerEffectsPlayer, and m_powerActivationDelay, then calls Player.SetGuardianPower. It does not activate the gameplay buff or change the cooldown. Missing native stand data is logged and the selection is refused. Pending selection is cancelled on death, teleport, sleep, player replacement, world change, or plugin disposal. An externally changed selected power is not overwritten when the delay expires.
 
 Inspection of the installed game assemblies confirms that Player.Save writes m_guardianPower into character data, and Player.Load reads it and calls SetGuardianPower. The mod does not change the selected power on world entry.
 
-See [Testing](TESTING.md) for the manual test plan and excluded scenarios.
+See [Testing](TESTING.md) for the manual test plan and excluded scenarios. Prior manual verification applied to the instant-cycle implementation; the new native-wheel integration still requires in-game verification.
 
 ## Shared tooling
 

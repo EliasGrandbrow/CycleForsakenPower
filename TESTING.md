@@ -31,23 +31,28 @@ spawn TrophyDragonQueen 1
 
 Do not use `setpower` to unlock powers for these checks: it bypasses trophy selection and does not add a power to the mod's saved cycle list.
 
-## Unlock and cycle
+## Unlock and select
 
-1. Before interacting with any trophy, press F8 several times. Expect no power to become selected and no plugin errors in `BepInEx/LogOutput.log`.
-2. Mount and select Eikthyr's trophy at the stones. Wait for the selection to finish, then press F8 several times. The Elder is defeated but its trophy has not been selected: expect Eikthyr to remain selected and The Elder never to appear in the cycle.
-3. Mount The Elder's trophy without selecting its power and repeat. Expect the same result: mounting alone does not add The Elder to the cycle.
-4. Select The Elder through its trophy and wait for completion. Press F8 twice. Expect Eikthyr, then The Elder. If more powers are unlocked, check their progression order and the return from the last to the first.
-5. Activate a power, note the remaining cooldown, and switch powers. Record the cooldown before and after switching and compare with selecting a power at the stones. The mod delegates this behavior to the game and does not restore a saved timer. Check that cycling adds no extra on-screen message.
+1. Before interacting with a trophy, press F8 briefly. Expect the native wheel's opening animation, seven empty sectors, no names or descriptions, and no selected-power change. Holding and releasing F8 must not select anything. Press F8 again to close, then reopen and close with Escape. Reopen and click the center to cancel. No action should pause the game or leave the cursor stuck.
+2. Mount and select Eikthyr's trophy at the stones. Wait for the selection to finish. Open F8: only the Eikthyr sector should have a trophy icon, at the top. The center should show the current power icon. Clicking the current-power sector should close without effects or delay. Clicking any empty sector should do nothing and leave the wheel open.
+3. Mount The Elder's trophy without selecting its power. Reopen the wheel. The Elder's sector must remain empty.
+4. Select The Elder through its trophy and wait for completion. Open F8. Expect Eikthyr and The Elder in their fixed clockwise positions. Hover each available sector: its power icon should appear in the center. Return to the center: the current power icon should return. Closed sectors must reveal no boss icon or name.
+5. Click Eikthyr while The Elder is selected. Expect the wheel to close, the normal trophy-selection effects to play, and the selected power to change only after the native delay. Repeated F8 during that delay must not start another selection. Confirm the same behavior in the other direction. Merely opening or cancelling the wheel must never change powers.
+6. Activate a power with the normal game control, record its cooldown, and choose another power through the wheel. Compare with choosing through a trophy: the selection must not activate the buff again or independently reset the timer. Choosing the already selected power must not replay effects.
+7. Open the normal emote wheel with its configured key (T by default) after closing ours, and after confirming a power. Its layout, text, hints, selection, and animations must work normally. Alternate between both wheels several times. Repeat with the native radial release/hover settings enabled: our wheel must still require an explicit click, without changing the emote wheel's settings.
+8. Check the first and last sectors and both sides of their shared boundary. There must be exactly seven equal sectors, no eighth slot or back-button sector, and no gap at the wraparound. Selecting must match the hovered icon, including when moving the cursor and clicking quickly.
 
 ## Save and isolation
 
-1. Save and log out. Rejoin with the same character and world. Expect the same unlocked powers to cycle without selecting them at the stones again.
-2. In world A, unlock only Eikthyr and The Elder through their trophies. In world B, use the same character to unlock only Bonemass and Moder. Select Moder in B, then enter A with Moder still selected. Press F8: expect Eikthyr. Continue cycling: expect only Eikthyr and The Elder, never Bonemass or Moder.
-3. Leave A with The Elder selected and enter B. Press F8: expect Bonemass. Continue cycling: expect only Bonemass and Moder, never Eikthyr or The Elder. The power carried into a world must not be added to that world's cycle merely by entering or cycling.
+1. Save and log out. Rejoin with the same character and world. Expect the same unlocked trophy icons without selecting them at the stones again.
+2. In A, unlock only Eikthyr and The Elder. In B, unlock only Bonemass and Moder. Enter A with Moder selected: the center may show the carried current power, but only Eikthyr and The Elder sectors should be selectable. Select Eikthyr and verify that the delay completes normally.
+3. Return to B with Eikthyr or The Elder selected. Only Bonemass and Moder should be selectable. Opening, cancelling, or selecting through the wheel must not add carried powers to the world's unlock list.
+4. Start selecting a different power, then leave the world or die before its delay finishes. The selection must not be applied to another player, respawn, or world, and another selection must be possible in the new session.
 
 ## Input and configuration
 
-1. With two powers unlocked, open the inventory/crafting interface and press F8. Expect powers to cycle while the inventory stays open. Open the build menu with its search field visible but not focused: expect cycling to work. Focus the search field and press the shortcut: expect no power change. Remove input focus and check that cycling works again. Repeat with the console and pause menu: expect no power change. Close each interface and check that F8 works again.
-2. With two powers unlocked, change `Controls.CycleKey` in `BepInEx/config/zortnag.cycleforsakenpower.cfg` and save. Run `cycleforsakenpower reload` in the game console, then close the console. Expect a success message, the new shortcut to cycle powers, and F8 to stop doing so. Close the game, change the shortcut again in the configuration file, and relaunch. Expect the newly configured shortcut to work without running reload.
+1. With two powers unlocked, open the inventory and press F8. Expect the wheel to open, allow selection, and close correctly. Repeat in the build menu with its search field visible but not focused. Focus that field: F8 must not open the wheel. Console and pause-menu blocking remain unchanged. After closing each interface, the wheel must work again.
+2. Open F8 while holding a hammer and select or cancel. The confirmation click must not place or destroy a building piece. Opening the wheel must not change the selected build piece. Selecting a power must not attack or activate its buff.
+3. Change Controls.CycleKey in BepInEx/config/zortnag.cycleforsakenpower.cfg and run cycleforsakenpower reload. The new key must open and close the wheel; F8 must stop doing so. Restart after another configuration change and verify it loads without reload.
 
-Multiplayer and additional interface scenarios are outside the current manual test scope.
+Multiplayer, the separate boss-death-event scenario, and additional interfaces are outside the current manual test scope. Inspect BepInEx/LogOutput.log for plugin, Harmony, radial-menu, and power-selection errors during this pass. These wheel checks have not yet been verified in game.

@@ -12,7 +12,9 @@ $version, $root = $sdk -split ' ', 2
 $compiler = Join-Path ($root.Trim('[', ']')) "$version\Roslyn\bincore\csc.dll"
 $refs = @('mscorlib.dll','System.dll','System.Core.dll','netstandard.dll','assembly_valheim.dll','assembly_utils.dll','UnityEngine.dll','UnityEngine.CoreModule.dll','UnityEngine.InputLegacyModule.dll','UnityEngine.UI.dll','Unity.TextMeshPro.dll','UnityEngine.UIModule.dll') |
     ForEach-Object { '/reference:' + (Join-Path $managed $_) }
-& dotnet $compiler /nologo /target:library /nostdlib+ /langversion:latest "/out:$destination\CycleForsakenPower.dll" $refs "/reference:$BepInExCore\BepInEx.dll" "/reference:$BepInExCore\0Harmony.dll" (Get-ChildItem -LiteralPath $PSScriptRoot -Filter *.cs | ForEach-Object FullName)
+$sources = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter *.cs -File | ForEach-Object FullName)
+$sources += @('Powers','UI','Patches') | ForEach-Object { Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot $_) -Filter *.cs -File -Recurse | ForEach-Object FullName }
+& dotnet $compiler /nologo /target:library /nostdlib+ /langversion:latest "/out:$destination\CycleForsakenPower.dll" $refs "/reference:$BepInExCore\BepInEx.dll" "/reference:$BepInExCore\0Harmony.dll" $sources
 if ($LASTEXITCODE -ne 0) { throw 'Compilation failed.' }
 
 

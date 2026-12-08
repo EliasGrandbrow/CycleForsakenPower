@@ -6,7 +6,7 @@ And when you finally do switch to one of those other powers, you forget to switc
 
 Without portals, returning to the stones can be such a journey that changing powers is barely practical at all. You end up stuck with Bonemass, or whatever you happened to choose last, for the rest of the expedition.
 
-Select your powers at the stones once, then press your configured key (**F8** by default) to cycle through them wherever you are. Spend more time sailing, exploring, and tending your base, and less time commuting to the stones.
+Select your powers at the stones once, then press your configured key (**F8** by default) to open a power wheel wherever you are. Spend more time sailing, exploring, and tending your base, and less time commuting to the stones.
 
 Honestly, this feels like it should be part of the base game. Being able to switch powers gives you a reason to use the whole collection, instead of sticking with one and missing out on all the useful things the others can do.
 
@@ -16,9 +16,13 @@ Cycle Forsaken Power remembers powers you select by interacting with mounted bos
 
 Having to visit the stones is intentional. Cycling through powers based only on world progress could let you use a newly defeated boss's power before ever claiming it at the stones. This mod keeps that journey part of progression: in each world, your character must visit the stones and select each power at least once. Defeated another boss? Bring its trophy back, mount it, and claim the power before you can cycle to it anywhere else.
 
-Unlocked powers cycle in this order: Eikthyr, The Elder, Bonemass, Moder, Yagluth, The Queen, and Fader. Only powers selected by this character in the current world are included. The list is saved with your character. Removing a trophy does not remove its unlock.
+The wheel has seven fixed sectors, clockwise from the top: Eikthyr, The Elder, Bonemass, Moder, Yagluth, The Queen, and Fader. Unlocked sectors show their boss-trophy icons; locked sectors stay empty and cannot be selected. Unlocks belong to this character in the current world and are saved with the character. Removing a trophy does not remove its unlock.
 
-The shortcut selects a power; use the game's usual control to activate it. Switching uses the game's own power-selection and cooldown behavior. The mod adds no on-screen messages. Cycling works in the inventory/crafting interface, build menu, shop, and text viewer. It is blocked while the console or pause menu is open, while typing in chat, or while a text input field has focus, including build-menu search. A visible search field does not block cycling unless it has input focus.
+Press F8 again or Escape to close the wheel without changing power. Click an unlocked sector to select it. The center shows the current power icon, or the hovered power icon; clicking the center cancels. Selecting the current power closes the wheel without replaying its effects. The wheel contains no names or descriptions.
+
+Choosing a different power plays the game's trophy-selection effects and applies the power after the trophy stand's delay. Another selection cannot start while that change is pending. A quick tap of F8 opens the wheel; it no longer immediately cycles powers. Use the game's usual control to activate the selected power.
+
+The wheel does not pause the game. It can open in the inventory/crafting interface, build menu, shop, and text viewer. It is blocked while the console or pause menu is open, while typing in chat, or while a text input field has focus, including build-menu search. A visible search field does not block it unless it has input focus.
 
 ## Configuration
 
@@ -44,4 +48,4 @@ After installing the mod, visit the sacrificial stones and select each power you
 
 Inspired by [CycleForsakenPower by sephalon](https://thunderstore.io/c/valheim/p/sephalon/CycleForsakenPower/), with an added requirement to bring back each boss trophy and claim its power at the sacrificial stones before you can cycle to it.
 
-All checks in the current [manual test plan](TESTING.md) have passed.
+The power wheel is awaiting an in-game verification pass using the updated [manual test plan](TESTING.md).

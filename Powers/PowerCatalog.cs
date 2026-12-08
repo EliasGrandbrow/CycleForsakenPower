@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace CycleForsakenPower
 {
-    internal static class PowerCycle
+    internal static class PowerCatalog
     {
         // Power IDs are asset names, not C# enum members.
         // Keep progression order explicit rather than relying on enum numeric values.
@@ -20,6 +20,18 @@ namespace CycleForsakenPower
         };
 
         private const string _discoveryPrefix = Plugin.PluginId + ".selectedAtStone.v1.";
+
+        internal static IReadOnlyList<PowerDefinition> Powers => _powers;
+
+        internal static PowerDefinition GetPower(string powerId)
+        {
+            return _powers.FirstOrDefault(power => power.Id == powerId);
+        }
+
+        internal static bool IsUnlocked(Player player, string powerId)
+        {
+            return GetDiscoveredPowers(player).Contains(powerId);
+        }
 
         internal static bool ContainsPower(string powerId)
         {
@@ -47,38 +59,6 @@ namespace CycleForsakenPower
             return player.m_customData.TryGetValue(DiscoveryKey, out saved)
                 ? new HashSet<string>(saved.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries), StringComparer.Ordinal)
                 : new HashSet<string>(StringComparer.Ordinal);
-        }
-
-        internal static void CyclePower(Player player)
-        {
-            var discovered = GetDiscoveredPowers(player);
-            var available = _powers
-                .Where(power => discovered.Contains(power.Id) && ObjectDB.instance.GetStatusEffect(power.Id.GetStableHashCode()) != null)
-                .ToArray();
-            if (available.Length == 0)
-            {
-                return;
-            }
-
-            var current = player.GetGuardianPowerName();
-            var currentIndex = Array.FindIndex(available, power => power.Id == current);
-            var next = available[(currentIndex + 1) % available.Length].Id;
-            if (next == current)
-            {
-                return;
-            }
-
-            player.SetGuardianPower(next);
-        }
-
-        private sealed class PowerDefinition
-        {
-            public string Id { get; }
-
-            public PowerDefinition(string id)
-            {
-                Id = id;
-            }
         }
     }
 }

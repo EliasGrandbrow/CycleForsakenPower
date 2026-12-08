@@ -8,6 +8,6 @@
     </PropertyGroup>
     <Import Project="GameReferences.props" />
     <ItemGroup>
-        <Compile Include="*.cs" />
+        <Compile Include="*.cs;Powers/**/*.cs;UI/**/*.cs;Patches/**/*.cs" />
     </ItemGroup>
 </Project>

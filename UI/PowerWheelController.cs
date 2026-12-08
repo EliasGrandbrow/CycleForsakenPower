@@ -1,0 +1,343 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using Valheim.UI;
+
+namespace CycleForsakenPower
+{
+    internal sealed class PowerWheelController
+    {
+        private readonly PowerSelection _powerSelection;
+        private readonly PowerRadialConfig _powerRadialConfig;
+        private readonly Func<bool> _isInputBlocked;
+        private readonly Action<string> _logError;
+        private readonly Dictionary<RadialMenuElement, PowerDefinition> _powersByElement = [];
+        private readonly Dictionary<GameObject, bool> _hiddenHints = [];
+        private RadialBase _radialBase;
+        private Player _player;
+        private long _worldUid;
+        private int _openFrame;
+        private bool _closing;
+        private Func<bool> _getConfirm;
+
+        internal PowerWheelController(MonoBehaviour monoBehaviour, Func<bool> isInputBlocked, Action<string> logError)
+        {
+            _powerSelection = new PowerSelection(monoBehaviour, logError);
+            _powerRadialConfig = new PowerRadialConfig(this);
+            _isInputBlocked = isInputBlocked;
+            _logError = logError;
+        }
+
+        internal bool IsOpening { get; private set; }
+
+        internal bool IsOpeningFor(RadialBase radial)
+        {
+            return IsOpening && radial == _radialBase;
+        }
+
+        internal bool Owns(RadialBase radial)
+        {
+            return radial && radial == _radialBase && radial.CurrentConfig == _powerRadialConfig;
+        }
+
+        internal bool IsDisplaying(RadialBase radial)
+        {
+            return radial && radial == _radialBase && radial.Active && (Owns(radial) || (_closing && radial.CurrentConfig == null));
+        }
+
+        internal void Update()
+        {
+            _powerSelection.Update();
+            if (!IsDisplaying(_radialBase))
+            {
+                RestoreHints();
+            }
+            if (Owns(_radialBase) && !HasOriginalContext())
+            {
+                Close();
+            }
+        }
+
+        internal void Toggle()
+        {
+            if (Owns(_radialBase))
+            {
+                Close();
+                return;
+            }
+
+            var player = Player.m_localPlayer;
+            if (
+                _powerSelection.IsPending
+                || !player
+                || player.IsDead()
+                || player.IsTeleporting()
+                || player.IsSleeping()
+                || player.InCutscene()
+                || !Hud.instance
+                || !Hud.instance.m_radialMenu
+                || Hud.InRadial()
+                || !RadialData.SO
+                || _isInputBlocked()
+            )
+            {
+                return;
+            }
+
+            _radialBase = Hud.instance.m_radialMenu;
+            _player = player;
+            _worldUid = ZNet.instance.GetWorldUID();
+            _openFrame = Time.frameCount;
+            _closing = false;
+            IsOpening = true;
+            try
+            {
+                // Enter through the game's root config so input, state, and death cleanup are initialized normally.
+                _radialBase.CanOpen = true;
+                _radialBase.Open(Hud.instance.m_config);
+                if (Owns(_radialBase))
+                {
+                    ZInput.SetMousePosition(_radialBase.InfoPosition);
+                    PowerWheelAccess.Deselect.Invoke(_radialBase, null);
+                    UpdateCenter(_radialBase);
+                }
+            }
+            catch (Exception exception)
+            {
+                Dispose();
+                _logError("Could not open the power wheel: " + exception);
+            }
+            finally
+            {
+                IsOpening = false;
+            }
+        }
+
+        internal bool InitializeFromNativeOpen(RadialBase radial)
+        {
+            if (!IsOpening || radial != _radialBase)
+            {
+                return false;
+            }
+
+            radial.OnInteractionDelay = PlayerController.SetTakeInputDelay;
+            radial.ShouldAnimateIn = true;
+            radial.Open(_powerRadialConfig);
+            return true;
+        }
+
+        internal void Construct(RadialBase radial)
+        {
+            _powersByElement.Clear();
+            var elements = new List<RadialMenuElement>();
+            foreach (var power in PowerCatalog.Powers)
+            {
+                var unlocked = PowerCatalog.IsUnlocked(_player, power.Id) && power.StatusEffect;
+                var emoteElement = UnityEngine.Object.Instantiate(RadialData.SO.EmoteElement);
+                emoteElement.Init(new EmoteDataMapping { Emote = Emotes.Count, Sprite = unlocked ? power.TrophyIcon : null });
+                if (unlocked)
+                {
+                    _powersByElement.Add(emoteElement, power);
+                }
+
+                emoteElement.Activated = unlocked && _player.GetGuardianPowerName() == power.Id ? 1f : 0f;
+                elements.Add(emoteElement);
+            }
+
+            // Keep native movement and click handling, but disable automatic hover/release/flick selection.
+            radial.SetXYControls();
+            radial.SetItemInteractionControls();
+            var nativeClose = radial.GetClose;
+            _getConfirm = radial.GetConfirm;
+            radial.GetClose = () =>
+            {
+                if (Time.frameCount <= _openFrame || (!nativeClose() && !_isInputBlocked()))
+                {
+                    return false;
+                }
+
+                _closing = true;
+                return true;
+            };
+            // Confirm after the native hover update, including when the pointer just left an empty sector or the center.
+            // Keeping native OnInteract disabled also preserves its LastUsed element.
+            radial.GetConfirm = () => false;
+            radial.GetBack = () => false;
+            radial.GetThrow = () => false;
+            radial.GetOpenThrowMenu = () => false;
+            radial.GetReleaseToUse = () => false;
+            radial.GetFlick = () => false;
+            radial.GetDoubleTap = () => false;
+            radial.ConstructRadial(elements);
+            for (var index = 0; index < elements.Count; index++)
+            {
+                var angleRadians = index * (2f * Mathf.PI / elements.Count);
+                elements[index].LocalPosition =
+                    new Vector2(Mathf.Sin(angleRadians), Mathf.Cos(angleRadians)) * RadialData.SO.ElementsDistance;
+                elements[index].SetSegment(index, elements.Count);
+            }
+        }
+
+        internal void AfterRadialUpdate(RadialBase radial)
+        {
+            if (!Owns(radial) || _closing)
+            {
+                return;
+            }
+
+            if (IsPointerInCenter(radial))
+            {
+                PowerWheelAccess.Deselect.Invoke(radial, null);
+            }
+            else
+            {
+                PowerWheelAccess.UpdateSelection.Invoke(radial, null);
+                if (radial.Selected && !_powersByElement.ContainsKey(radial.Selected))
+                {
+                    PowerWheelAccess.Deselect.Invoke(radial, null);
+                }
+            }
+
+            UpdateCenter(radial);
+            if (Time.frameCount > _openFrame && _getConfirm())
+            {
+                Confirm(radial);
+            }
+        }
+
+        internal void Dispose()
+        {
+            _powerSelection.Cancel();
+            if (_radialBase && (IsDisplaying(_radialBase) || IsOpening))
+            {
+                PowerWheelAccess.Close.Invoke(_radialBase, new object[] { true });
+            }
+
+            _powersByElement.Clear();
+            RestoreHints();
+            _radialBase = null;
+            _player = null;
+        }
+
+        private void Confirm(RadialBase radial)
+        {
+            if (_closing || !HasOriginalContext())
+            {
+                return;
+            }
+
+            if (IsPointerInCenter(radial))
+            {
+                Close();
+                return;
+            }
+
+            PowerDefinition power = null;
+            if (ZInput.IsExclusiveGamepadActive())
+            {
+                if (radial.Selected)
+                {
+                    _powersByElement.TryGetValue(radial.Selected, out power);
+                }
+            }
+            else
+            {
+                // Native interaction runs before its hover update. Resolve the click's actual angle, not the previous frame's sector.
+                var direction = (Vector2)ZInput.pointerPosition - radial.InfoPosition;
+                var index = UIMath.AngleToRadialPoint(UIMath.DirectionToAngleDegrees(direction), 360f / PowerCatalog.Powers.Count);
+                power = PowerCatalog.Powers[index % PowerCatalog.Powers.Count];
+            }
+
+            if (power != null && _powerSelection.Begin(_player, power))
+            {
+                PlayerController.SetTakeInputDelay(RadialData.SO.InteractionDelay);
+                Close();
+            }
+        }
+
+        private void Close()
+        {
+            _closing = true;
+            _radialBase.QueuedClose();
+        }
+
+        private bool HasOriginalContext()
+        {
+            return _player
+                && _player == Player.m_localPlayer
+                && !_player.IsDead()
+                && ZNet.instance
+                && ZNet.instance.GetWorldUID() == _worldUid;
+        }
+
+        private static bool IsPointerInCenter(RadialBase radial)
+        {
+            if (ZInput.IsExclusiveGamepadActive())
+            {
+                return false;
+            }
+
+            var rectTransform = PowerWheelAccess.ElementInfo(radial).InfoTransform;
+            var radiusPixels = rectTransform.TransformVector(Vector3.right * rectTransform.rect.width * 0.5f).magnitude;
+            return ((Vector2)ZInput.pointerPosition - radial.InfoPosition).sqrMagnitude <= radiusPixels * radiusPixels;
+        }
+
+        internal void HideHints(KeyHintsRadial keyHintsRadial)
+        {
+            var hints = new[]
+            {
+                keyHintsRadial.m_gamepadInteract?.gameObject,
+                keyHintsRadial.m_gamepadBack?.gameObject,
+                keyHintsRadial.m_gamepadDrop?.gameObject,
+                keyHintsRadial.m_gamepadDropMulti?.gameObject,
+                keyHintsRadial.m_gamepadClose?.gameObject,
+                keyHintsRadial.m_gamepadCloseTopLevel?.gameObject,
+                keyHintsRadial.m_kbInteract,
+                keyHintsRadial.m_kbBack,
+                keyHintsRadial.m_kbDrop,
+                keyHintsRadial.m_kbDropMulti,
+                keyHintsRadial.m_kbClose,
+                keyHintsRadial.m_kbCloseTopLevel,
+            };
+            foreach (var hint in hints)
+            {
+                if (!hint)
+                {
+                    continue;
+                }
+
+                if (!_hiddenHints.ContainsKey(hint))
+                {
+                    _hiddenHints.Add(hint, hint.activeSelf);
+                }
+
+                hint.SetActive(false);
+            }
+        }
+
+        private void RestoreHints()
+        {
+            foreach (var hint in _hiddenHints)
+            {
+                if (hint.Key)
+                {
+                    hint.Key.SetActive(hint.Value);
+                }
+            }
+
+            _hiddenHints.Clear();
+        }
+
+        private void UpdateCenter(RadialBase radial)
+        {
+            var power =
+                radial.Selected && _powersByElement.TryGetValue(radial.Selected, out var hoveredPower)
+                    ? hoveredPower
+                    : PowerCatalog.GetPower(_player.GetGuardianPowerName());
+            var image = PowerWheelAccess.CenterIcon(PowerWheelAccess.ElementInfo(radial));
+            image.sprite = power?.StatusEffect?.m_icon;
+            image.preserveAspect = true;
+            image.gameObject.SetActive(image.sprite);
+        }
+    }
+}

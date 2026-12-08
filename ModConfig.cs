@@ -13,7 +13,7 @@ namespace CycleForsakenPower
                 "Controls",
                 "CycleKey",
                 new KeyboardShortcut(KeyCode.F8),
-                "Select the next power selected at sacrificial stones in the current world."
+                "Open or close the wheel of powers selected at sacrificial stones in the current world."
             );
         }
     }

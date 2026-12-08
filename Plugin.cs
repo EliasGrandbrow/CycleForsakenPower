@@ -15,11 +15,14 @@ namespace CycleForsakenPower
         private ModConfig _modConfig;
         private Harmony _harmony;
 
+        internal static PowerWheelController PowerWheelController { get; private set; }
+
         private void Awake()
         {
+            _modConfig = new ModConfig(Config);
+            PowerWheelController = new PowerWheelController(this, IsInputBlocked, message => Logger.LogError(message));
             _harmony = new Harmony(PluginId);
             _harmony.PatchAll(typeof(Plugin).Assembly);
-            _modConfig = new ModConfig(Config);
             _ = new Terminal.ConsoleCommand("cycleforsakenpower", "reload - reload settings from disk", ReloadSettings);
         }
 
@@ -45,19 +48,20 @@ namespace CycleForsakenPower
 
         private void Update()
         {
+            PowerWheelController.Update();
             var player = Player.m_localPlayer;
             if (!player || !ZNet.instance || !ObjectDB.instance)
             {
                 return;
             }
 
-            if (_modConfig.CycleKey.Value.IsDown() && !IsInterfaceOpen())
+            if (_modConfig.CycleKey.Value.IsDown())
             {
-                PowerCycle.CyclePower(player);
+                PowerWheelController.Toggle();
             }
         }
 
-        private static bool IsInterfaceOpen()
+        private static bool IsInputBlocked()
         {
             return (Chat.instance && Chat.instance.HasFocus()) || Console.IsVisible() || Menu.IsVisible() || IsTypingInInputField();
         }
@@ -83,6 +87,8 @@ namespace CycleForsakenPower
 
         private void OnDestroy()
         {
+            PowerWheelController?.Dispose();
+            PowerWheelController = null;
             _harmony?.UnpatchSelf();
         }
     }

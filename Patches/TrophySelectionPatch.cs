@@ -15,12 +15,12 @@ namespace CycleForsakenPower
             }
 
             var powerId = __instance.m_guardianPower.name;
-            if (player.GetGuardianPowerName() != powerId || !PowerCycle.ContainsPower(powerId))
+            if (player.GetGuardianPowerName() != powerId || !PowerCatalog.ContainsPower(powerId))
             {
                 return;
             }
 
-            PowerCycle.RememberPower(player, powerId);
+            PowerCatalog.RememberPower(player, powerId);
         }
     }
 }
