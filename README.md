@@ -14,6 +14,10 @@ Honestly, this feels like it should be part of the base game. Being able to swit
 
 Press **F8** (configurable) to open a wheel and choose between Forsaken powers you have claimed at the sacrificial stones in the current world.
 
+To claim a power, select it at its stone and wait for the selection to finish.
+
+Your selected power stays with you when you enter another world. Powers available in the wheel are remembered separately for each character in each world.
+
 Choose between two icon styles: the game's original trophy icons or rendered trophy models.
 
 ## Configuration
