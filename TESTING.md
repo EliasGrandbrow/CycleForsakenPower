@@ -1,6 +1,35 @@
 # Manual in-game checks
 
-Use a test character with no selected power and no previous trophy interactions, in a world where Eikthyr and The Elder are defeated. Keep their trophies available and another world available for the isolation check. Use F8 below, or your configured cycle key. Record the Valheim build, mod build, other enabled mods, and actual results.
+Use a test character with no selected power and no previous trophy interactions, and two fresh test worlds (A and B). Use F8 below, or your configured cycle key. Record the Valheim build, mod build, other enabled mods, and actual results.
+
+## Prepare test worlds with console commands
+
+Add `-console` to Valheim's Steam launch options. Start world A in single-player, open the console with F5, and run each command separately:
+
+```text
+devcommands
+setkey defeated_eikthyr
+setkey defeated_gdking
+listkeys
+spawn TrophyEikthyr 1
+spawn TrophyTheElder 1
+```
+
+Check that `listkeys` includes both defeat keys. `defeated_gdking` is The Elder's world progression key. Pick up the trophies, but do not mount or select them yet. Close the console before testing F8. Continue with "Unlock and cycle" below: the first check must run with both defeat keys set and no trophy interactions.
+
+These commands prepare boss-defeat progression and trophies without exploration or boss fights. `setkey` changes world progression flags; it does not reproduce the boss death event. To check the death event separately, use a fresh character and world, enable `devcommands`, run `spawn Eikthyr 1`, kill the spawned boss, and press F8 before mounting or selecting its trophy. Expect no power to become selected.
+
+When ready for the isolation check, enter world B with the same character and run:
+
+```text
+devcommands
+spawn TrophyBonemass 1
+spawn TrophyDragonQueen 1
+```
+
+`TrophyDragonQueen` is Moder's trophy. Pick up and mount these trophies, then select Bonemass and Moder in turn, waiting for each selection to finish. World B does not need defeat keys for the isolation check, which tests powers selected through trophies. Keep only Eikthyr and The Elder unlocked in A, and only Bonemass and Moder unlocked in B.
+
+Do not use `setpower` to unlock powers for these checks: it bypasses trophy selection and does not add a power to the mod's saved cycle list.
 
 ## Unlock and cycle
 
