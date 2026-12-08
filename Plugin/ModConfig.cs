@@ -7,8 +7,16 @@ namespace CycleForsakenPower
     {
         internal ConfigEntry<KeyboardShortcut> CycleKey { get; }
 
+        internal ConfigEntry<IconPack> IconPack { get; }
+
         internal ModConfig(ConfigFile config)
         {
+            IconPack = config.Bind(
+                "Appearance",
+                "IconPack",
+                CycleForsakenPower.IconPack.Rendered,
+                "Boss trophy artwork: Rendered uses game-model captures; Generated uses illustrated trophies. Applies when the wheel is next opened."
+            );
             CycleKey = config.Bind(
                 "Controls",
                 "CycleKey",

@@ -14,4 +14,12 @@
         <Compile Include="UI/**/*.cs" />
         <Compile Include="Patches/**/*.cs" />
     </ItemGroup>
+    <ItemGroup>
+        <EmbeddedResource Include="Assets/Icons/Rendered/*.png">
+            <LogicalName>CycleForsakenPower.Icons.Rendered.%(Filename)%(Extension)</LogicalName>
+        </EmbeddedResource>
+        <EmbeddedResource Include="Assets/Icons/Generated/*.png">
+            <LogicalName>CycleForsakenPower.Icons.Generated.%(Filename)%(Extension)</LogicalName>
+        </EmbeddedResource>
+    </ItemGroup>
 </Project>

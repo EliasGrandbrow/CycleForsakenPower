@@ -9,7 +9,7 @@ namespace CycleForsakenPower
         // Power IDs are asset names, not C# enum members.
         // Keep progression order explicit rather than relying on enum numeric values.
         private static readonly PowerDefinition[] _powers =
-        {
+        [
             new("GP_Eikthyr"),
             new("GP_TheElder"),
             new("GP_Bonemass"),
@@ -17,7 +17,7 @@ namespace CycleForsakenPower
             new("GP_Yagluth"),
             new("GP_Queen"),
             new("GP_Fader"),
-        };
+        ];
 
         private const string _discoveryPrefix = Plugin.PluginId + ".selectedAtStone.v1.";
 
@@ -57,7 +57,7 @@ namespace CycleForsakenPower
         {
             string saved;
             return player.m_customData.TryGetValue(DiscoveryKey, out saved)
-                ? new HashSet<string>(saved.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries), StringComparer.Ordinal)
+                ? new HashSet<string>(saved.Split([';'], StringSplitOptions.RemoveEmptyEntries), StringComparer.Ordinal)
                 : new HashSet<string>(StringComparer.Ordinal);
         }
     }

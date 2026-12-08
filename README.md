@@ -31,9 +31,14 @@ After the first launch, edit `BepInEx/config/zortnag.cycleforsakenpower.cfg`:
 ```ini
 [Controls]
 CycleKey = F8
+
+[Appearance]
+IconPack = Rendered
 ```
 
 Save your changes, then run `cycleforsakenpower reload` in the game console to apply them without leaving the world. Restarting the game also loads the changes.
+
+Choose `Rendered` for game-model trophy captures (with eye glow added to The Elder and Moder), or `Generated` for the second illustrated set with the approved Moder illustration. Both packs are included in the DLL. Artwork changes apply the next time the wheel opens; the center keeps the native power icon.
 
 ## Installation
 

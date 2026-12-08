@@ -8,6 +8,7 @@ namespace CycleForsakenPower
     internal sealed class PowerWheelController
     {
         private readonly PowerSelection _powerSelection;
+        private readonly PowerIconProvider _powerIconProvider;
         private readonly PowerRadialConfig _powerRadialConfig;
         private readonly Func<bool> _isInputBlocked;
         private readonly Action<string> _logError;
@@ -21,8 +22,14 @@ namespace CycleForsakenPower
         private Func<bool> _getConfirm;
         private PowerWheelOrientation _powerWheelOrientation;
 
-        internal PowerWheelController(MonoBehaviour monoBehaviour, Func<bool> isInputBlocked, Action<string> logError)
+        internal PowerWheelController(
+            MonoBehaviour monoBehaviour,
+            PowerIconProvider powerIconProvider,
+            Func<bool> isInputBlocked,
+            Action<string> logError
+        )
         {
+            _powerIconProvider = powerIconProvider;
             _powerSelection = new PowerSelection(monoBehaviour, logError);
             _powerRadialConfig = new PowerRadialConfig(this);
             _isInputBlocked = isInputBlocked;
@@ -140,7 +147,9 @@ namespace CycleForsakenPower
                 var unlocked = PowerCatalog.IsUnlocked(_player, power.Id) && power.StatusEffect;
                 var emoteElement = UnityEngine.Object.Instantiate(RadialData.SO.EmoteElement);
                 _powerWheelOrientation.TrackIcon(emoteElement.Icon.transform);
-                emoteElement.Init(new EmoteDataMapping { Emote = Emotes.Count, Sprite = unlocked ? power.TrophyIcon : null });
+                emoteElement.Init(
+                    new EmoteDataMapping { Emote = Emotes.Count, Sprite = unlocked ? _powerIconProvider.GetIcon(power) : null }
+                );
                 if (unlocked)
                 {
                     _powersByElement.Add(emoteElement, power);
@@ -228,7 +237,7 @@ namespace CycleForsakenPower
                 {
                     if (_radialBase && (IsDisplaying(_radialBase) || IsOpening))
                     {
-                        PowerWheelAccess.Close.Invoke(_radialBase, new object[] { true });
+                        PowerWheelAccess.Close.Invoke(_radialBase, [true]);
                     }
                 }
                 finally
