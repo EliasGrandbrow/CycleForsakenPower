@@ -27,7 +27,7 @@ Build paths default to the standard Windows Steam installation and Thunderstore 
 
 ## Integration notes
 
-Disable other mods that provide the same power-selection functionality. Replace an earlier DLL instead of keeping both copies. Harmony is supplied by BepInEx; JР В Р’В Р вЂ™Р’В Р В Р вЂ Р В РІР‚С™Р РЋРЎв„ўР В Р’В Р Р†Р вЂљРІвЂћСћР В РІР‚в„ўР вЂ™Р’В¶tunn is not required.
+Disable other mods that provide the same power-selection functionality. Replace an earlier DLL instead of keeping both copies. Harmony is supplied by BepInEx; Jotunn is not required.
 
 A Harmony postfix on `ItemStand.DelayedPowerActivation` records completed trophy selections. Unlocks are stored in `Player.m_customData` per world UID and saved with the character. The existing selectedAtStone.v1 keys and saved power IDs are unchanged.
 
@@ -39,7 +39,7 @@ Boss-sector icons are embedded PNG resources selected by Appearance.IconPack (Re
 
 Inspection of the installed game assemblies confirms that Player.Save writes m_guardianPower into character data, and Player.Load reads it and calls SetGuardianPower. The mod does not change the selected power on world entry.
 
-See [Testing](TESTING.md) for the manual test plan and excluded scenarios. Prior manual verification applied to the instant-cycle implementation; the new native-wheel integration still requires in-game verification.
+See [Testing](TESTING.md) for the current wheel regression plan. Individual fixes still require the relevant in-game checks; build/style checks do not establish UI correctness.
 
 ## Shared tooling
 
@@ -51,7 +51,7 @@ Original artwork comes directly from PowerDefinition.TrophyIcon and is never add
 
 The pack-specific fixed wheel scale (Rendered 1.0, Original 0.6) multiplies the radial root's original localScale only while our wheel is active. Disposal restores the native scale. Center hit testing uses TransformVector and follows the scaled radius. Test both pack sizes with mouse/controller and reopen native T afterward. RadialDataInitializer.Awake supplies RadialData.SO but can live on inactive UI; EnsureRadialData reads its serialized _dataObject under Hud and calls RadialData.Init before first Open, avoiding the previous early return on null SO. First F8 in a fresh session without T still requires in-game verification.
 
-IconLayout divides artwork dimensions by the opening's captured wheel scale, so root scaling changes geometry and spacing without shrinking sector or center icons. It restores baseline dimensions before each application to avoid cumulative scaling, and restores original sizeDelta on close. Verify constant icon sizes across 0.5/0.75/1.0, repeated hover changes, Original sprite bounds and native T restoration.
+IconLayout divides artwork dimensions by the opening's captured wheel scale, so root scaling changes geometry and spacing without shrinking sector or center icons. It restores baseline dimensions before each application to avoid cumulative scaling, and restores original sizeDelta on close. Verify intended icon sizes for both fixed pack scales, repeated hover changes, Original sprite bounds and native T restoration.
 
 A fixed factor of 1.5 multiplies only the center Image dimensions after native sprite sizing and wheel-scale compensation. Baseline sizeDelta is restored before each update and on close, preventing accumulation while hovering. It does not change the ElementInfo circle or center hit-test radius. Verify both Original and Rendered, repeated hover changes, reload, and native T restoration.
 
