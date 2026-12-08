@@ -51,14 +51,3 @@ Do not use `setpower` to unlock powers for these checks: it bypasses trophy sele
 2. With two powers unlocked, change `Controls.CycleKey` in `BepInEx/config/zortnag.cycleforsakenpower.cfg` and save. Run `cycleforsakenpower reload` in the game console, then close the console. Expect a success message, the new shortcut to cycle powers, and F8 to stop doing so. Close the game, change the shortcut again in the configuration file, and relaunch. Expect the newly configured shortcut to work without running reload.
 
 Multiplayer and additional interface scenarios are outside the current manual test scope.
-
-## Reported results
-
-- The user confirmed trophy-based unlock requirements, cycle order, and cooldown behavior.
-- The user confirmed that unlocked powers persist after restarting the game.
-- The user confirmed that cycle lists remain isolated between worlds A and B.
-- The user confirmed shortcut changes through cycleforsakenpower reload and configuration loading after restarting the game.
-- The user verified the updated DLL's behavior in the build menu, inventory, console, and pause menu: cycling works in the build menu and inventory and is blocked in the console and pause menu.
-- The user confirmed that cycling is blocked while the build-menu search field has input focus.
-
-All checks in the current manual test scope have been reported as passed by the user. Multiplayer, the separate boss-death-event scenario, and additional interfaces remain outside this scope. The Valheim build and exact tested DLL identifier were not recorded with these confirmations.

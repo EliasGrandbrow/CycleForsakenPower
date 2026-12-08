@@ -43,3 +43,5 @@ After installing the mod, visit the sacrificial stones and select each power you
 ## Credits
 
 Inspired by [CycleForsakenPower by sephalon](https://thunderstore.io/c/valheim/p/sephalon/CycleForsakenPower/), with an added requirement to bring back each boss trophy and claim its power at the sacrificial stones before you can cycle to it.
+
+All checks in the current [manual test plan](TESTING.md) have passed.
