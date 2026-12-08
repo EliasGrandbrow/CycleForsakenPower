@@ -39,3 +39,7 @@ Save your changes, then run `cycleforsakenpower reload` in the game console to a
 Only the client needs the mod.
 
 After installing the mod, visit the sacrificial stones and select each power you want to cycle through, even if you have used it before.
+
+## Credits
+
+Inspired by [CycleForsakenPower by sephalon](https://thunderstore.io/c/valheim/p/sephalon/CycleForsakenPower/), with an added requirement to bring back each boss trophy and claim its power at the sacrificial stones before you can cycle to it.
