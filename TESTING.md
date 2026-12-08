@@ -1,6 +1,8 @@
 # Manual in-game checks
 
-Use a disposable character and two test worlds, A and B. Close the console before pressing F8. Record the game/mod build and results; this document is a current regression plan, not a claim that every check has passed.
+Use a disposable character and two test worlds, A and B. Close the console before pressing F8. Record the game/mod build and results when repeating this regression plan.
+
+The user reported that all checks in this manual plan passed on 2026-12-09. Multiplayer remains outside this completed pass.
 
 ## Setup
 
