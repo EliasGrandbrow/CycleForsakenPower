@@ -55,6 +55,6 @@ Multiplayer and additional interface scenarios are outside the current manual te
 ## Reported results
 
 - The user verified that switching was blocked in the inventory, console, and pause menu before the inventory behavior changed. Console and pause-menu blocking are retained.
-- Inventory and build-menu switching without text input focus are now enabled in code and still need an in-game recheck with the updated DLL. Shops and text viewers no longer block switching by their visibility alone.
+- The user verified the updated DLL's behavior in the build menu, inventory, and pause menu: cycling works in the build menu and inventory and remains blocked in the pause menu. This report does not separately confirm the focused build-search-field case. Shops and text viewers no longer block switching by their visibility alone.
 
 // [todo] Complete the remaining in-scope checks and record actual results.
