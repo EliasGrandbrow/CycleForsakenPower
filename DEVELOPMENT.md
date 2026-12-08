@@ -17,6 +17,8 @@ Automatic C# source discovery is disabled. The project explicitly includes the P
 
 Plugin owns BepInEx initialization, console configuration reload, Harmony registration, and cleanup. PowerWheelRuntime composes the wheel and input services and drives their updates. PowerWheelInput owns shortcut handling and UI/text-focus checks. Initialization failure disables the plugin and attempts both runtime disposal and patch removal independently; a cleanup failure does not skip the remaining cleanup steps.
 
+Shortcut polling uses BepInEx UnityInput to check the main key and required modifiers while allowing other held keys. KeyboardShortcut.IsDown is intentionally not used: its exact-combination check rejects movement and sprint keys held alongside the wheel shortcut.
+
 Build paths default to the standard Windows Steam installation and Thunderstore Mod Manager's Default Valheim profile. For other installations, set `GamePath` to the folder containing `valheim_Data` and `BepInExCore` to the folder containing `BepInEx.dll` and `0Harmony.dll`:
 
 ```powershell

@@ -1,4 +1,7 @@
+using System.Linq;
+using BepInEx;
 using TMPro;
+using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -23,7 +26,12 @@ namespace CycleForsakenPower
                 return;
             }
 
-            if (_modConfig.CycleKey.Value.IsDown())
+            var shortcut = _modConfig.CycleKey.Value;
+            if (
+                shortcut.MainKey != KeyCode.None
+                && UnityInput.Current.GetKeyDown(shortcut.MainKey)
+                && shortcut.Modifiers.All(modifier => UnityInput.Current.GetKey(modifier))
+            )
             {
                 _powerWheelController.Toggle();
             }
