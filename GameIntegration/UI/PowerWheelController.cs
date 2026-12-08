@@ -207,16 +207,33 @@ namespace CycleForsakenPower
 
         internal void Dispose()
         {
-            _powerSelection.Cancel();
-            if (_radialBase && (IsDisplaying(_radialBase) || IsOpening))
+            try
             {
-                PowerWheelAccess.Close.Invoke(_radialBase, new object[] { true });
+                _powerSelection.Cancel();
             }
-
-            _powersByElement.Clear();
-            RestoreHints();
-            _radialBase = null;
-            _player = null;
+            finally
+            {
+                try
+                {
+                    if (_radialBase && (IsDisplaying(_radialBase) || IsOpening))
+                    {
+                        PowerWheelAccess.Close.Invoke(_radialBase, new object[] { true });
+                    }
+                }
+                finally
+                {
+                    _powersByElement.Clear();
+                    try
+                    {
+                        RestoreHints();
+                    }
+                    finally
+                    {
+                        _radialBase = null;
+                        _player = null;
+                    }
+                }
+            }
         }
 
         private void Confirm(RadialBase radial)

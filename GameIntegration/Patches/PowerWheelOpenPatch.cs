@@ -8,7 +8,7 @@ namespace CycleForsakenPower
     {
         private static bool Prefix(RadialBase radial)
         {
-            return Plugin.PowerWheelController?.InitializeFromNativeOpen(radial) != true;
+            return Plugin.Runtime?.PowerWheelController.InitializeFromNativeOpen(radial) != true;
         }
     }
 }

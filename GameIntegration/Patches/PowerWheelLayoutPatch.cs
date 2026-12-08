@@ -8,7 +8,7 @@ namespace CycleForsakenPower
     {
         private static bool Prefix(RadialBase __instance)
         {
-            if (Plugin.PowerWheelController?.Owns(__instance) != true)
+            if (Plugin.Runtime?.PowerWheelController.Owns(__instance) != true)
             {
                 return true;
             }

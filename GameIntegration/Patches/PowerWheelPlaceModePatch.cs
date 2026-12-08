@@ -8,7 +8,7 @@ namespace CycleForsakenPower
     {
         private static bool Prefix(RadialBase __instance, ref bool __result)
         {
-            var powerWheelController = Plugin.PowerWheelController;
+            var powerWheelController = Plugin.Runtime?.PowerWheelController;
             if (powerWheelController == null || (!powerWheelController.IsOpeningFor(__instance) && !powerWheelController.Owns(__instance)))
             {
                 return true;

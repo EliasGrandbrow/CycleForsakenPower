@@ -13,7 +13,9 @@ Use PowerShell, a .NET SDK, an installed copy of Valheim, and BepInEx 5 for Valh
 
 The formatter restores the pinned CSharpier tool on first use. The analyzer uses CycleForsakenPower.csproj and GameReferences.props to check SDK code-style diagnostics. Run ./analyze.ps1 without -Check to apply supported fixes. The existing build.ps1 remains the packaging build. The build writes `dist/CycleForsakenPower.dll`. Copy it to `BepInEx/plugins/CycleForsakenPower/` in the active client profile.
 
-Automatic C# source discovery is disabled. The project explicitly includes root C# files and the Powers, UI, and Patches folders, following the same approach as DeathExperience. The direct compiler build reads the project's evaluated Compile items, so source inclusion is maintained in the project file only.
+Automatic C# source discovery is disabled. The project explicitly includes GameIntegration/**/*.cs, following the same approach as DeathExperience. All plugin sources live under GameIntegration; related configuration, input, powers, UI, and patches are grouped in subfolders. The direct compiler build reads the project's evaluated Compile items, so source inclusion is maintained in the project file only.
+
+Plugin owns BepInEx initialization, console configuration reload, Harmony registration, and cleanup. PowerWheelRuntime composes the wheel and input services and drives their updates. PowerWheelInput owns shortcut handling and UI/text-focus checks. Initialization failure disables the plugin and attempts both runtime disposal and patch removal independently; a cleanup failure does not skip the remaining cleanup steps.
 
 Build paths default to the standard Windows Steam installation and Thunderstore Mod Manager's Default Valheim profile. For other installations, set `GamePath` to the folder containing `valheim_Data` and `BepInExCore` to the folder containing `BepInEx.dll` and `0Harmony.dll`:
 
