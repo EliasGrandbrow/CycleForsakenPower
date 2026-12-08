@@ -8,7 +8,6 @@ Use PowerShell, a .NET SDK, an installed copy of Valheim, and BepInEx 5 for Valh
 ./format.ps1
 ./format.ps1 -Check
 ./analyze.ps1 -Check
-./check.ps1
 ./build.ps1
 ```
 
@@ -30,4 +29,4 @@ A Harmony postfix on `ItemStand.DelayedPowerActivation` records completed trophy
 
 ## Shared tooling
 
-The local format.ps1, analyze.ps1, and check.ps1 delegate to ../scripts. Keep that folder next to the repository. Formatting uses this repository's pinned CSharpier and configuration. Analysis uses the shared diagnostics and discovers this repository's root C# projects and projects in folders ending in Checks. The check runner executes only those check projects; if none exist, it reports that no automated checks are available. Build scripts remain local to each repository.
+The local format.ps1 and analyze.ps1 delegate to ../scripts. Keep that folder next to the repository. Formatting uses the CSharpier version pinned in ../scripts/.config/dotnet-tools.json and this repository's formatting configuration. Analysis uses the shared diagnostics and discovers this repository's root C# projects and projects in folders ending in Checks. Build scripts remain local to each repository.
