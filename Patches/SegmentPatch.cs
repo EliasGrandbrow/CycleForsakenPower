@@ -1,7 +1,7 @@
 using HarmonyLib;
 using Valheim.UI;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     [HarmonyPatch(typeof(RadialBase), "UpdateSegmentInfo")]
     internal static class SegmentPatch

@@ -1,7 +1,7 @@
 using BepInEx.Configuration;
 using UnityEngine;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     internal sealed class ModConfig
     {
@@ -14,7 +14,7 @@ namespace CycleForsakenPower
             IconPack = config.Bind(
                 "Appearance",
                 "IconPack",
-                CycleForsakenPower.IconPack.Rendered,
+                ForsakenPowerWheel.IconPack.Rendered,
                 "Boss trophy artwork: Rendered uses game-model captures; Original uses native trophy icons without enlargement. Applies when the wheel is next opened."
             );
             CycleKey = config.Bind(

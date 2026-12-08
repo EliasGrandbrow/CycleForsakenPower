@@ -2,7 +2,7 @@ using System;
 using BepInEx.Logging;
 using UnityEngine;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     internal sealed class Runtime : IDisposable
     {

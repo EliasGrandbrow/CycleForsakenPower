@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Valheim.UI;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     internal sealed class Controller
     {

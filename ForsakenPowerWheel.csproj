@@ -17,7 +17,7 @@
     </ItemGroup>
     <ItemGroup>
         <EmbeddedResource Include="Assets/Icons/Rendered/*.png">
-            <LogicalName>CycleForsakenPower.Icons.Rendered.%(Filename)%(Extension)</LogicalName>
+            <LogicalName>ForsakenPowerWheel.Icons.Rendered.%(Filename)%(Extension)</LogicalName>
         </EmbeddedResource>
     </ItemGroup>
 </Project>

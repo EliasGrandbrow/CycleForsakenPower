@@ -1,7 +1,7 @@
 using HarmonyLib;
 using Valheim.UI;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     [HarmonyPatch(typeof(KeyHintsRadial), nameof(KeyHintsRadial.UpdateRadialHints))]
     internal static class HintPatch

@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     internal sealed class InputHandler
     {

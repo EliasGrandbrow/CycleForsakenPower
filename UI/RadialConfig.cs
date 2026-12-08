@@ -1,7 +1,7 @@
 using UnityEngine;
 using Valheim.UI;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     internal sealed class RadialConfig : IRadialConfig
     {

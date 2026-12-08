@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     internal sealed class IconLayout : IDisposable
     {

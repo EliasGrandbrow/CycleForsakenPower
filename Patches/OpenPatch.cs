@@ -1,7 +1,7 @@
 using HarmonyLib;
 using Valheim.UI;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     [HarmonyPatch(typeof(OpenRadialConfig), nameof(OpenRadialConfig.InitRadialConfig))]
     internal static class OpenPatch

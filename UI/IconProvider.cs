@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     internal sealed class IconProvider : IDisposable
     {
@@ -23,7 +23,7 @@ namespace CycleForsakenPower
             {
                 return powerDefinition.TrophyIcon;
             }
-            var name = "CycleForsakenPower.Icons." + _modConfig.IconPack.Value + "." + powerDefinition.Id + ".png";
+            var name = "ForsakenPowerWheel.Icons." + _modConfig.IconPack.Value + "." + powerDefinition.Id + ".png";
             if (_sprites.TryGetValue(name, out var sprite))
             {
                 return sprite ? sprite : powerDefinition.TrophyIcon;

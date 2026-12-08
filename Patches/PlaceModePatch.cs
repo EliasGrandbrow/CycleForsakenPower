@@ -1,7 +1,7 @@
 using HarmonyLib;
 using Valheim.UI;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     [HarmonyPatch(typeof(RadialBase), "get_InRadialBlockingPlaceMode")]
     internal static class PlaceModePatch

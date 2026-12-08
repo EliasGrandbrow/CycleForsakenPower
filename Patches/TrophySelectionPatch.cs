@@ -1,6 +1,6 @@
 using HarmonyLib;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     // Record only a completed selection from a trophy stand, never from our cycle.
     [HarmonyPatch(typeof(ItemStand), "DelayedPowerActivation")]

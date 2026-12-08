@@ -1,7 +1,7 @@
 using System.Linq;
 using UnityEngine;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     internal sealed class PowerDefinition
     {

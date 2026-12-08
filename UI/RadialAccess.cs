@@ -3,7 +3,7 @@ using HarmonyLib;
 using UnityEngine.UI;
 using Valheim.UI;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     internal static class RadialAccess
     {

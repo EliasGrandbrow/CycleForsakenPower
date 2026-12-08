@@ -2,7 +2,7 @@ using System;
 using BepInEx;
 using HarmonyLib;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     [BepInPlugin(PluginId, "Forsaken Power Wheel", "1.0.0")]
     public sealed class Plugin : BaseUnityPlugin

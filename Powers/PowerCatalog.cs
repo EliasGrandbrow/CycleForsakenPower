@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     internal static class PowerCatalog
     {

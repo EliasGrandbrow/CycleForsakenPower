@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     internal sealed class PowerSelection
     {

@@ -1,4 +1,4 @@
-namespace CycleForsakenPower
+namespace ForsakenPowerWheel
 {
     internal enum IconPack
     {
