@@ -36,12 +36,15 @@ Save your changes, then run `forsakenpowerwheel reload` in the game console to a
 
 Set `IconPack` to `Rendered` for trophy model images or `Original` for the game's standard trophy icons.
 
+## Compatibility
+
+Forsaken Power Wheel is a client-side mod: install it on your client only. No server installation is required, and other players do not need the mod.
+
 ## Installation
 
 - **Manual installation.** Install BepInEx 5 for Valheim, create a `ForsakenPowerWheel` folder under `BepInEx/plugins`, and copy `ForsakenPowerWheel.dll` into it.
 - **Mod manager.** Follow your mod manager's installation instructions.
 
-Only the client needs the mod.
 
 After installing the mod, visit the sacrificial stones and select each power you want to cycle through, even if you have used it before.
 
