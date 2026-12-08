@@ -38,5 +38,26 @@ namespace CycleForsakenPower
         internal static readonly MethodInfo UpdateSelection = AccessTools.Method(typeof(RadialBase), "UpdateSelection");
         internal static readonly MethodInfo Deselect = AccessTools.Method(typeof(RadialBase), "Deselect");
         internal static readonly MethodInfo Close = AccessTools.Method(typeof(RadialBase), "Close");
+
+        internal static bool EnsureRadialData(Hud hud)
+        {
+            if (RadialData.SO)
+            {
+                return true;
+            }
+            var radialDataInitializer = hud.GetComponentInChildren<RadialDataInitializer>(true);
+            if (!radialDataInitializer)
+            {
+                return false;
+            }
+            var radialDataSO =
+                AccessTools.Field(typeof(RadialDataInitializer), "_dataObject").GetValue(radialDataInitializer) as RadialDataSO;
+            if (!radialDataSO)
+            {
+                return false;
+            }
+            RadialData.Init(radialDataSO);
+            return true;
+        }
     }
 }

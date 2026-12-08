@@ -9,14 +9,18 @@ namespace CycleForsakenPower
     {
         private readonly Transform _wheelTransform;
         private readonly Quaternion _originalWheelRotation;
+        private readonly Vector3 _originalWheelScale;
         private readonly Transform _centerIconTransform;
         private readonly Quaternion _originalCenterRotation;
         private readonly Dictionary<Transform, Quaternion> _iconRotations = [];
 
-        internal PowerWheelOrientation(RadialBase radial)
+        internal PowerWheelOrientation(RadialBase radial, float scale)
         {
             _wheelTransform = radial.transform;
             _originalWheelRotation = _wheelTransform.localRotation;
+            _originalWheelScale = _wheelTransform.localScale;
+            _wheelTransform.localScale =
+                _originalWheelScale * (float.IsNaN(scale) || float.IsInfinity(scale) ? 1f : Mathf.Clamp(scale, 0.25f, 1.5f));
             _centerIconTransform = PowerWheelAccess.CenterIcon(PowerWheelAccess.ElementInfo(radial)).transform;
             _originalCenterRotation = _centerIconTransform.localRotation;
             TrackIcon(_centerIconTransform);
@@ -51,6 +55,7 @@ namespace CycleForsakenPower
             if (_wheelTransform)
             {
                 _wheelTransform.localRotation = _originalWheelRotation;
+                _wheelTransform.localScale = _originalWheelScale;
             }
 
             if (_centerIconTransform)

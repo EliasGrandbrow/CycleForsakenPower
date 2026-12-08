@@ -8,6 +8,7 @@ namespace CycleForsakenPower
     internal sealed class PowerWheelController
     {
         private readonly PowerSelection _powerSelection;
+        private readonly ModConfig _modConfig;
         private readonly PowerIconProvider _powerIconProvider;
         private readonly PowerRadialConfig _powerRadialConfig;
         private readonly Func<bool> _isInputBlocked;
@@ -25,11 +26,13 @@ namespace CycleForsakenPower
 
         internal PowerWheelController(
             MonoBehaviour monoBehaviour,
+            ModConfig modConfig,
             PowerIconProvider powerIconProvider,
             Func<bool> isInputBlocked,
             Action<string> logError
         )
         {
+            _modConfig = modConfig;
             _powerIconProvider = powerIconProvider;
             _powerSelection = new PowerSelection(monoBehaviour, logError);
             _powerRadialConfig = new PowerRadialConfig(this);
@@ -87,10 +90,15 @@ namespace CycleForsakenPower
                 || !Hud.instance
                 || !Hud.instance.m_radialMenu
                 || Hud.InRadial()
-                || !RadialData.SO
                 || _isInputBlocked()
             )
             {
+                return;
+            }
+
+            if (!PowerWheelAccess.EnsureRadialData(Hud.instance))
+            {
+                _logError("Power wheel cannot open: native radial settings are unavailable.");
                 return;
             }
 
@@ -142,7 +150,7 @@ namespace CycleForsakenPower
         internal void Construct(RadialBase radial)
         {
             RestoreOrientation();
-            _powerWheelOrientation = new PowerWheelOrientation(radial);
+            _powerWheelOrientation = new PowerWheelOrientation(radial, _modConfig.WheelScale.Value);
             _powerIconLayout = new PowerIconLayout();
             _powersByElement.Clear();
             var elements = new List<RadialMenuElement>();

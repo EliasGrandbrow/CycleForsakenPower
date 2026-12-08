@@ -8,9 +8,19 @@ namespace CycleForsakenPower
         internal ConfigEntry<KeyboardShortcut> CycleKey { get; }
 
         internal ConfigEntry<IconPack> IconPack { get; }
+        internal ConfigEntry<float> WheelScale { get; }
 
         internal ModConfig(ConfigFile config)
         {
+            WheelScale = config.Bind(
+                "Appearance",
+                "WheelScale",
+                1f,
+                new ConfigDescription(
+                    "Uniform wheel scale, including icons, sectors and center. 1 is the original size. Applies on next opening.",
+                    new AcceptableValueRange<float>(0.25f, 1.5f)
+                )
+            );
             IconPack = config.Bind(
                 "Appearance",
                 "IconPack",

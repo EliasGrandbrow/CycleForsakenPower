@@ -52,3 +52,5 @@ After installing the mod, visit the sacrificial stones and select each power you
 The power wheel is awaiting an in-game verification pass using the updated [manual test plan](TESTING.md).
 
 Set Appearance.IconPack to Original to use the game's native trophy sprites in both sectors and center. Their aspect ratio is preserved and they are never enlarged beyond their sprite pixel dimensions in UI units (normal game UI scaling still applies).
+
+Appearance.WheelScale uniformly scales the complete wheel (sectors, icons, center and spacing). Default: 1.0; range: 0.25 to 1.5. Try 0.6 with Original icons, then adjust. Run cycleforsakenpower reload and reopen the wheel after editing. This multiplier also scales Original icons; values below 1 make them smaller without enlarging their source sprites.
