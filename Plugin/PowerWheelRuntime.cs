@@ -12,12 +12,8 @@ namespace CycleForsakenPower
         internal PowerWheelRuntime(MonoBehaviour monoBehaviour, ModConfig modConfig, ManualLogSource manualLogSource)
         {
             _powerIconProvider = new PowerIconProvider(modConfig, message => manualLogSource.LogError(message));
-            PowerWheelController = new PowerWheelController(
-                monoBehaviour,
-                modConfig,
-                _powerIconProvider,
-                PowerWheelInput.IsInputBlocked,
-                message => manualLogSource.LogError(message)
+            PowerWheelController = new PowerWheelController(monoBehaviour, _powerIconProvider, PowerWheelInput.IsInputBlocked, message =>
+                manualLogSource.LogError(message)
             );
             _powerWheelInput = new PowerWheelInput(modConfig, PowerWheelController);
         }

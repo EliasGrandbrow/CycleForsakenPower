@@ -8,7 +8,6 @@ namespace CycleForsakenPower
     internal sealed class PowerWheelController
     {
         private readonly PowerSelection _powerSelection;
-        private readonly ModConfig _modConfig;
         private readonly PowerIconProvider _powerIconProvider;
         private readonly PowerRadialConfig _powerRadialConfig;
         private readonly Func<bool> _isInputBlocked;
@@ -26,13 +25,11 @@ namespace CycleForsakenPower
 
         internal PowerWheelController(
             MonoBehaviour monoBehaviour,
-            ModConfig modConfig,
             PowerIconProvider powerIconProvider,
             Func<bool> isInputBlocked,
             Action<string> logError
         )
         {
-            _modConfig = modConfig;
             _powerIconProvider = powerIconProvider;
             _powerSelection = new PowerSelection(monoBehaviour, logError);
             _powerRadialConfig = new PowerRadialConfig(this);
@@ -150,7 +147,7 @@ namespace CycleForsakenPower
         internal void Construct(RadialBase radial)
         {
             RestoreOrientation();
-            _powerWheelOrientation = new PowerWheelOrientation(radial, _modConfig.WheelScale.Value);
+            _powerWheelOrientation = new PowerWheelOrientation(radial, _powerIconProvider.UseOriginalSize ? 0.6f : 1f);
             _powerIconLayout = new PowerIconLayout();
             _powersByElement.Clear();
             var elements = new List<RadialMenuElement>();
@@ -403,12 +400,7 @@ namespace CycleForsakenPower
                     : PowerCatalog.GetPower(_player.GetGuardianPowerName());
             var image = PowerWheelAccess.CenterIcon(PowerWheelAccess.ElementInfo(radial));
             image.sprite = power == null ? null : _powerIconProvider.GetIcon(power);
-            _powerIconLayout.Apply(
-                image,
-                _powerIconProvider.UseOriginalSize,
-                _powerWheelOrientation.Scale,
-                _modConfig.CenterIconScale.Value
-            );
+            _powerIconLayout.Apply(image, _powerIconProvider.UseOriginalSize, _powerWheelOrientation.Scale, 1.5f);
             image.gameObject.SetActive(image.sprite);
         }
     }

@@ -53,6 +53,5 @@ The power wheel is awaiting an in-game verification pass using the updated [manu
 
 Set Appearance.IconPack to Original to use the game's native trophy sprites in both sectors and center. Their aspect ratio is preserved and they are never enlarged beyond their sprite pixel dimensions in UI units (normal game UI scaling still applies).
 
-Appearance.WheelScale scales wheel geometry, center area and sector spacing while keeping sector and center icon screen sizes unchanged. Default: 1.0; range: 0.25 to 1.5. Try 0.6 with Original icons, then adjust. Run cycleforsakenpower reload and reopen the wheel after editing. Original icons keep their native size at every wheel scale.
 
-Appearance.CenterIconScale changes only the center artwork: default 1.0, range 0.5 to 3.0. Try 1.5 for a larger current/hovered trophy. The center circle, cancel area and sector icons keep their sizes. This explicit multiplier can enlarge Original artwork. Reload settings with cycleforsakenpower reload.
+Wheel geometry uses a fixed scale of 1.0 for Rendered and 0.6 for Original. Sector icons keep their screen sizes; the center artwork is enlarged by a fixed factor of 1.5. Scale settings are not exposed.
