@@ -6,4 +6,4 @@ Rendered uses the approved captures from the export session 20261209-045038-312.
 
 Generated uses the second illustration attempt for the six other bosses, with TrophyDragonQueenGnerated.png from the approved session for Moder. Built-in imagegen received each boss capture plus the original Moder inventory icon and approved Moder illustration as a before/after style reference. The shared request preserved identity, silhouette, proportions and materials while refining textures and lighting, on a transparent background. These are generated illustrations rather than exact model captures.
 
-The center of the wheel continues to use the native status-effect icon. Locked sectors never request their trophy artwork.
+The center uses the selected pack for the current or hovered power, sharing cached sprites with the sectors. Locked sectors never request their trophy artwork.

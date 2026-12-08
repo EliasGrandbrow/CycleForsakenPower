@@ -389,7 +389,7 @@ namespace CycleForsakenPower
                     ? hoveredPower
                     : PowerCatalog.GetPower(_player.GetGuardianPowerName());
             var image = PowerWheelAccess.CenterIcon(PowerWheelAccess.ElementInfo(radial));
-            image.sprite = power?.StatusEffect?.m_icon;
+            image.sprite = power == null ? null : _powerIconProvider.GetIcon(power);
             image.preserveAspect = true;
             image.gameObject.SetActive(image.sprite);
         }

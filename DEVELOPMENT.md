@@ -27,7 +27,7 @@ Build paths default to the standard Windows Steam installation and Thunderstore 
 
 ## Integration notes
 
-Disable other mods that provide the same power-selection functionality. Replace an earlier DLL instead of keeping both copies. Harmony is supplied by BepInEx; Jötunn is not required.
+Disable other mods that provide the same power-selection functionality. Replace an earlier DLL instead of keeping both copies. Harmony is supplied by BepInEx; JГ¶tunn is not required.
 
 A Harmony postfix on `ItemStand.DelayedPowerActivation` records completed trophy selections. Unlocks are stored in `Player.m_customData` per world UID and saved with the character. The existing selectedAtStone.v1 keys and saved power IDs are unchanged.
 
@@ -35,7 +35,7 @@ The power wheel reuses Hud.instance.m_radialMenu, RadialBase, IRadialConfig, the
 
 Our wheel is rotated clockwise by half a sector so the fourth power, Moder, is centered at the bottom and Eikthyr is just right of the top centerline. Mouse and controller directions are transformed into the native wheel's coordinate system for hover and confirmation. Icons stay upright; the native wheel and center-image rotations are restored afterward.
 
-Boss-sector icons are embedded PNG resources selected by Appearance.IconPack (Rendered by default, or Generated). PowerIconProvider lazily caches owned sprites and textures and releases them on runtime disposal. Missing or invalid resources fall back to the native trophy icon and are logged once. Reopening the wheel applies a changed pack; existing elements retain their sprites until then. Both the project and direct compiler build use the same EmbeddedResource logical names. The center uses the status-effect icon. Selection reuses that ItemStand's m_activatePowerEffects, m_activatePowerEffectsPlayer, and m_powerActivationDelay, then calls Player.SetGuardianPower. It does not activate the gameplay buff or change the cooldown. Missing native stand data is logged and the selection is refused. Pending selection is cancelled on death, teleport, sleep, player replacement, world change, or plugin disposal. An externally changed selected power is not overwritten when the delay expires.
+Boss-sector icons are embedded PNG resources selected by Appearance.IconPack (Rendered by default, or Generated). PowerIconProvider lazily caches owned sprites and textures and releases them on runtime disposal. Missing or invalid resources fall back to the native trophy icon and are logged once. Reopening the wheel applies a changed pack; existing elements retain their sprites until then. Both the project and direct compiler build use the same EmbeddedResource logical names. The center uses PowerIconProvider for the current or hovered power, matching sector artwork. Selection reuses that ItemStand's m_activatePowerEffects, m_activatePowerEffectsPlayer, and m_powerActivationDelay, then calls Player.SetGuardianPower. It does not activate the gameplay buff or change the cooldown. Missing native stand data is logged and the selection is refused. Pending selection is cancelled on death, teleport, sleep, player replacement, world change, or plugin disposal. An externally changed selected power is not overwritten when the delay expires.
 
 Inspection of the installed game assemblies confirms that Player.Save writes m_guardianPower into character data, and Player.Load reads it and calls SetGuardianPower. The mod does not change the selected power on world entry.
 
