@@ -9,7 +9,7 @@ namespace CycleForsakenPower
     {
         private readonly Dictionary<RectTransform, Vector2> _originalSizes = [];
 
-        internal void Apply(Image image, bool useOriginalSize, float wheelScale)
+        internal void Apply(Image image, bool useOriginalSize, float wheelScale, float iconScale = 1f)
         {
             image.preserveAspect = true;
             var rectTransform = image.rectTransform;
@@ -26,8 +26,10 @@ namespace CycleForsakenPower
                 size = nativeSize * fit;
             }
             // Counteract root scaling for artwork only; sector geometry and center hit area still follow the wheel.
-            rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x / wheelScale);
-            rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y / wheelScale);
+            var sizeMultiplier =
+                (float.IsNaN(iconScale) || float.IsInfinity(iconScale) ? 1f : Mathf.Clamp(iconScale, 0.5f, 3f)) / wheelScale;
+            rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x * sizeMultiplier);
+            rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y * sizeMultiplier);
         }
 
         public void Dispose()

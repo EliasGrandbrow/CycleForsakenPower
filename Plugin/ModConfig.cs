@@ -9,9 +9,19 @@ namespace CycleForsakenPower
 
         internal ConfigEntry<IconPack> IconPack { get; }
         internal ConfigEntry<float> WheelScale { get; }
+        internal ConfigEntry<float> CenterIconScale { get; }
 
         internal ModConfig(ConfigFile config)
         {
+            CenterIconScale = config.Bind(
+                "Appearance",
+                "CenterIconScale",
+                1f,
+                new ConfigDescription(
+                    "Center artwork size multiplier, independent of wheel geometry and sector icons. 1 preserves its normal size. Values above 1 also enlarge Original icons.",
+                    new AcceptableValueRange<float>(0.5f, 3f)
+                )
+            );
             WheelScale = config.Bind(
                 "Appearance",
                 "WheelScale",

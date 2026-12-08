@@ -403,7 +403,12 @@ namespace CycleForsakenPower
                     : PowerCatalog.GetPower(_player.GetGuardianPowerName());
             var image = PowerWheelAccess.CenterIcon(PowerWheelAccess.ElementInfo(radial));
             image.sprite = power == null ? null : _powerIconProvider.GetIcon(power);
-            _powerIconLayout.Apply(image, _powerIconProvider.UseOriginalSize, _powerWheelOrientation.Scale);
+            _powerIconLayout.Apply(
+                image,
+                _powerIconProvider.UseOriginalSize,
+                _powerWheelOrientation.Scale,
+                _modConfig.CenterIconScale.Value
+            );
             image.gameObject.SetActive(image.sprite);
         }
     }
