@@ -12,17 +12,15 @@ Honestly, this feels like it should be part of the base game. Being able to swit
 
 ## What it does
 
-Forsaken Power Wheel remembers powers you select by interacting with mounted boss trophies. Wait for the game's selection to finish. Walking near the stones or mounting a trophy alone does not unlock its power for cycling.
+Claim a power at the sacrificial stones once, then select it anywhere through the wheel. Unlocks are saved with your character separately for each world. Picking up or mounting a trophy does not unlock its power: the selection at the stone must finish. Newly claimed powers appear even if the wheel is already open, and removing a trophy does not remove its unlock.
 
-Having to visit the stones is intentional. Cycling through powers based only on world progress could let you use a newly defeated boss's power before ever claiming it at the stones. This mod keeps that journey part of progression: in each world, your character must visit the stones and select each power at least once. Defeated another boss? Bring its trophy back, mount it, and claim the power before you can cycle to it anywhere else.
+Press **F8** to open the wheel and click an available power to select it. Press F8 again, press Escape, or click the center to cancel. Hovering previews a power in the center; moving back to the center shows your current power. Locked sectors remain empty. The seven powers keep their progression order clockwise from the upper right, with Moder at the bottom.
 
-The wheel has seven fixed sectors, clockwise from the upper right: Eikthyr, The Elder, Bonemass, Moder, Yagluth, The Queen, and Fader. Moder is centered at the bottom. Unlocked sectors show their boss-trophy icons; locked sectors stay empty and cannot be selected. Unlocks belong to this character in the current world and are saved with the character. Removing a trophy does not remove its unlock. If you open the wheel while a stone selection is still completing, its sector gains an icon and becomes selectable as soon as the selection finishes.
+Switching plays the normal stone-selection effects and changes your power after the game's delay. It does not activate the ability or reset its cooldown; use the game's usual control to activate it. Selecting your current power simply closes the wheel.
 
-Press F8 again or Escape to close the wheel without changing power. Click an unlocked sector to select it. The center shows the current power icon, or the hovered power icon; clicking the center cancels. Selecting the current power closes the wheel without replaying its effects. The wheel contains no names or descriptions. It can open with no powers discovered in this world: sectors stay empty, while a power carried from another world remains selected and visible in the center. Opening or cancelling never resets it or unlocks its sector here.
+Entering another world keeps your selected power, including its center preview, but only powers claimed in that world can be selected from the wheel. You can open an empty wheel before claiming your first power there without losing the power you brought with you.
 
-Choosing a different power plays the game's trophy-selection effects and applies the power after the trophy stand's delay. Another selection cannot start while that change is pending. A quick tap of F8 opens the wheel; holding or releasing it does not select a power. Use the game's usual control to activate the selected power.
-
-The wheel does not pause the game. It can open in the inventory/crafting interface, build menu, shop, and text viewer. It is blocked while the console or pause menu is open, while typing in chat, or while a text input field has focus, including build-menu search. A visible search field does not block it unless it has input focus.
+The wheel does not pause the game. It works in the inventory and build menu, including while movement keys are held. It stays closed in the pause menu or console and while typing, including in the build-menu search field. A visible search field alone does not block it.
 
 ## Configuration
 
