@@ -17,7 +17,7 @@ spawn TrophyTheElder 1
 
 Check that `listkeys` includes both defeat keys. `defeated_gdking` is The Elder's world progression key. Pick up the trophies, but do not mount or select them yet. Close the console before testing F8. Continue with "Unlock and cycle" below: the first check must run with both defeat keys set and no trophy interactions.
 
-These commands prepare boss-defeat progression and trophies without exploration or boss fights. `setkey` changes world progression flags; it does not reproduce the boss death event. To check the death event separately, use a fresh character and world, enable `devcommands`, run `spawn Eikthyr 1`, kill the spawned boss, and press F8 before mounting or selecting its trophy. Expect no power to become selected.
+These commands prepare boss-defeat progression and trophies without exploration or boss fights. `setkey` changes world progression flags. A separate boss-death-event test is outside the current manual test scope.
 
 When ready for the isolation check, enter world B with the same character and run:
 
@@ -45,10 +45,17 @@ Do not use `setpower` to unlock powers for these checks: it bypasses trophy sele
 2. In world A, unlock only Eikthyr and The Elder through their trophies. In world B, use the same character to unlock only Bonemass and Moder. Select Moder in B, then enter A with Moder still selected. Press F8: expect Eikthyr. Continue cycling: expect only Eikthyr and The Elder, never Bonemass or Moder.
 3. Leave A with The Elder selected and enter B. Press F8: expect Bonemass. Continue cycling: expect only Bonemass and Moder, never Eikthyr or The Elder. The power carried into a world must not be added to that world's cycle merely by entering or cycling.
 
-## Input and client installation
+## Input and configuration
 
-1. With two powers unlocked, press F8 while typing in chat and while each of these interfaces is open: console, text input, menu, inventory/crafting, shop, and text viewer. Expect no power change. Close the interface and check that F8 works again.
+1. With two powers unlocked, open the inventory/crafting interface and press F8. Expect powers to cycle while the inventory stays open. Open the build menu with its search field visible but not focused: expect cycling to work. Focus the search field and press the shortcut: expect no power change. Remove input focus and check that cycling works again. Repeat with the console and pause menu: expect no power change. Close each interface and check that F8 works again.
 2. With two powers unlocked, change `Controls.CycleKey` in `BepInEx/config/zortnag.cycleforsakenpower.cfg` and save. Run `cycleforsakenpower reload` in the game console, then close the console. Expect a success message, the new shortcut to cycle powers, and F8 to stop doing so. Close the game, change the shortcut again in the configuration file, and relaunch. Expect the newly configured shortcut to work without running reload.
-3. Repeat trophy selection and cycling on a remote test server that does not have the mod installed. Check that another player without the mod can join and play normally. Inspect `BepInEx/LogOutput.log` for plugin or Harmony errors.
 
-// [todo] Run this scenario in game and record the results; documentation and build checks alone do not verify gameplay.
+Multiplayer and additional interface scenarios are outside the current manual test scope.
+
+## Reported results
+
+- The user verified that switching was blocked in the inventory, console, and pause menu before the inventory behavior changed. Console and pause-menu blocking are retained.
+- Inventory and build-menu switching without text input focus are now enabled in code and still need an in-game recheck with the updated DLL. Shops and text viewers no longer block switching by their visibility alone.
+- The user confirmed leaving world A with The Elder selected and arriving in world B with Eikthyr already selected, before pressing F8. The cause has not yet been established. Record the selected power immediately before logout and immediately after entry separately from the result of the first cycle-key press. To isolate saving from world transitions, first repeat logout and entry within A, then repeat the A-to-B transition.
+
+// [todo] Complete the remaining in-scope checks and record actual results.

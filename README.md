@@ -1,4 +1,4 @@
-﻿# Cycle Forsaken Power
+# Cycle Forsaken Power
 
 You've been running with Bonemass ever since you unlocked it. Now you're crossing half the map and wish you had Eikthyr. You're sailing into a headwind and want Moder. You're sowing crops and could use Yagluth's Farming bonus. Each time, changing powers means another trip to the sacrificial stones.
 
@@ -18,7 +18,7 @@ Having to visit the stones is intentional. Cycling through powers based only on 
 
 Unlocked powers cycle in this order: Eikthyr, The Elder, Bonemass, Moder, Yagluth, The Queen, and Fader. Only powers selected by this character in the current world are included. The list is saved with your character. Removing a trophy does not remove its unlock.
 
-The shortcut selects a power; use the game's usual control to activate it. Switching uses the game's own power-selection and cooldown behavior. The mod adds no on-screen messages. Cycling is blocked while typing in chat or while the console, text input, menu, inventory/crafting, shop, or text viewer is open.
+The shortcut selects a power; use the game's usual control to activate it. Switching uses the game's own power-selection and cooldown behavior. The mod adds no on-screen messages. Cycling works in the inventory/crafting interface, build menu, shop, and text viewer. It is blocked while the console or pause menu is open, while typing in chat, or while a text input field has focus, including build-menu search. A visible search field does not block cycling unless it has input focus.
 
 ## Configuration
 
