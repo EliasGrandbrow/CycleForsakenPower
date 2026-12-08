@@ -57,3 +57,5 @@ A fixed factor of 1.5 multiplies only the center Image dimensions after native s
 
 
 The unreleased mod uses GUID zortnag.forsakenpowerwheel, config file zortnag.forsakenpowerwheel.cfg and the same GUID prefix for per-world character discovery keys. No legacy command alias or data/config migration is provided. Visit the stones again to unlock powers under the new identity. The internal namespace and resource identifiers are implementation details.
+
+After a native stone selection completes and its unlock is recorded, TrophySelectionPatch refreshes the existing open wheel elements. Controller updates sprite visibility, selectable-element mapping and current-power highlight together, then refreshes center artwork. No radial reconstruction or opening animation is needed. The refresh requires the same player/world context and does not affect a closing wheel or native menus.

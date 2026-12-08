@@ -21,6 +21,7 @@ namespace ForsakenPowerWheel
             }
 
             PowerCatalog.RememberPower(player, powerId);
+            Plugin.Runtime?.Controller.RefreshUnlockedPowers();
         }
     }
 }

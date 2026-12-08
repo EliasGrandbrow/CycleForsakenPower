@@ -57,3 +57,7 @@ Do not use `setpower` to unlock powers for these checks: it bypasses trophy sele
 4. Press F8 while holding W, then W+D, then Shift+W. The wheel must open and close without first releasing the movement keys. With a configured modifier combination, the required modifier must still be held, but other held keys must not block it. KeyboardShortcut.Empty must never open the wheel.
 
 Multiplayer, the separate boss-death-event scenario, and additional interfaces are outside the current manual test scope. Inspect BepInEx/LogOutput.log for plugin, Harmony, radial-menu, and power-selection errors during this pass. These wheel checks have not yet been verified in game.
+
+## Unlock while wheel is open
+
+With an undiscovered power, start its selection at a mounted trophy and open F8 before the native delay completes. Its sector initially stays empty. At completion, the icon must appear without reopening the wheel, become selectable with mouse and controller, and receive the current-power highlight. Repeat with another power and verify other sectors remain unchanged. Close F8 before completion and verify reopening also shows the new unlock.

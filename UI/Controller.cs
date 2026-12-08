@@ -13,6 +13,7 @@ namespace ForsakenPowerWheel
         private readonly Func<bool> _isInputBlocked;
         private readonly Action<string> _logError;
         private readonly Dictionary<RadialMenuElement, PowerDefinition> _powersByElement = [];
+        private readonly Dictionary<PowerDefinition, EmoteElement> _elementsByPower = [];
         private readonly Dictionary<GameObject, bool> _hiddenHints = [];
         private RadialBase _radialBase;
         private Player _player;
@@ -145,20 +146,14 @@ namespace ForsakenPowerWheel
             _orientation = new Orientation(radial, _iconProvider.UseOriginalSize ? 0.6f : 1f);
             _iconLayout = new IconLayout();
             _powersByElement.Clear();
+            _elementsByPower.Clear();
             var elements = new List<RadialMenuElement>();
             foreach (var power in PowerCatalog.Powers)
             {
-                var unlocked = PowerCatalog.IsUnlocked(_player, power.Id) && power.StatusEffect;
                 var emoteElement = UnityEngine.Object.Instantiate(RadialData.SO.EmoteElement);
                 _orientation.TrackIcon(emoteElement.Icon.transform);
-                emoteElement.Init(new EmoteDataMapping { Emote = Emotes.Count, Sprite = unlocked ? _iconProvider.GetIcon(power) : null });
-                if (unlocked)
-                {
-                    _iconLayout.Apply(emoteElement.Icon, _iconProvider.UseOriginalSize, _orientation.Scale);
-                    _powersByElement.Add(emoteElement, power);
-                }
-
-                emoteElement.Activated = unlocked && _player.GetGuardianPowerName() == power.Id ? 1f : 0f;
+                _elementsByPower.Add(power, emoteElement);
+                UpdateElement(emoteElement, power);
                 elements.Add(emoteElement);
             }
 
@@ -200,6 +195,38 @@ namespace ForsakenPowerWheel
                     new Vector2(Mathf.Sin(angleRadians), Mathf.Cos(angleRadians)) * RadialData.SO.ElementsDistance;
                 elements[index].SetSegment(index, elements.Count);
             }
+        }
+
+        internal void RefreshUnlockedPowers()
+        {
+            if (!Owns(_radialBase) || _closing || !HasOriginalContext())
+            {
+                return;
+            }
+            foreach (var element in _elementsByPower)
+            {
+                UpdateElement(element.Value, element.Key);
+            }
+            UpdateCenter(_radialBase);
+            _orientation.KeepIconsUpright();
+        }
+
+        private void UpdateElement(EmoteElement emoteElement, PowerDefinition powerDefinition)
+        {
+            var unlocked = PowerCatalog.IsUnlocked(_player, powerDefinition.Id) && powerDefinition.StatusEffect;
+            emoteElement.Init(
+                new EmoteDataMapping { Emote = Emotes.Count, Sprite = unlocked ? _iconProvider.GetIcon(powerDefinition) : null }
+            );
+            if (unlocked)
+            {
+                _iconLayout.Apply(emoteElement.Icon, _iconProvider.UseOriginalSize, _orientation.Scale);
+                _powersByElement[emoteElement] = powerDefinition;
+            }
+            else
+            {
+                _powersByElement.Remove(emoteElement);
+            }
+            emoteElement.Activated = unlocked && _player.GetGuardianPowerName() == powerDefinition.Id ? 1f : 0f;
         }
 
         internal void AfterRadialUpdate(RadialBase radial)
@@ -248,6 +275,7 @@ namespace ForsakenPowerWheel
                 finally
                 {
                     _powersByElement.Clear();
+                    _elementsByPower.Clear();
                     try
                     {
                         RestoreHints();
