@@ -12,8 +12,10 @@ $version, $root = $sdk -split ' ', 2
 $compiler = Join-Path ($root.Trim('[', ']')) "$version\Roslyn\bincore\csc.dll"
 $refs = @('mscorlib.dll','System.dll','System.Core.dll','netstandard.dll','assembly_valheim.dll','assembly_utils.dll','UnityEngine.dll','UnityEngine.CoreModule.dll','UnityEngine.InputLegacyModule.dll','UnityEngine.UI.dll','Unity.TextMeshPro.dll','UnityEngine.UIModule.dll') |
     ForEach-Object { '/reference:' + (Join-Path $managed $_) }
-$sources = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter *.cs -File | ForEach-Object FullName)
-$sources += @('Powers','UI','Patches') | ForEach-Object { Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot $_) -Filter *.cs -File -Recurse | ForEach-Object FullName }
+$compileItemsJson = & dotnet msbuild (Join-Path $PSScriptRoot 'CycleForsakenPower.csproj') -nologo -getItem:Compile
+if ($LASTEXITCODE -ne 0) { throw 'Could not read project source files.' }
+$sources = @(($compileItemsJson -join "`n" | ConvertFrom-Json).Items.Compile | ForEach-Object FullPath)
+if (!$sources.Count) { throw 'The project contains no C# source files.' }
 & dotnet $compiler /nologo /target:library /nostdlib+ /langversion:latest "/out:$destination\CycleForsakenPower.dll" $refs "/reference:$BepInExCore\BepInEx.dll" "/reference:$BepInExCore\0Harmony.dll" $sources
 if ($LASTEXITCODE -ne 0) { throw 'Compilation failed.' }
 
