@@ -16,7 +16,7 @@ Cycle Forsaken Power remembers powers you select by interacting with mounted bos
 
 Having to visit the stones is intentional. Cycling through powers based only on world progress could let you use a newly defeated boss's power before ever claiming it at the stones. This mod keeps that journey part of progression: in each world, your character must visit the stones and select each power at least once. Defeated another boss? Bring its trophy back, mount it, and claim the power before you can cycle to it anywhere else.
 
-The wheel has seven fixed sectors, clockwise from the top: Eikthyr, The Elder, Bonemass, Moder, Yagluth, The Queen, and Fader. Unlocked sectors show their boss-trophy icons; locked sectors stay empty and cannot be selected. Unlocks belong to this character in the current world and are saved with the character. Removing a trophy does not remove its unlock.
+The wheel has seven fixed sectors, clockwise from the upper right: Eikthyr, The Elder, Bonemass, Moder, Yagluth, The Queen, and Fader. Moder is centered at the bottom. Unlocked sectors show their boss-trophy icons; locked sectors stay empty and cannot be selected. Unlocks belong to this character in the current world and are saved with the character. Removing a trophy does not remove its unlock.
 
 Press F8 again or Escape to close the wheel without changing power. Click an unlocked sector to select it. The center shows the current power icon, or the hovered power icon; clicking the center cancels. Selecting the current power closes the wheel without replaying its effects. The wheel contains no names or descriptions.
 

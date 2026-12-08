@@ -19,6 +19,7 @@ namespace CycleForsakenPower
         private int _openFrame;
         private bool _closing;
         private Func<bool> _getConfirm;
+        private PowerWheelOrientation _powerWheelOrientation;
 
         internal PowerWheelController(MonoBehaviour monoBehaviour, Func<bool> isInputBlocked, Action<string> logError)
         {
@@ -51,6 +52,7 @@ namespace CycleForsakenPower
             if (!IsDisplaying(_radialBase))
             {
                 RestoreHints();
+                RestoreOrientation();
             }
             if (Owns(_radialBase) && !HasOriginalContext())
             {
@@ -100,6 +102,7 @@ namespace CycleForsakenPower
                     ZInput.SetMousePosition(_radialBase.InfoPosition);
                     PowerWheelAccess.Deselect.Invoke(_radialBase, null);
                     UpdateCenter(_radialBase);
+                    _powerWheelOrientation.KeepIconsUpright();
                 }
             }
             catch (Exception exception)
@@ -128,12 +131,15 @@ namespace CycleForsakenPower
 
         internal void Construct(RadialBase radial)
         {
+            RestoreOrientation();
+            _powerWheelOrientation = new PowerWheelOrientation(radial);
             _powersByElement.Clear();
             var elements = new List<RadialMenuElement>();
             foreach (var power in PowerCatalog.Powers)
             {
                 var unlocked = PowerCatalog.IsUnlocked(_player, power.Id) && power.StatusEffect;
                 var emoteElement = UnityEngine.Object.Instantiate(RadialData.SO.EmoteElement);
+                _powerWheelOrientation.TrackIcon(emoteElement.Icon.transform);
                 emoteElement.Init(new EmoteDataMapping { Emote = Emotes.Count, Sprite = unlocked ? power.TrophyIcon : null });
                 if (unlocked)
                 {
@@ -146,6 +152,10 @@ namespace CycleForsakenPower
 
             // Keep native movement and click handling, but disable automatic hover/release/flick selection.
             radial.SetXYControls();
+            var nativeMouseDirection = radial.GetMouseDirection;
+            var nativeControllerDirection = radial.GetControllerDirection;
+            radial.GetMouseDirection = () => PowerWheelOrientation.ToNativeDirection(nativeMouseDirection());
+            radial.GetControllerDirection = () => PowerWheelOrientation.ToNativeDirection(nativeControllerDirection());
             radial.SetItemInteractionControls();
             var nativeClose = radial.GetClose;
             _getConfirm = radial.GetConfirm;
@@ -199,6 +209,7 @@ namespace CycleForsakenPower
             }
 
             UpdateCenter(radial);
+            _powerWheelOrientation.KeepIconsUpright();
             if (Time.frameCount > _openFrame && _getConfirm())
             {
                 Confirm(radial);
@@ -229,8 +240,15 @@ namespace CycleForsakenPower
                     }
                     finally
                     {
-                        _radialBase = null;
-                        _player = null;
+                        try
+                        {
+                            RestoreOrientation();
+                        }
+                        finally
+                        {
+                            _radialBase = null;
+                            _player = null;
+                        }
                     }
                 }
             }
@@ -260,7 +278,7 @@ namespace CycleForsakenPower
             else
             {
                 // Native interaction runs before its hover update. Resolve the click's actual angle, not the previous frame's sector.
-                var direction = (Vector2)ZInput.pointerPosition - radial.InfoPosition;
+                var direction = radial.GetMouseDirection();
                 var index = UIMath.AngleToRadialPoint(UIMath.DirectionToAngleDegrees(direction), 360f / PowerCatalog.Powers.Count);
                 power = PowerCatalog.Powers[index % PowerCatalog.Powers.Count];
             }
@@ -343,6 +361,12 @@ namespace CycleForsakenPower
             }
 
             _hiddenHints.Clear();
+        }
+
+        private void RestoreOrientation()
+        {
+            _powerWheelOrientation?.Dispose();
+            _powerWheelOrientation = null;
         }
 
         private void UpdateCenter(RadialBase radial)
