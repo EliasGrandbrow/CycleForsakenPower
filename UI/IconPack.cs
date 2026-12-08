@@ -4,5 +4,6 @@ namespace CycleForsakenPower
     {
         Rendered,
         Generated,
+        Original,
     }
 }

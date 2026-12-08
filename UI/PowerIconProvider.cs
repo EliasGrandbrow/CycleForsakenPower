@@ -19,6 +19,10 @@ namespace CycleForsakenPower
 
         internal Sprite GetIcon(PowerDefinition powerDefinition)
         {
+            if (UseOriginalSize)
+            {
+                return powerDefinition.TrophyIcon;
+            }
             var name = "CycleForsakenPower.Icons." + _modConfig.IconPack.Value + "." + powerDefinition.Id + ".png";
             if (_sprites.TryGetValue(name, out var sprite))
             {
@@ -56,6 +60,8 @@ namespace CycleForsakenPower
                 return powerDefinition.TrophyIcon;
             }
         }
+
+        internal bool UseOriginalSize => _modConfig.IconPack.Value == IconPack.Original;
 
         public void Dispose()
         {

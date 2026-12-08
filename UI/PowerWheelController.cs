@@ -21,6 +21,7 @@ namespace CycleForsakenPower
         private bool _closing;
         private Func<bool> _getConfirm;
         private PowerWheelOrientation _powerWheelOrientation;
+        private PowerIconLayout _powerIconLayout;
 
         internal PowerWheelController(
             MonoBehaviour monoBehaviour,
@@ -142,6 +143,7 @@ namespace CycleForsakenPower
         {
             RestoreOrientation();
             _powerWheelOrientation = new PowerWheelOrientation(radial);
+            _powerIconLayout = new PowerIconLayout();
             _powersByElement.Clear();
             var elements = new List<RadialMenuElement>();
             foreach (var power in PowerCatalog.Powers)
@@ -154,6 +156,7 @@ namespace CycleForsakenPower
                 );
                 if (unlocked)
                 {
+                    _powerIconLayout.Apply(emoteElement.Icon, _powerIconProvider.UseOriginalSize);
                     _powersByElement.Add(emoteElement, power);
                 }
 
@@ -378,6 +381,8 @@ namespace CycleForsakenPower
 
         private void RestoreOrientation()
         {
+            _powerIconLayout?.Dispose();
+            _powerIconLayout = null;
             _powerWheelOrientation?.Dispose();
             _powerWheelOrientation = null;
         }
@@ -390,7 +395,7 @@ namespace CycleForsakenPower
                     : PowerCatalog.GetPower(_player.GetGuardianPowerName());
             var image = PowerWheelAccess.CenterIcon(PowerWheelAccess.ElementInfo(radial));
             image.sprite = power == null ? null : _powerIconProvider.GetIcon(power);
-            image.preserveAspect = true;
+            _powerIconLayout.Apply(image, _powerIconProvider.UseOriginalSize);
             image.gameObject.SetActive(image.sprite);
         }
     }

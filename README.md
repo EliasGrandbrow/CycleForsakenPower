@@ -50,3 +50,5 @@ Only the client needs the mod.
 After installing the mod, visit the sacrificial stones and select each power you want to cycle through, even if you have used it before.
 
 The power wheel is awaiting an in-game verification pass using the updated [manual test plan](TESTING.md).
+
+Set Appearance.IconPack to Original to use the game's native trophy sprites in both sectors and center. Their aspect ratio is preserved and they are never enlarged beyond their sprite pixel dimensions in UI units (normal game UI scaling still applies).
