@@ -1,0 +1,27 @@
+﻿# Development
+
+## Build and checks
+
+Use PowerShell, a .NET SDK, an installed copy of Valheim, and BepInEx 5 for Valheim.
+
+```powershell
+./format.ps1
+./format.ps1 -Check
+./build.ps1
+```
+
+The formatter restores the pinned CSharpier tool on first use. The build writes `dist/CycleForsakenPower.dll`. Copy it to `BepInEx/plugins/CycleForsakenPower/` in the active client profile.
+
+Build paths default to the standard Windows Steam installation and Thunderstore Mod Manager's Default Valheim profile. For other installations, set `GamePath` to the folder containing `valheim_Data` and `BepInExCore` to the folder containing `BepInEx.dll` and `0Harmony.dll`:
+
+```powershell
+./build.ps1 -GamePath 'D:\SteamLibrary\steamapps\common\Valheim' -BepInExCore 'D:\ValheimProfile\BepInEx\core'
+```
+
+## Integration notes
+
+Disable the original CycleForsakenPower if installed. When upgrading a previous Clean build, replace its DLL instead of keeping both copies. Harmony is supplied by BepInEx; Jötunn is not required.
+
+A Harmony postfix on `ItemStand.DelayedPowerActivation` records completed trophy selections. Unlocks are stored in `Player.m_customData` per world UID and saved with the character. Switching calls `Player.SetGuardianPower`; the mod does not preserve or restore the cooldown timer.
+
+// [todo] Run the manual checks in [Testing](TESTING.md), including a remote-server session. In-game behavior has not yet been verified.

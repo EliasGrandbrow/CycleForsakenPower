@@ -1,61 +1,41 @@
-# Cycle Forsaken Power
+﻿# Cycle Forsaken Power
 
-Клиентский мод для BepInEx. Использует Harmony из BepInExPack; Jötunn не требуется.
+You've been running with Bonemass ever since you unlocked it. Now you're crossing half the map and wish you had Eikthyr. You're sailing into a headwind and want Moder. You're sowing crops and could use Yagluth's Farming bonus. Each time, changing powers means another trip to the sacrificial stones.
 
-## Поведение
+And when you finally do switch to one of those other powers, you forget to switch back. The next fight starts, you reach for Bonemass, and remember that you still have your chopping power selected.
 
-Сила открывается для цикла после взаимодействия с установленным трофеем,
-когда штатный отложенный выбор силы завершился и эта сила выбрана у персонажа.
-Простое приближение к камням ничего не открывает. Нетронутые головы не включаются.
-Открытия хранятся в данных персонажа отдельно по UID мира. После открытия силу
-можно выбирать из любой точки карты; снятие головы открытие не удаляет.
-Предыдущие открытия через сканирование из старой сборки не импортируются.
-Взаимодействия до установки этой сборки не восстанавливаются — коснись голов заново.
-Порядок: Эйктюр → Древний → Масса Костей → Моудер → Яглут → Королева → Фейдер.
-Все семь GP-ресурсов найдены в манифесте установленной игры.
-Пустой список — ничего не происходит. Одна уже выбранная сила — без изменений.
-Перезарядка определяется штатным SetGuardianPower(); мод таймер не сохраняет и не восстанавливает. Дополнительных экранных сообщений нет.
-Данные открытий сохраняются вместе с обычным сохранением персонажа.
+Without portals, returning to the stones can be such a journey that changing powers is barely practical at all. You end up stuck with Bonemass, or whatever you happened to choose last, for the rest of the expedition.
 
-## Установка
+Select your powers at the stones once, then press your configured key (**F8** by default) to cycle through them wherever you are. Spend more time sailing, exploring, and tending your base, and less time commuting to the stones.
 
-В Thunderstore Mod Manager открой профиль Valheim. Установи BepInExPack_Valheim.
-Отключи оригинальный CycleForsakenPower. Через Settings → Browse profile folder
-открой профиль и скопируй DLL в BepInEx/plugins/CycleForsakenPower/.
-Если установлена предыдущая сборка Clean, замени её DLL.
-Запускай через Modded. На сервере и у остальных игроков мод не требуется.
-Установка автоматически не выполнялась.
+Honestly, this feels like it should be part of the base game. Being able to switch powers gives you a reason to use the whole collection, instead of sticking with one and missing out on all the useful things the others can do.
 
-## Конфиг
+## What it does
 
-После первого запуска: BepInEx/config/zortnag.cycleforsakenpower.cfg
+Cycle Forsaken Power remembers powers you select by interacting with mounted boss trophies. Wait for the game's selection to finish. Walking near the stones or mounting a trophy alone does not unlock its power for cycling.
 
+Having to visit the stones is intentional. Cycling through powers based only on world progress could let you use a newly defeated boss's power before ever claiming it at the stones. This mod keeps that journey part of progression: in each world, your character must visit the stones and select each power at least once. Defeated another boss? Bring its trophy back, mount it, and claim the power before you can cycle to it anywhere else.
+
+Unlocked powers cycle in this order: Eikthyr, The Elder, Bonemass, Moder, Yagluth, The Queen, and Fader. Only powers selected by this character in the current world are included. The list is saved with your character. Removing a trophy does not remove its unlock.
+
+The shortcut selects a power; use the game's usual control to activate it. Switching uses the game's own power-selection and cooldown behavior. The mod adds no on-screen messages. Cycling is blocked while typing in chat or while the console, text input, menu, inventory/crafting, shop, or text viewer is open.
+
+## Configuration
+
+After the first launch, edit `BepInEx/config/zortnag.cycleforsakenpower.cfg`:
+
+```ini
 [Controls]
 CycleKey = F8
+```
 
-Меняй клавишу при закрытой игре. Для проверки подойди к жертвенным камням,
-выбери силу обычным взаимодействием с трофеем, дождись завершения выбора и нажми F8. Проверь цикл и сохранение таймера, затем
-перезаход в мир вдали от камней и отдельный список для другого мира/персонажа.
+Save your changes, then run `cycleforsakenpower reload` in the game console to apply them without leaving the world. Restarting the game also loads the changes.
 
-## Сборка и ограничения
+## Installation
 
-build.ps1 использует установленный .NET SDK и библиотеки игры и BepInEx.
-Пути можно переопределить параметрами GamePath и BepInExCore.
-Сборка против локальных библиотек 2026-11-05 проходит без ошибок и предупреждений.
-В игре и на удалённом сервере не проверено. Будущие версии и моды, изменяющие
-ItemStand или силы, могут потребовать адаптации.
-Строковые GP_* — имена ресурсов в одной таблице. Ключи победы больше не используются.
-Рефлексия в коде мода не используется. Harmony используется для патча выбора у камня.
+- **Manual installation.** Install BepInEx 5 for Valheim, create a `CycleForsakenPower` folder under `BepInEx/plugins`, and copy `CycleForsakenPower.dll` into it.
+- **Mod manager.** Follow your mod manager's installation instructions.
 
+Only the client needs the mod.
 
-## Исходники
-Plugin.cs — запуск и ввод; ModConfig.cs — настройки; PowerCycle.cs — порядок, хранение открытий и переключение; TrophySelectionPatch.cs — обработчик выбора у трофея. Разделение не меняет поведение.
-
-
-
-Переключение блокируется при вводе в чате, открытой консоли, текстовом вводе, меню, инвентаре/крафте, магазине и просмотре текста. Это явные проверки интерфейса, а не полная замена TakeInput().
-
-
-Внутренний PluginId изменён на zortnag.cycleforsakenpower. Конфиг и ключи открытий используют новый идентификатор: старые настройки и открытия автоматически не переносятся.
-
-
+After installing the mod, visit the sacrificial stones and select each power you want to cycle through, even if you have used it before.

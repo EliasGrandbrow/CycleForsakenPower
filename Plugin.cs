@@ -1,3 +1,4 @@
+using System;
 using BepInEx;
 using HarmonyLib;
 
@@ -16,6 +17,27 @@ namespace CycleForsakenPower
             harmony = new Harmony(PluginId);
             harmony.PatchAll(typeof(Plugin).Assembly);
             modConfig = new ModConfig(Config);
+            _ = new Terminal.ConsoleCommand("cycleforsakenpower", "reload - reload settings from disk", ReloadSettings);
+        }
+
+        private void ReloadSettings(Terminal.ConsoleEventArgs args)
+        {
+            if (args.Args.Length != 2 || !string.Equals(args.Args[1], "reload", StringComparison.OrdinalIgnoreCase))
+            {
+                args.Context.AddString("Usage: cycleforsakenpower reload");
+                return;
+            }
+
+            try
+            {
+                Config.Reload();
+                args.Context.AddString("Cycle Forsaken Power settings reloaded.");
+            }
+            catch (Exception exception)
+            {
+                Logger.LogError("Could not reload settings. " + exception);
+                args.Context.AddString("Could not reload settings. See the BepInEx log.");
+            }
         }
 
         private void Update()
