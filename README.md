@@ -26,7 +26,7 @@ The wheel does not pause the game. It can open in the inventory/crafting interfa
 
 ## Configuration
 
-After the first launch, edit `BepInEx/config/zortnag.cycleforsakenpower.cfg`:
+After the first launch, edit `BepInEx/config/zortnag.forsakenpowerwheel.cfg`:
 
 ```ini
 [Controls]
@@ -56,4 +56,3 @@ Set Appearance.IconPack to Original to use the game's native trophy sprites in b
 
 Wheel geometry uses a fixed scale of 1.0 for Rendered and 0.6 for Original. Sector icons keep their screen sizes; the center artwork is enlarged by a fixed factor of 1.5. Scale settings are not exposed.
 
-When updating from Cycle Forsaken Power, remove the old CycleForsakenPower.dll before installing ForsakenPowerWheel.dll. Existing configuration and character unlocks remain compatible; the configuration file is still zortnag.cycleforsakenpower.cfg.

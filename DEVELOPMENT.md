@@ -27,7 +27,7 @@ Build paths default to the standard Windows Steam installation and Thunderstore 
 
 ## Integration notes
 
-Disable other mods that provide the same power-selection functionality. Replace an earlier DLL instead of keeping both copies. Harmony is supplied by BepInEx; JР В РІР‚СљР вЂ™Р’В¶tunn is not required.
+Disable other mods that provide the same power-selection functionality. Replace an earlier DLL instead of keeping both copies. Harmony is supplied by BepInEx; JР В Р’В Р Р†Р вЂљРЎС™Р В РІР‚в„ўР вЂ™Р’В¶tunn is not required.
 
 A Harmony postfix on `ItemStand.DelayedPowerActivation` records completed trophy selections. Unlocks are stored in `Player.m_customData` per world UID and saved with the character. The existing selectedAtStone.v1 keys and saved power IDs are unchanged.
 
@@ -55,4 +55,5 @@ PowerIconLayout divides artwork dimensions by the opening's captured wheel scale
 
 A fixed factor of 1.5 multiplies only the center Image dimensions after native sprite sizing and wheel-scale compensation. Baseline sizeDelta is restored before each update and on close, preventing accumulation while hovering. It does not change the ElementInfo circle or center hit-test radius. Verify both Original and Rendered, repeated hover changes, reload, and native T restoration.
 
-Product/project/assembly name is ForsakenPowerWheel. The stable BepInEx GUID zortnag.cycleforsakenpower, configuration filename, saved character keys, internal namespace and embedded resource names remain compatible with earlier builds. The reload command is forsakenpowerwheel reload, with cycleforsakenpower retained as a legacy alias. When updating, remove the old CycleForsakenPower.dll from the active profile before installing ForsakenPowerWheel.dll; both share the same plugin identity.
+
+The unreleased mod uses GUID zortnag.forsakenpowerwheel, config file zortnag.forsakenpowerwheel.cfg and the same GUID prefix for per-world character discovery keys. No legacy command alias or data/config migration is provided. Visit the stones again to unlock powers under the new identity. The internal namespace and resource identifiers are implementation details.

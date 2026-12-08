@@ -7,7 +7,7 @@ namespace CycleForsakenPower
     [BepInPlugin(PluginId, "Forsaken Power Wheel", "1.0.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
-        public const string PluginId = "zortnag.cycleforsakenpower";
+        public const string PluginId = "zortnag.forsakenpowerwheel";
 
         private Harmony _harmony;
 
@@ -22,7 +22,6 @@ namespace CycleForsakenPower
                 _harmony = new Harmony(PluginId);
                 _harmony.PatchAll(typeof(Plugin).Assembly);
                 _ = new Terminal.ConsoleCommand("forsakenpowerwheel", "reload - reload settings from disk", ReloadSettings);
-                _ = new Terminal.ConsoleCommand("cycleforsakenpower", "reload - reload settings from disk (legacy alias)", ReloadSettings);
                 Logger.LogInfo("Forsaken Power Wheel loaded.");
             }
             catch (Exception exception)

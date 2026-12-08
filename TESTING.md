@@ -53,7 +53,7 @@ Do not use `setpower` to unlock powers for these checks: it bypasses trophy sele
 
 1. With two powers unlocked, open the inventory and press F8. Expect the wheel to open, allow selection, and close correctly. Repeat in the build menu with its search field visible but not focused. Focus that field: F8 must not open the wheel. Console and pause-menu blocking remain unchanged. After closing each interface, the wheel must work again.
 2. Open F8 while holding a hammer and select or cancel. The confirmation click must not place or destroy a building piece. Opening the wheel must not change the selected build piece. Selecting a power must not attack or activate its buff.
-3. Change Controls.CycleKey in BepInEx/config/zortnag.cycleforsakenpower.cfg and run forsakenpowerwheel reload. The new key must open and close the wheel; F8 must stop doing so. Restart after another configuration change and verify it loads without reload.
+3. Change Controls.CycleKey in BepInEx/config/zortnag.forsakenpowerwheel.cfg and run forsakenpowerwheel reload. The new key must open and close the wheel; F8 must stop doing so. Restart after another configuration change and verify it loads without reload.
 4. Press F8 while holding W, then W+D, then Shift+W. The wheel must open and close without first releasing the movement keys. With a configured modifier combination, the required modifier must still be held, but other held keys must not block it. KeyboardShortcut.Empty must never open the wheel.
 
 Multiplayer, the separate boss-death-event scenario, and additional interfaces are outside the current manual test scope. Inspect BepInEx/LogOutput.log for plugin, Harmony, radial-menu, and power-selection errors during this pass. These wheel checks have not yet been verified in game.
