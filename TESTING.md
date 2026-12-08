@@ -54,7 +54,11 @@ Multiplayer and additional interface scenarios are outside the current manual te
 
 ## Reported results
 
-- The user verified that switching was blocked in the inventory, console, and pause menu before the inventory behavior changed. Console and pause-menu blocking are retained.
-- The user verified the updated DLL's behavior in the build menu, inventory, and pause menu: cycling works in the build menu and inventory and remains blocked in the pause menu. This report does not separately confirm the focused build-search-field case. Shops and text viewers no longer block switching by their visibility alone.
+- The user confirmed trophy-based unlock requirements, cycle order, and cooldown behavior.
+- The user confirmed that unlocked powers persist after restarting the game.
+- The user confirmed that cycle lists remain isolated between worlds A and B.
+- The user confirmed shortcut changes through cycleforsakenpower reload and configuration loading after restarting the game.
+- The user verified the updated DLL's behavior in the build menu, inventory, console, and pause menu: cycling works in the build menu and inventory and is blocked in the console and pause menu.
+- The user confirmed that cycling is blocked while the build-menu search field has input focus.
 
-// [todo] Complete the remaining in-scope checks and record actual results.
+All checks in the current manual test scope have been reported as passed by the user. Multiplayer, the separate boss-death-event scenario, and additional interfaces remain outside this scope. The Valheim build and exact tested DLL identifier were not recorded with these confirmations.

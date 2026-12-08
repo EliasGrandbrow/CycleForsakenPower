@@ -27,7 +27,7 @@ A Harmony postfix on `ItemStand.DelayedPowerActivation` records completed trophy
 
 Inspection of the installed game assemblies confirms that Player.Save writes m_guardianPower into character data, and Player.Load reads it and calls SetGuardianPower. The mod does not change the selected power on world entry.
 
-// [todo] Complete the remaining manual checks in [Testing](TESTING.md). Reported results and excluded scenarios are recorded there.
+The user reported all checks in the current manual test scope as passed. See [Testing](TESTING.md) for results, excluded scenarios, and missing build identifiers.
 
 ## Shared tooling
 
