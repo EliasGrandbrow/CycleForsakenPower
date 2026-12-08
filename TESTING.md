@@ -56,6 +56,6 @@ Multiplayer and additional interface scenarios are outside the current manual te
 
 - The user verified that switching was blocked in the inventory, console, and pause menu before the inventory behavior changed. Console and pause-menu blocking are retained.
 - Inventory and build-menu switching without text input focus are now enabled in code and still need an in-game recheck with the updated DLL. Shops and text viewers no longer block switching by their visibility alone.
-- The user confirmed leaving world A with The Elder selected and arriving in world B with Eikthyr already selected, before pressing F8. The cause has not yet been established. Record the selected power immediately before logout and immediately after entry separately from the result of the first cycle-key press. To isolate saving from world transitions, first repeat logout and entry within A, then repeat the A-to-B transition.
+- On a subsequent entry into world B, the user reported that The Elder remained selected and reconsidered the earlier report of arriving with Eikthyr before pressing F8. The earlier observation is not a confirmed reproducible defect. Preservation of the selected power was observed on this repeat entry; this does not by itself verify the per-world cycle lists.
 
 // [todo] Complete the remaining in-scope checks and record actual results.

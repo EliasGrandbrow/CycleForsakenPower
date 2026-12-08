@@ -25,7 +25,7 @@ Disable the original CycleForsakenPower if installed. When upgrading a previous 
 
 A Harmony postfix on `ItemStand.DelayedPowerActivation` records completed trophy selections. Unlocks are stored in `Player.m_customData` per world UID and saved with the character. Switching calls `Player.SetGuardianPower`; the mod does not preserve or restore the cooldown timer.
 
-Inspection of the installed game assemblies confirms that Player.Save writes m_guardianPower into character data, and Player.Load reads it and calls SetGuardianPower. The mod does not change the selected power on world entry. The reported change from The Elder to Eikthyr before pressing the cycle key remains unexplained; the character-save behavior alone does not establish its cause.
+Inspection of the installed game assemblies confirms that Player.Save writes m_guardianPower into character data, and Player.Load reads it and calls SetGuardianPower. The mod does not change the selected power on world entry. On a subsequent entry into world B, the user observed The Elder still selected and reconsidered the earlier report of an automatic change to Eikthyr. That earlier observation is not a confirmed reproducible defect.
 
 // [todo] Complete the remaining manual checks in [Testing](TESTING.md). Reported results and excluded scenarios are recorded there.
 
