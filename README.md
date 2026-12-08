@@ -38,12 +38,7 @@ IconPack = Rendered
 
 Save your changes, then run `forsakenpowerwheel reload` in the game console to apply them without leaving the world. Restarting the game also loads the changes.
 
-Choose one of two artwork styles:
-
-- `Rendered` (default): game-model trophy captures, with eye illumination added to The Elder and Moder. These resources are embedded in the DLL.
-- `Original`: the game's native inventory trophy icons, preserving their aspect ratios and normal sector sizes.
-
-The center uses the same artwork as the sectors for the current or hovered power. Its icon is enlarged by a fixed factor of 1.5. Wheel geometry uses a fixed scale of 1.0 for Rendered and 0.6 for Original; sector icon screen sizes do not shrink with the smaller wheel. There are no scale settings.
+Set `IconPack` to `Rendered` for trophy model images or `Original` for the game's standard trophy icons.
 
 ## Installation
 
