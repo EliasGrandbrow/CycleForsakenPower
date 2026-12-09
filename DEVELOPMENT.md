@@ -61,3 +61,7 @@ The unreleased mod uses GUID zortnag.forsakenpowerwheel, config file zortnag.for
 After a native stone selection completes and its unlock is recorded, TrophySelectionPatch refreshes the existing open wheel elements. Controller updates sprite visibility, selectable-element mapping and current-power highlight together, then refreshes center artwork. No radial reconstruction or opening animation is needed. The refresh requires the same player/world context and does not affect a closing wheel or native menus.
 
 Client-side integration: the wheel calls the native Player.SetGuardianPower after the selection delay. SetGuardianPower updates the local selected power/hash/status-effect reference; it does not request server approval to select at a stone. Actual ability activation remains the native StartGuardianPower/ActivateGuardianPower path and uses native cooldown and area effects. This supports client-only installation with an unmodified server; a multiplayer runtime pass has not been recorded.
+
+## Thunderstore manifest
+
+The repository-root `manifest.json` contains package metadata and dependencies. `./manifest.ps1` synchronizes its version from `ForsakenPowerWheel.csproj`; a successful `./build.ps1` also runs it. Edit the project Version property rather than manifest.version_number. BepInEx and assembly versions use the same project version. This does not create or publish a release ZIP.

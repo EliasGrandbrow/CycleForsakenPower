@@ -2,6 +2,7 @@
     <PropertyGroup>
         <TargetFramework>netstandard2.1</TargetFramework>
         <LangVersion>latest</LangVersion>
+        <Version>1.0.0</Version>
         <ImplicitUsings>disable</ImplicitUsings>
         <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
@@ -9,6 +10,7 @@
     </PropertyGroup>
     <Import Project="GameReferences.props" />
     <ItemGroup>
+        <Compile Include=".build/PluginVersion.g.cs" />
         <Compile Include="Plugin/**/*.cs" />
         <Compile Include="Input/**/*.cs" />
         <Compile Include="Powers/**/*.cs" />
@@ -20,4 +22,13 @@
             <LogicalName>ForsakenPowerWheel.Icons.Rendered.%(Filename)%(Extension)</LogicalName>
         </EmbeddedResource>
     </ItemGroup>
+    <Target Name="GeneratePluginVersion" BeforeTargets="CoreCompile">
+        <MakeDir Directories="$(MSBuildProjectDirectory)/.build" />
+        <WriteLinesToFile
+            File="$(MSBuildProjectDirectory)/.build/PluginVersion.g.cs"
+            Lines="// &lt;auto-generated /&gt;&#xA;[assembly: System.Reflection.AssemblyVersion(&quot;$(Version).0&quot;)]&#xA;[assembly: System.Reflection.AssemblyFileVersion(&quot;$(Version).0&quot;)]&#xA;[assembly: System.Reflection.AssemblyInformationalVersion(&quot;$(Version)&quot;)]&#xA;namespace ForsakenPowerWheel { internal static class BuildInfo { internal const string Version = &quot;$(Version)&quot;%3B } }"
+            Overwrite="true"
+            WriteOnlyWhenDifferent="true"
+        />
+    </Target>
 </Project>

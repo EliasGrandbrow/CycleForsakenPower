@@ -4,7 +4,7 @@ using HarmonyLib;
 
 namespace ForsakenPowerWheel
 {
-    [BepInPlugin(PluginId, "Forsaken Power Wheel", "1.0.0")]
+    [BepInPlugin(PluginId, "Forsaken Power Wheel", BuildInfo.Version)]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string PluginId = "zortnag.forsakenpowerwheel";

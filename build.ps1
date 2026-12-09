@@ -3,6 +3,8 @@ param(
     [string]$BepInExCore = "$env:APPDATA\Thunderstore Mod Manager\DataFolder\Valheim\profiles\Default\BepInEx\core"
 )
 $ErrorActionPreference = 'Stop'
+& dotnet msbuild (Join-Path $PSScriptRoot 'ForsakenPowerWheel.csproj') -nologo -target:GeneratePluginVersion
+if ($LASTEXITCODE -ne 0) { throw 'Version generation failed.' }
 $destination = Join-Path $PSScriptRoot 'dist'
 New-Item -ItemType Directory -Force $destination | Out-Null
 $managed = Join-Path $GamePath 'valheim_Data\Managed'
@@ -24,3 +26,5 @@ if ($LASTEXITCODE -ne 0) { throw 'Compilation failed.' }
 
 
 
+
+& (Join-Path $PSScriptRoot 'manifest.ps1')
