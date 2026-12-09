@@ -20,6 +20,8 @@ Your selected power stays with you when you enter another world. Powers availabl
 
 Choose between two icon styles: the game's original trophy icons or rendered trophy models.
 
+![Forsaken Power Wheel showing Eikthyr and The Elder](docs/images/power-wheel.png)
+
 ## Configuration
 
 After the first launch, edit `BepInEx/config/zortnag.forsakenpowerwheel.cfg`:
