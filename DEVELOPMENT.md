@@ -65,3 +65,5 @@ Client-side integration: the wheel calls the native Player.SetGuardianPower afte
 ## Thunderstore manifest
 
 The repository-root `manifest.json` contains package metadata and dependencies. `./manifest.ps1` synchronizes its version from `ForsakenPowerWheel.csproj`; a successful `./build.ps1` also runs it. Edit the project Version property rather than manifest.version_number. BepInEx and assembly versions use the same project version. This does not create or publish a release ZIP.
+
+The selected Thunderstore artwork is `icon.png` at the repository root (256x256 PNG with transparency). Its full-resolution source is `docs/images/power-wheel-thumbnail.png`. Include the root icon in release packages.
