@@ -12,7 +12,7 @@ Honestly, this feels like it should be part of the base game. Being able to swit
 
 ## What it does
 
-By default, hold the game's power input for 0.5 seconds to open the wheel: **F** on keyboard, **D-pad down** in the default controller layout, or **both stick buttons** in alternative layouts. The keyboard input follows your in-game power binding.
+By default, hold the game's power input for 0.2 seconds to open the wheel: **F** on keyboard, **D-pad down** in the default controller layout, or **both stick buttons** in alternative layouts. The keyboard input follows your in-game power binding.
 
 Choose a power with the mouse or controller and confirm to equip it. Tap the power input to activate your current ability.
 
@@ -36,9 +36,9 @@ Choose an opening mode with `Controls.OpenMode`:
 - **`SeparateKey`:** open the wheel with `WheelKey` (F8 by default). Power activation keeps its original timing. Choose this if you prefer activation on press.
 - **`Both`:** hold the power input or open the wheel instantly with `WheelKey`. Short presses of the power input still activate on release.
 
-`WheelKey` applies to SeparateKey and Both; an empty value disables the shortcut. `PowerHoldSeconds` sets the hold duration for HoldPower and Both, from 0.2 to 2 seconds (default 0.5).
+`WheelKey` applies to SeparateKey and Both; an empty value disables the shortcut. `PowerHoldSeconds` sets the hold duration for HoldPower and Both, from 0.1 to 2 seconds (default 0.2).
 
-Set `IconPack` to `Rendered` for trophy model images or `Original` for the game's standard trophy icons.
+Set `IconPack` to `Rendered` (default) for trophy model images or `Original` for the game's standard trophy icons.
 
 ## Installation
 

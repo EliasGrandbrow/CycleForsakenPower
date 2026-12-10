@@ -2,7 +2,7 @@
 
 Set Controls.OpenMode to Both for the F8 checks below. Use a disposable character and two test worlds, A and B. Close the console before pressing F8. Record the game/mod build and results when repeating this regression plan.
 
-The user reported the then-current manual checks passed on 2026-12-09. That report does not cover subsequently added power-hold input, opening modes, or pending-selection replacement. Multiplayer also remains unverified; record new results against a specific game/mod build.
+The user reported the current local in-game checks passed on 2026-12-10, including power-hold input, opening modes, pending-selection replacement and native wheel/controller interaction, and preferred a 0.2-second hold. Exact game/build identifiers were not recorded. This supersedes the earlier local-check report from 2026-12-09. Multiplayer has not been explicitly confirmed and remains pending below. The new 0.1-second lower bound was added after this report; verify it separately if used.
 
 ## Setup
 
@@ -49,7 +49,7 @@ spawn TrophyDragonQueen 1
 
 ## Replacing a pending selection
 
-// [todo] Verify replacement effects, delays and completion highlights in game.
+Local checks passed as reported above; keep these steps for regression testing.
 
 1. Start a switch and reopen the wheel through either enabled opening method. Opening and cancelling must preserve the pending selection and its delay.
 2. Confirm the same pending power: its timer and effects must not restart.
@@ -81,14 +81,16 @@ Use Both mode for these checks; mode-specific behavior is covered below.
 
 ## Power input and opening modes
 
-// [todo] Verify native-input hold and all opening modes in game on keyboard and every controller layout.
+Local checks passed as reported above; keep these steps for regression testing.
 
 1. In default HoldPower mode, F8 must do nothing. Tap the native power input: activation starts on release exactly once. Hold beyond PowerHoldSeconds: the wheel opens without activating the ability and stays open after release. Confirm or cancel, then keep holding: no reopening or ability activation. Repeat with an empty wheel and during a pending selection.
 2. Rebind the keyboard power action and repeat. Test default controller D-pad down and both stick buttons in Alternative1 and Alternative2. Release either stick first, then repress it while the other remains held: no second gesture until both have been released. Subsequent JoyAltKeys or active-device changes alone must not cancel an accepted gesture.
 3. During a press, open inventory, map, console or pause, die, teleport, change world or replace the local player. No delayed activation may occur on returning. Change the controller layout mid-gesture: cancel the gesture. Test just below and above the hold threshold.
 4. In SeparateKey, WheelKey opens/closes the wheel; native power activation remains immediate and holding it never opens our wheel. In Both, both opening methods work. Direct external StartGuardianPower calls must remain immediate in every mode. Native menus and individual stick-button actions must remain functional.
 5. Change mode through console reload; new presses must use the new mode. The console itself cancels pending input through the normal control guard. With a live config editor and no blocking UI, changing mode must not cancel a tracked hold: short release still activates and long hold still opens the wheel. Test HoldPower to SeparateKey and HoldPower to Both, then verify new presses follow the new mode.
-6. Set PowerHoldSeconds to 0.2 and 2 seconds and verify the thresholds in hold-enabled modes. In HoldPower, WheelKey is ignored; in SeparateKey, PowerHoldSeconds is ignored. Restart and confirm mode, key, threshold and artwork settings persist.
+6. With a fresh config, confirm PowerHoldSeconds defaults to 0.2 and IconPack to Rendered. Set PowerHoldSeconds to 0.1 and 2 seconds and verify the thresholds in hold-enabled modes. In HoldPower, WheelKey is ignored; in SeparateKey, PowerHoldSeconds is ignored. Restart and confirm mode, key, threshold and artwork settings persist. Existing configs retain their saved values.
+
+// [todo] Verify the newly allowed 0.1-second threshold and fresh-config defaults after this change.
 
 Inspect `BepInEx/LogOutput.log` for plugin, Harmony, artwork-loading and radial-menu errors. Dedicated boss-death-event testing is outside this manual pass. After a game update, also perform the assembly compatibility review in [Development](DEVELOPMENT.md#compatibility-review-after-a-valheim-update).
 

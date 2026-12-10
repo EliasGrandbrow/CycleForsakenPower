@@ -28,10 +28,10 @@ namespace ForsakenPowerWheel
             PowerHoldSeconds = config.Bind(
                 "Controls",
                 "PowerHoldSeconds",
-                0.5f,
+                0.2f,
                 new ConfigDescription(
                     "Hold duration in seconds for HoldPower and Both. A shorter press activates the current power on release. Ignored in SeparateKey mode.",
-                    new AcceptableValueRange<float>(0.2f, 2f)
+                    new AcceptableValueRange<float>(0.1f, 2f)
                 )
             );
             IconPack = config.Bind(
