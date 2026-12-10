@@ -2,7 +2,7 @@
 
 Set Controls.OpenMode to Both for the F8 checks below. Use a disposable character and two test worlds, A and B. Close the console before pressing F8. Record the game/mod build and results when repeating this regression plan.
 
-The user reported the current local in-game checks passed on 2026-12-10, including power-hold input, opening modes, pending-selection replacement and native wheel/controller interaction, and preferred a 0.2-second hold. Exact game/build identifiers were not recorded. This supersedes the earlier local-check report from 2026-12-09. Multiplayer has not been explicitly confirmed and remains pending below. The new 0.1-second lower bound was added after this report; verify it separately if used.
+The user reported the current local in-game checks passed on 2026-12-10, including power-hold input, opening modes, pending-selection replacement and native wheel/controller interaction, using a 0.2-second hold. The default was subsequently set to 0.33 seconds to match the native radial opening threshold. Exact game/build identifiers were not recorded. This supersedes the earlier local-check report from 2026-12-09. Multiplayer has not been explicitly confirmed and remains pending below. The new 0.1-second lower bound was added after this report; verify it separately if used.
 
 ## Setup
 
@@ -88,7 +88,7 @@ Local checks passed as reported above; keep these steps for regression testing.
 3. During a press, open inventory, map, console or pause, die, teleport, change world or replace the local player. No delayed activation may occur on returning. Change the controller layout mid-gesture: cancel the gesture. Test just below and above the hold threshold.
 4. In SeparateKey, WheelKey opens/closes the wheel; native power activation remains immediate and holding it never opens our wheel. In Both, both opening methods work. Direct external StartGuardianPower calls must remain immediate in every mode. Native menus and individual stick-button actions must remain functional.
 5. Change mode through console reload; new presses must use the new mode. The console itself cancels pending input through the normal control guard. With a live config editor and no blocking UI, changing mode must not cancel a tracked hold: short release still activates and long hold still opens the wheel. Test HoldPower to SeparateKey and HoldPower to Both, then verify new presses follow the new mode.
-6. With a fresh config, confirm PowerHoldSeconds defaults to 0.2 and IconPack to Rendered. Set PowerHoldSeconds to 0.1 and 2 seconds and verify the thresholds in hold-enabled modes. In HoldPower, WheelKey is ignored; in SeparateKey, PowerHoldSeconds is ignored. Restart and confirm mode, key, threshold and artwork settings persist. Existing configs retain their saved values.
+6. With a fresh config, confirm PowerHoldSeconds defaults to 0.33 and IconPack to Rendered. Set PowerHoldSeconds to 0.1 and 2 seconds and verify the thresholds in hold-enabled modes. In HoldPower, WheelKey is ignored; in SeparateKey, PowerHoldSeconds is ignored. Restart and confirm mode, key, threshold and artwork settings persist. Existing configs retain their saved values.
 
 // [todo] Verify the newly allowed 0.1-second threshold and fresh-config defaults after this change.
 
