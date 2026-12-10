@@ -6,13 +6,15 @@ And when you finally do switch to one of those other powers, you forget to switc
 
 Without portals, returning to the stones can be such a journey that changing powers is barely practical at all. You end up stuck with Bonemass, or whatever you happened to choose last, for the rest of the expedition.
 
-Select your powers at the stones once, then press your configured key (**F8** by default) to open a power wheel wherever you are. Spend more time sailing, exploring, and tending your base, and less time commuting to the stones.
+Select your powers at the stones once, then hold your power activation input to open a power wheel wherever you are. Spend more time sailing, exploring, and tending your base, and less time commuting to the stones.
 
 Honestly, this feels like it should be part of the base game. Being able to switch powers gives you a reason to use the whole collection, instead of sticking with one and missing out on all the useful things the others can do.
 
 ## What it does
 
-Press **F8** (configurable) to open a wheel and choose between Forsaken powers you have claimed at the sacrificial stones in the current world.
+By default, hold the game's power input for 0.5 seconds to open the wheel: **F** on keyboard, **D-pad down** in the default controller layout, or **both stick buttons** in alternative layouts. The keyboard input follows your in-game power binding.
+
+Choose a power with the mouse or controller and confirm to equip it. Tap the power input to activate your current ability.
 
 To claim a power, select it at its stone and wait for the selection to finish.
 
@@ -24,17 +26,17 @@ Choose between two icon styles: the game's original trophy icons or rendered tro
 
 ## Configuration
 
-After the first launch, edit `BepInEx/config/zortnag.forsakenpowerwheel.cfg`:
-
-```ini
-[Controls]
-CycleKey = F8
-
-[Appearance]
-IconPack = Rendered
-```
+You can customize the controls and artwork in `BepInEx/config/zortnag.forsakenpowerwheel.cfg`, created on first launch.
 
 Save your changes, then run `forsakenpowerwheel reload` in the game console to apply them without leaving the world. Restarting the game also loads the changes.
+
+Choose an opening mode with `Controls.OpenMode`:
+
+- **`HoldPower` (default):** hold your usual power input to open the wheel, including on a controller, with no extra binding needed. A short press activates the power on release instead of on press.
+- **`SeparateKey`:** open the wheel with `WheelKey` (F8 by default). Power activation keeps its original timing. Choose this if you prefer activation on press.
+- **`Both`:** hold the power input or open the wheel instantly with `WheelKey`. Short presses of the power input still activate on release.
+
+`WheelKey` applies to SeparateKey and Both; an empty value disables the shortcut. `PowerHoldSeconds` sets the hold duration for HoldPower and Both, from 0.2 to 2 seconds (default 0.5).
 
 Set `IconPack` to `Rendered` for trophy model images or `Original` for the game's standard trophy icons.
 
@@ -44,8 +46,5 @@ Client-side only: no installation needed on the server or other players' clients
 
 - **Manual installation.** Install BepInEx 5 for Valheim, create a `ForsakenPowerWheel` folder under `BepInEx/plugins`, and copy `ForsakenPowerWheel.dll` into it.
 - **Mod manager.** Follow your mod manager's installation instructions.
-
-
-After installing the mod, visit the sacrificial stones and select each power you want to cycle through, even if you have used it before.
 
 See [the manual test plan](TESTING.md) for current regression checks.
