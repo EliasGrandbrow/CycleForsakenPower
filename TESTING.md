@@ -2,7 +2,7 @@
 
 Set Controls.OpenMode to Both for the F8 checks below. Use a disposable character and two test worlds, A and B. Close the console before pressing F8. Record the game/mod build and results when repeating this regression plan.
 
-The user reported that all checks in this manual plan passed on 2026-12-09. A shared world with other players has not been tested; see the pending multiplayer check below.
+The user reported the then-current manual checks passed on 2026-12-09. That report does not cover subsequently added power-hold input, opening modes, or pending-selection replacement. Multiplayer also remains unverified; record new results against a specific game/mod build.
 
 ## Setup
 
@@ -44,8 +44,18 @@ spawn TrophyDragonQueen 1
 ## Selection and cancellation
 
 1. With The Elder selected, click Eikthyr. Expect the wheel to close, native stone-selection effects to play, and the power to change after the native delay. Repeat in the other direction. Selecting the current power closes without replaying effects. Empty-sector clicks do nothing.
-2. During a pending switch, reopen the wheel with F8 or the native power hold. Opening/cancelling alone must preserve the pending selection and its delay. Confirm the same pending power: its delay and effects must not restart. Select another unlocked power: cancel the old coroutine/effects and start the new selection with its full native delay; only the latest choice may apply. Select the currently installed power: cancel the pending replacement without new effects. Invalid/locked choices must preserve the pending selection. Leave the wheel open until selection completes: center artwork and the current-power highlight must update. Switching must not activate the combat buff or independently reset cooldown. Compare with selection at the stones.
-3. Start a switch and die or leave the world before completion. It must not be applied after respawn or in another world. A later selection must work normally.
+2. Switching selects a power; it must not activate its combat buff or independently reset cooldown. Compare behavior with selection at the stones.
+3. Start a switch and die, teleport, sleep or leave the world before completion. It must not be applied after context loss. A later selection must work normally. An externally changed selected power must not be overwritten when the delay expires.
+
+## Replacing a pending selection
+
+// [todo] Verify replacement effects, delays and completion highlights in game.
+
+1. Start a switch and reopen the wheel through either enabled opening method. Opening and cancelling must preserve the pending selection and its delay.
+2. Confirm the same pending power: its timer and effects must not restart.
+3. Select another unlocked power: the old effects must stop and the new selection must use its full native delay. Only the latest choice may apply. Repeat several replacements quickly.
+4. Select the currently installed power: cancel the pending replacement without new effects. Invalid or locked choices must preserve the pending selection.
+5. Leave the wheel open until selection completes: center artwork and the current-power highlight must update without reconstruction or another opening animation.
 
 ## Layout, artwork and native wheel
 
@@ -61,15 +71,30 @@ spawn TrophyDragonQueen 1
 2. Enter B before discovering anything there. The carried power remains selected and visible in the center, but all sectors are locked. Opening or cancelling must not unlock or reset it.
 3. Discover only Bonemass and Moder in B, then return to A carrying Moder. Only A's Eikthyr and Elder sectors are available; the carried Moder still appears in the center. Return to B carrying Eikthyr: only B's two sectors are available. Selecting through the wheel must not record a stone discovery in either world.
 
-## Input and configuration
+## Separate-key input and UI blocking
+
+Use Both mode for these checks; mode-specific behavior is covered below.
 
 1. Open and use F8 in the inventory and build menu. A visible but unfocused build-search field must allow it; a focused text field, chat input, console or pause menu must block it. After leaving the blocking UI, F8 must work again.
 2. With a hammer equipped, select/cancel without placing or destroying anything or changing the selected building piece. Power selection must not attack or activate the buff.
-3. Test F8 while holding W, W+D and Shift+W. Change `Controls.WheelKey`, reload, and confirm the new shortcut replaces F8. Required modifiers must be respected while extra movement keys remain allowed. An empty shortcut must do nothing. Restart and verify configuration persists.
+3. Test F8 while holding W, W+D and Shift+W. Change `Controls.WheelKey`, reload, and confirm the new shortcut replaces F8. Required modifiers must be respected while extra movement keys remain allowed. An empty shortcut must do nothing.
 
-Inspect `BepInEx/LogOutput.log` for plugin, Harmony, artwork-loading and radial-menu errors. The multiplayer check below remains pending. Dedicated boss-death-event testing is outside this manual pass.
+## Power input and opening modes
+
+// [todo] Verify native-input hold and all opening modes in game on keyboard and every controller layout.
+
+1. In default HoldPower mode, F8 must do nothing. Tap the native power input: activation starts on release exactly once. Hold beyond PowerHoldSeconds: the wheel opens without activating the ability and stays open after release. Confirm or cancel, then keep holding: no reopening or ability activation. Repeat with an empty wheel and during a pending selection.
+2. Rebind the keyboard power action and repeat. Test default controller D-pad down and both stick buttons in Alternative1 and Alternative2. Release either stick first, then repress it while the other remains held: no second gesture until both have been released. Subsequent JoyAltKeys or active-device changes alone must not cancel an accepted gesture.
+3. During a press, open inventory, map, console or pause, die, teleport, change world or replace the local player. No delayed activation may occur on returning. Change the controller layout mid-gesture: cancel the gesture. Test just below and above the hold threshold.
+4. In SeparateKey, WheelKey opens/closes the wheel; native power activation remains immediate and holding it never opens our wheel. In Both, both opening methods work. Direct external StartGuardianPower calls must remain immediate in every mode. Native menus and individual stick-button actions must remain functional.
+5. Change mode through console reload; new presses must use the new mode. The console itself cancels pending input through the normal control guard. With a live config editor and no blocking UI, changing mode must not cancel a tracked hold: short release still activates and long hold still opens the wheel. Test HoldPower to SeparateKey and HoldPower to Both, then verify new presses follow the new mode.
+6. Set PowerHoldSeconds to 0.2 and 2 seconds and verify the thresholds in hold-enabled modes. In HoldPower, WheelKey is ignored; in SeparateKey, PowerHoldSeconds is ignored. Restart and confirm mode, key, threshold and artwork settings persist.
+
+Inspect `BepInEx/LogOutput.log` for plugin, Harmony, artwork-loading and radial-menu errors. Dedicated boss-death-event testing is outside this manual pass. After a game update, also perform the assembly compatibility review in [Development](DEVELOPMENT.md#compatibility-review-after-a-valheim-update).
 
 ## Pending: shared world with other players
+
+// [todo] Verify client-only effects and ability activation with two players.
 
 This scenario has not been verified. Use two clients in the same world: only player A installs Forsaken Power Wheel; player B runs without it. Record whether the world is hosted by a player or a dedicated server.
 
@@ -80,25 +105,3 @@ This scenario has not been verified. Use two clients in the same world: only pla
 5. Activate A's newly selected ability using the normal game control and verify its ordinary shared effects and cooldown, without duplicate activation caused by the preceding switch.
 
 The local use of native effects is not proof that their visibility is synchronized to another client. Do not mark this scenario passed until both players have observed the results in game.
-
-## Power activation hold (pending in-game verification)
-
-// [todo] Run these checks with keyboard and both controller layout families.
-
-1. Tap the power input: activation starts on release, exactly once. Hold beyond PowerHoldSeconds: the wheel opens without activating the ability and stays open after release. Select and confirm, or cancel.
-2. Rebind the keyboard power action and repeat. Test default D-pad down and both stick buttons in Alternative1 and Alternative2. Release either stick first; repress it while the other remains held: no second gesture until both have been released.
-3. Keep the input held after confirming or cancelling the wheel: no ability activation or reopening. Repeat with no unlocked powers and while a power selection is pending.
-4. During a press, open inventory, map, console or pause, die, teleport, change world or replace the local player. No delayed activation may occur on returning. Test just below and above the hold threshold.
-5. F8 must still toggle directly. Native emote/radial menus and individual stick-button actions must remain functional. Direct external calls to StartGuardianPower must remain immediate.
-
-## Opening modes (pending in-game verification)
-
-// [todo] Verify mode switching and input gating in game.
-
-1. With the default HoldPower mode, holding the native power input opens the wheel; F8 does nothing. Tap to activate on release. Test keyboard and all controller layouts.
-2. In SeparateKey, WheelKey opens and closes the wheel. Power activation remains native and immediate; holding it never opens our wheel. An empty WheelKey does nothing.
-3. In Both, both opening methods work. Required WheelKey modifiers and extra movement keys still work. PowerHoldSeconds affects only the native power input.
-4. Change mode through console reload; subsequent presses must use the new mode. The console itself cancels pending input through the normal control guard. With a live config editor and no blocking UI, changing mode during a tracked hold must not cancel it: a short press still activates on release and a long hold still opens the wheel. Test HoldPower to SeparateKey and HoldPower to Both, then confirm new presses follow the new mode. Mode changes have no special capture or full-release gate.
-5. Restart and confirm all settings persist. In HoldPower, changing WheelKey has no effect; in SeparateKey, changing PowerHoldSeconds has no effect.
-
-// [todo] Verify reopening during pending selection, replacement effects and delays, and completion highlights in game.
