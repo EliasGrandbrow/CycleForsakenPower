@@ -16,18 +16,23 @@ namespace ForsakenPowerWheel
                 manualLogSource.LogError(message)
             );
             _inputHandler = new InputHandler(modConfig, Controller);
+            PowerInput = new PowerInput(modConfig, Controller);
         }
 
         internal Controller Controller { get; }
 
+        internal PowerInput PowerInput { get; }
+
         internal void Update()
         {
+            PowerInput.ResetIfContextChanged();
             Controller.Update();
             _inputHandler.Update();
         }
 
         public void Dispose()
         {
+            PowerInput.Reset();
             Controller.Dispose();
             _iconProvider.Dispose();
         }

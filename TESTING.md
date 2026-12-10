@@ -80,3 +80,13 @@ This scenario has not been verified. Use two clients in the same world: only pla
 5. Activate A's newly selected ability using the normal game control and verify its ordinary shared effects and cooldown, without duplicate activation caused by the preceding switch.
 
 The local use of native effects is not proof that their visibility is synchronized to another client. Do not mark this scenario passed until both players have observed the results in game.
+
+## Power activation hold (pending in-game verification)
+
+// [todo] Run these checks with keyboard and both controller layout families.
+
+1. Tap the power input: activation starts on release, exactly once. Hold beyond PowerHoldSeconds: the wheel opens without activating the ability and stays open after release. Select and confirm, or cancel.
+2. Rebind the keyboard power action and repeat. Test default D-pad down and both stick buttons in Alternative1 and Alternative2. Release either stick first; repress it while the other remains held: no second gesture until both have been released.
+3. Keep the input held after confirming or cancelling the wheel: no ability activation or reopening. Repeat with no unlocked powers and while a power selection is pending.
+4. During a press, open inventory, map, console or pause, die, teleport, change world or replace the local player. No delayed activation may occur on returning. Test just below and above the hold threshold.
+5. F8 must still toggle directly. Native emote/radial menus and individual stick-button actions must remain functional. Direct external calls to StartGuardianPower must remain immediate.

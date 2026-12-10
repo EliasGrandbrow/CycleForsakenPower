@@ -67,3 +67,9 @@ Client-side integration: the wheel calls the native Player.SetGuardianPower afte
 The repository-root `manifest.json` contains package metadata and dependencies. `./manifest.ps1` synchronizes its version from `ForsakenPowerWheel.csproj`; a successful `./build.ps1` also runs it. Edit the project Version property rather than manifest.version_number. BepInEx and assembly versions use the same project version. This does not create or publish a release ZIP.
 
 The selected Thunderstore artwork is `icon.png` at the repository root (256x256 PNG with transparency). Its full-resolution source is `docs/images/power-wheel-thumbnail.png`. Include the root icon in release packages.
+
+## Power activation input
+
+PowerInputPatch replaces only the single StartGuardianPower call in Player.Update and advances PowerInput in a postfix on that same update. StartGuardianPower itself is unpatched; external calls remain immediate. The replacement preserves the bool stack contract and instruction labels/exception blocks. A call-count mismatch throws during initialization, causing existing plugin cleanup to remove its patches. PowerInput tracks GP, JoyGP, or both stick buttons, delays short presses until release, and consumes holds after opening the wheel. Both stick buttons must be released to rearm. Cancellation consumes the gesture until release. The native TakeInput check is reused through a cached delegate. Context replacement resets tracking.
+
+// [todo] Verify all three input paths and cancellation cases in game; static checks do not establish controller behavior.
