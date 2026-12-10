@@ -53,8 +53,8 @@ spawn TrophyDragonQueen 1
 
 1. Start a switch and reopen the wheel through either enabled opening method. Opening and cancelling must preserve the pending selection and its delay.
 2. Confirm the same pending power: its timer and effects must not restart.
-3. Select another unlocked power: the old effects must stop and the new selection must use its full native delay. Only the latest choice may apply. Repeat several replacements quickly.
-4. Select the currently installed power: cancel the pending replacement without new effects. Invalid or locked choices must preserve the pending selection.
+3. Select another unlocked power: the old effects must finish naturally without being cut off, and the new selection must start its own effects and full native delay. Only the latest choice may apply. Repeat several replacements quickly.
+4. Select the currently installed power: cancel the pending replacement without new effects; existing effects must finish naturally. Invalid or locked choices must preserve the pending selection.
 5. Leave the wheel open until selection completes: center artwork and the current-power highlight must update without reconstruction or another opening animation.
 
 ## Layout, artwork and native wheel

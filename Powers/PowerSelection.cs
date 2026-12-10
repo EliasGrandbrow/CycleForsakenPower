@@ -40,7 +40,7 @@ namespace ForsakenPowerWheel
 
             if (player.GetGuardianPowerName() == power.Id)
             {
-                Cancel();
+                Cancel(preserveEffects: true);
                 return true;
             }
 
@@ -51,7 +51,7 @@ namespace ForsakenPowerWheel
                 return false;
             }
 
-            Cancel();
+            Cancel(preserveEffects: true);
             _player = player;
             _pendingPowerId = power.Id;
             _worldUid = ZNet.instance.GetWorldUID();
@@ -81,7 +81,7 @@ namespace ForsakenPowerWheel
             }
         }
 
-        internal void Cancel()
+        internal void Cancel(bool preserveEffects = false)
         {
             if (_coroutine != null)
             {
@@ -89,11 +89,14 @@ namespace ForsakenPowerWheel
                 _coroutine = null;
             }
 
-            foreach (var effect in _effects)
+            if (!preserveEffects)
             {
-                if (effect)
+                foreach (var effect in _effects)
                 {
-                    UnityEngine.Object.Destroy(effect);
+                    if (effect)
+                    {
+                        UnityEngine.Object.Destroy(effect);
+                    }
                 }
             }
 
