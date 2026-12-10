@@ -21,12 +21,12 @@ namespace ForsakenPowerWheel
         internal void Update()
         {
             var player = Player.m_localPlayer;
-            if (!player || !ZNet.instance || !ObjectDB.instance)
+            if (!_modConfig.UsesWheelKey || !player || !ZNet.instance || !ObjectDB.instance)
             {
                 return;
             }
 
-            var shortcut = _modConfig.CycleKey.Value;
+            var shortcut = _modConfig.WheelKey.Value;
             if (
                 shortcut.MainKey != KeyCode.None
                 && UnityInput.Current.GetKeyDown(shortcut.MainKey)

@@ -1,6 +1,6 @@
 # Manual in-game checks
 
-Use a disposable character and two test worlds, A and B. Close the console before pressing F8. Record the game/mod build and results when repeating this regression plan.
+Set Controls.OpenMode to Both for the F8 checks below. Use a disposable character and two test worlds, A and B. Close the console before pressing F8. Record the game/mod build and results when repeating this regression plan.
 
 The user reported that all checks in this manual plan passed on 2026-12-09. A shared world with other players has not been tested; see the pending multiplayer check below.
 
@@ -65,7 +65,7 @@ spawn TrophyDragonQueen 1
 
 1. Open and use F8 in the inventory and build menu. A visible but unfocused build-search field must allow it; a focused text field, chat input, console or pause menu must block it. After leaving the blocking UI, F8 must work again.
 2. With a hammer equipped, select/cancel without placing or destroying anything or changing the selected building piece. Power selection must not attack or activate the buff.
-3. Test F8 while holding W, W+D and Shift+W. Change `Controls.CycleKey`, reload, and confirm the new shortcut replaces F8. Required modifiers must be respected while extra movement keys remain allowed. An empty shortcut must do nothing. Restart and verify configuration persists.
+3. Test F8 while holding W, W+D and Shift+W. Change `Controls.WheelKey`, reload, and confirm the new shortcut replaces F8. Required modifiers must be respected while extra movement keys remain allowed. An empty shortcut must do nothing. Restart and verify configuration persists.
 
 Inspect `BepInEx/LogOutput.log` for plugin, Harmony, artwork-loading and radial-menu errors. The multiplayer check below remains pending. Dedicated boss-death-event testing is outside this manual pass.
 
@@ -90,5 +90,15 @@ The local use of native effects is not proof that their visibility is synchroniz
 3. Keep the input held after confirming or cancelling the wheel: no ability activation or reopening. Repeat with no unlocked powers and while a power selection is pending.
 4. During a press, open inventory, map, console or pause, die, teleport, change world or replace the local player. No delayed activation may occur on returning. Test just below and above the hold threshold.
 5. F8 must still toggle directly. Native emote/radial menus and individual stick-button actions must remain functional. Direct external calls to StartGuardianPower must remain immediate.
+
+## Opening modes (pending in-game verification)
+
+// [todo] Verify mode switching and input gating in game.
+
+1. With the default HoldPower mode, holding the native power input opens the wheel; F8 does nothing. Tap to activate on release. Test keyboard and all controller layouts.
+2. In SeparateKey, WheelKey opens and closes the wheel. Power activation remains native and immediate; holding it never opens our wheel. An empty WheelKey does nothing.
+3. In Both, both opening methods work. Required WheelKey modifiers and extra movement keys still work. PowerHoldSeconds affects only the native power input.
+4. Change mode through console reload; subsequent presses must use the new mode. The console itself cancels pending input through the normal control guard. With a live config editor and no blocking UI, changing mode during a tracked hold must not cancel it: a short press still activates on release and a long hold still opens the wheel. Test HoldPower to SeparateKey and HoldPower to Both, then confirm new presses follow the new mode. Mode changes have no special capture or full-release gate.
+5. Restart and confirm all settings persist. In HoldPower, changing WheelKey has no effect; in SeparateKey, changing PowerHoldSeconds has no effect.
 
 // [todo] Verify reopening during pending selection, replacement effects and delays, and completion highlights in game.

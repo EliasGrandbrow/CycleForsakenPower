@@ -5,7 +5,13 @@ namespace ForsakenPowerWheel
 {
     internal sealed class ModConfig
     {
-        internal ConfigEntry<KeyboardShortcut> CycleKey { get; }
+        internal ConfigEntry<KeyboardShortcut> WheelKey { get; }
+
+        internal ConfigEntry<WheelOpenMode> OpenMode { get; }
+
+        internal bool UsesPowerHold => OpenMode.Value == WheelOpenMode.HoldPower || OpenMode.Value == WheelOpenMode.Both;
+
+        internal bool UsesWheelKey => OpenMode.Value == WheelOpenMode.SeparateKey || OpenMode.Value == WheelOpenMode.Both;
 
         internal ConfigEntry<float> PowerHoldSeconds { get; }
 
@@ -13,12 +19,18 @@ namespace ForsakenPowerWheel
 
         internal ModConfig(ConfigFile config)
         {
+            OpenMode = config.Bind(
+                "Controls",
+                "OpenMode",
+                WheelOpenMode.HoldPower,
+                "How to open the wheel: HoldPower holds the game's power input; SeparateKey uses WheelKey and keeps native power activation immediate; Both enables both methods."
+            );
             PowerHoldSeconds = config.Bind(
                 "Controls",
                 "PowerHoldSeconds",
                 0.5f,
                 new ConfigDescription(
-                    "Hold the game's power activation key or controller combination to open the wheel. A shorter press activates the current power on release.",
+                    "Hold duration in seconds for HoldPower and Both. A shorter press activates the current power on release. Ignored in SeparateKey mode.",
                     new AcceptableValueRange<float>(0.2f, 2f)
                 )
             );
@@ -28,11 +40,11 @@ namespace ForsakenPowerWheel
                 ForsakenPowerWheel.IconPack.Rendered,
                 "Boss trophy artwork: Rendered uses game-model captures; Original uses native trophy icons without enlargement. Applies when the wheel is next opened."
             );
-            CycleKey = config.Bind(
+            WheelKey = config.Bind(
                 "Controls",
-                "CycleKey",
+                "WheelKey",
                 new KeyboardShortcut(KeyCode.F8),
-                "Open or close the wheel of powers selected at sacrificial stones in the current world."
+                "Open or close the wheel in SeparateKey and Both modes. Ignored in HoldPower mode. An empty shortcut disables this input."
             );
         }
     }

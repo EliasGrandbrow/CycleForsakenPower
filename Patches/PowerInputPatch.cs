@@ -35,8 +35,7 @@ namespace ForsakenPowerWheel
                 return player.StartGuardianPower();
             }
 
-            runtime.PowerInput.Begin(player);
-            return false;
+            return runtime.PowerInput.HandlePowerInput(player);
         }
 
         private static void Postfix(Player __instance)

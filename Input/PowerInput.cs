@@ -23,6 +23,27 @@ namespace ForsakenPowerWheel
             _controller = controller;
         }
 
+        internal bool HandlePowerInput(Player player)
+        {
+            if (player != Player.m_localPlayer)
+            {
+                return player.StartGuardianPower();
+            }
+
+            if (_player)
+            {
+                return false;
+            }
+
+            if (!_modConfig.UsesPowerHold)
+            {
+                return player.StartGuardianPower();
+            }
+
+            Begin(player);
+            return false;
+        }
+
         internal void Begin(Player player)
         {
             if (_player || player != Player.m_localPlayer || !ZNet.instance)
