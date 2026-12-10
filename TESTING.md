@@ -44,7 +44,7 @@ spawn TrophyDragonQueen 1
 ## Selection and cancellation
 
 1. With The Elder selected, click Eikthyr. Expect the wheel to close, native stone-selection effects to play, and the power to change after the native delay. Repeat in the other direction. Selecting the current power closes without replaying effects. Empty-sector clicks do nothing.
-2. During a pending switch, repeated F8 must not start another selection. Opening/cancelling alone must never change powers. Switching selects a power; it must not activate its combat buff or independently reset its cooldown. Compare cooldown behavior with selection at the stones.
+2. During a pending switch, reopen the wheel with F8 or the native power hold. Opening/cancelling alone must preserve the pending selection and its delay. Confirm the same pending power: its delay and effects must not restart. Select another unlocked power: cancel the old coroutine/effects and start the new selection with its full native delay; only the latest choice may apply. Select the currently installed power: cancel the pending replacement without new effects. Invalid/locked choices must preserve the pending selection. Leave the wheel open until selection completes: center artwork and the current-power highlight must update. Switching must not activate the combat buff or independently reset cooldown. Compare with selection at the stones.
 3. Start a switch and die or leave the world before completion. It must not be applied after respawn or in another world. A later selection must work normally.
 
 ## Layout, artwork and native wheel
@@ -90,3 +90,5 @@ The local use of native effects is not proof that their visibility is synchroniz
 3. Keep the input held after confirming or cancelling the wheel: no ability activation or reopening. Repeat with no unlocked powers and while a power selection is pending.
 4. During a press, open inventory, map, console or pause, die, teleport, change world or replace the local player. No delayed activation may occur on returning. Test just below and above the hold threshold.
 5. F8 must still toggle directly. Native emote/radial menus and individual stick-button actions must remain functional. Direct external calls to StartGuardianPower must remain immediate.
+
+// [todo] Verify reopening during pending selection, replacement effects and delays, and completion highlights in game.

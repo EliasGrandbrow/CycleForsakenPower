@@ -9,28 +9,38 @@ namespace ForsakenPowerWheel
     {
         private readonly MonoBehaviour _monoBehaviour;
         private readonly Action<string> _logError;
+        private readonly Action _onApplied;
         private readonly List<GameObject> _effects = [];
         private Coroutine _coroutine;
         private Player _player;
         private long _worldUid;
+        private string _pendingPowerId;
 
-        internal PowerSelection(MonoBehaviour monoBehaviour, Action<string> logError)
+        internal PowerSelection(MonoBehaviour monoBehaviour, Action<string> logError, Action onApplied)
         {
             _monoBehaviour = monoBehaviour;
             _logError = logError;
+            _onApplied = onApplied;
         }
 
-        internal bool IsPending => _coroutine != null;
+        private bool IsPending => _coroutine != null;
 
         internal bool Begin(Player player, PowerDefinition power)
         {
-            if (IsPending || !CanSelect(player) || !PowerCatalog.IsUnlocked(player, power.Id))
+            if (!CanSelect(player) || !PowerCatalog.IsUnlocked(player, power.Id))
             {
                 return false;
             }
 
+            Update();
+            if (IsPending && _pendingPowerId == power.Id)
+            {
+                return true;
+            }
+
             if (player.GetGuardianPowerName() == power.Id)
             {
+                Cancel();
                 return true;
             }
 
@@ -41,7 +51,9 @@ namespace ForsakenPowerWheel
                 return false;
             }
 
+            Cancel();
             _player = player;
+            _pendingPowerId = power.Id;
             _worldUid = ZNet.instance.GetWorldUID();
             var previousPower = player.GetGuardianPowerName();
             try
@@ -87,6 +99,7 @@ namespace ForsakenPowerWheel
 
             _effects.Clear();
             _player = null;
+            _pendingPowerId = null;
         }
 
         private IEnumerator ApplyAfterDelay(PowerDefinition power, string previousPower, float delaySeconds)
@@ -98,6 +111,7 @@ namespace ForsakenPowerWheel
                 {
                     _player.SetGuardianPower(power.Id);
                     Game.instance.IncrementPlayerStat(PlayerStatType.SetGuardianPower);
+                    _onApplied();
                 }
             }
             catch (Exception exception)
@@ -110,6 +124,7 @@ namespace ForsakenPowerWheel
                 _effects.Clear();
                 _player = null;
                 _coroutine = null;
+                _pendingPowerId = null;
             }
         }
 

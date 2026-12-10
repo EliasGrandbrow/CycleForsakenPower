@@ -27,7 +27,7 @@ namespace ForsakenPowerWheel
         internal Controller(MonoBehaviour monoBehaviour, IconProvider iconProvider, Func<bool> isInputBlocked, Action<string> logError)
         {
             _iconProvider = iconProvider;
-            _powerSelection = new PowerSelection(monoBehaviour, logError);
+            _powerSelection = new PowerSelection(monoBehaviour, logError, RefreshUnlockedPowers);
             _radialConfig = new RadialConfig(this);
             _isInputBlocked = isInputBlocked;
             _logError = logError;
@@ -74,8 +74,7 @@ namespace ForsakenPowerWheel
 
             var player = Player.m_localPlayer;
             if (
-                _powerSelection.IsPending
-                || !player
+                !player
                 || player.IsDead()
                 || player.IsTeleporting()
                 || player.IsSleeping()
