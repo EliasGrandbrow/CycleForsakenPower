@@ -70,6 +70,20 @@ The selected Thunderstore artwork is `icon.png` at the repository root (256x256 
 
 ## Power activation input
 
+### Compatibility review after a Valheim update
+
+The hold handler reconstructs the input source from known game logic; StartGuardianPower does not receive that source as an argument. A successful transpiler application proves only that Player.Update still has exactly one matching call. It does not prove that the game's input actions, layout rules, or press/release semantics still match PowerInput. An update can silently break hold tracking while the patch continues to load.
+
+When checking compatibility with a new Valheim build, inspect the installed game assemblies and compare all of the following against PowerInput and PowerInputPatch:
+
+1. Locate the native input call to Player.StartGuardianPower. Confirm it remains in Player.Update, occurs exactly once there, and still has the instance-Player/bool-return stack contract used by the static replacement. Check the surrounding input and UI guards as well as the call itself. A mismatch currently disables the whole plugin through initialization cleanup.
+2. Inspect ZInput action registration and Player's activation condition. The current baseline is GetButtonDown("GP") for keyboard; InputLayout.Default with GetButtonDown("JoyGP") for the default controller layout; and IsNonClassicFunctionality() with both GetButton("JoyLStick") and GetButton("JoyRStick") for Alternative1 and Alternative2. Controller activation also requires IsGamepadActive() and no JoyAltKeys. Do not assume these names or conditions are permanent.
+3. Confirm what IsNonClassicFunctionality means and whether new layouts, rebindable combinations, or a unified power action have been introduced. Check that Begin identifies the actual source and IsHeld/IsFullyReleased track the same gesture. Check GetButton/GetButtonDown semantics and that the game has not moved power activation to release or added its own hold behavior.
+4. Review Player.TakeInput and any new activation guards. Our deliberate policy is to keep an accepted gesture despite subsequent JoyAltKeys or active-device changes, but cancel it on a layout change, blocked control, or player/world context loss. Distinguish intended differences from outdated assumptions.
+5. Run the power-hold and opening-mode checks in TESTING.md on keyboard and every supported controller layout. Record the Valheim build, assembly findings, and actual in-game results; a successful build, call-count check, or isolated logic test is insufficient evidence of compatibility.
+
+// [todo] Repeat this review for future Valheim updates before declaring input compatibility.
+
 PowerInputPatch replaces only the single StartGuardianPower call in Player.Update and advances PowerInput in a postfix on that same update. StartGuardianPower itself is unpatched; external calls remain immediate. The replacement preserves the bool stack contract and instruction labels/exception blocks. A call-count mismatch throws during initialization, causing existing plugin cleanup to remove its patches. PowerInput tracks GP, JoyGP, or both stick buttons, delays short presses until release, and consumes holds after opening the wheel. Both stick buttons must be released to rearm. Cancellation consumes the gesture until release. The native TakeInput check is reused through a cached delegate. Context replacement resets tracking.
 
 // [todo] Verify all three input paths and cancellation cases in game; static checks do not establish controller behavior.
