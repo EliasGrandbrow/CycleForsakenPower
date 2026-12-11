@@ -33,10 +33,21 @@ namespace ForsakenPowerWheel
         public void Dispose()
         {
             PowerInput.Reset();
-            // Using declarations dispose in reverse order, even when cleanup throws.
-            using var iconProvider = _iconProvider;
-            using var controller = Controller;
-            using var powerSelection = _powerSelection;
+            try
+            {
+                _powerSelection.Dispose();
+            }
+            finally
+            {
+                try
+                {
+                    Controller.Dispose();
+                }
+                finally
+                {
+                    _iconProvider.Dispose();
+                }
+            }
         }
     }
 }
