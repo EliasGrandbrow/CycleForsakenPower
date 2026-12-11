@@ -1,9 +1,9 @@
 {
-  "name": "ForsakenPowerWheel",
-  "version_number": "1.0.0",
-  "website_url": "https://github.com/EliasGrandbrow/ForsakenPowerWheel",
-  "description": "Choose Forsaken powers from a configurable radial menu, unlocked by visiting their stones in the current world.",
-  "dependencies": [
-    "denikson-BepInExPack_Valheim-5.4.2360"
-  ]
+    "name":  "ForsakenPowerWheel",
+    "version_number":  "1.0.0",
+    "website_url":  "https://github.com/EliasGrandbrow/ForsakenPowerWheel",
+    "description":  "Choose Forsaken powers from a configurable radial menu, unlocked by visiting their stones in the current world.",
+    "dependencies":  [
+                         "denikson-BepInExPack_Valheim-5.4.2360"
+                     ]
 }
