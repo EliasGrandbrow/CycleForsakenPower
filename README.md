@@ -2,7 +2,7 @@
 
 <table align="left">
   <tr><td align="center">
-    <img src="docs/images/power-wheel-illustration.png" alt="A hand-drawn power wheel with a Viking choosing between the Forsaken" width="300"><br>
+    <img src="https://raw.githubusercontent.com/EliasGrandbrow/ForsakenPowerWheel/75ed0ec3248abc65e12fef6ff442396bc113f421/docs/images/power-wheel-illustration.png" alt="A hand-drawn power wheel with a Viking choosing between the Forsaken" width="300"><br>
     <em>Forsaken powers. Now pocket-sized.</em>
   </td></tr>
 </table>
@@ -23,7 +23,7 @@ Honestly, this feels like it should be part of the base game. Being able to swit
 
 <table align="right">
   <tr><td align="center" width="380">
-    <a href="docs/images/power-wheel.png"><img src="docs/images/power-wheel.png" alt="Power wheel with the first two Forsaken powers unlocked" width="380"></a><br>
+    <a href="https://raw.githubusercontent.com/EliasGrandbrow/ForsakenPowerWheel/75ed0ec3248abc65e12fef6ff442396bc113f421/docs/images/power-wheel.png"><img src="https://raw.githubusercontent.com/EliasGrandbrow/ForsakenPowerWheel/75ed0ec3248abc65e12fef6ff442396bc113f421/docs/images/power-wheel.png" alt="Power wheel with the first two Forsaken powers unlocked" width="380"></a><br>
     <em>Power wheel with the first two Forsaken powers unlocked.</em>
   </td></tr>
 </table>
