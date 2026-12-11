@@ -255,32 +255,36 @@ namespace ForsakenPowerWheel
 
         internal void Dispose()
         {
-            try
+            var errors = new List<Exception>();
+            TryCleanup(() =>
             {
                 if (_radialBase && (IsDisplaying(_radialBase) || IsOpening))
                 {
                     RadialAccess.Close.Invoke(_radialBase, [true]);
                 }
-            }
-            finally
+            });
+            TryCleanup(RestoreHints);
+            TryCleanup(RestoreOrientation);
+
+            _powersByElement.Clear();
+            _elementsByPower.Clear();
+            _radialBase = null;
+            _player = null;
+
+            if (errors.Count > 0)
             {
-                _powersByElement.Clear();
-                _elementsByPower.Clear();
+                throw new AggregateException("Could not completely clean up the power wheel.", errors);
+            }
+
+            void TryCleanup(Action cleanup)
+            {
                 try
                 {
-                    RestoreHints();
+                    cleanup();
                 }
-                finally
+                catch (Exception exception)
                 {
-                    try
-                    {
-                        RestoreOrientation();
-                    }
-                    finally
-                    {
-                        _radialBase = null;
-                        _player = null;
-                    }
+                    errors.Add(exception);
                 }
             }
         }
