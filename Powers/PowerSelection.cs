@@ -8,6 +8,7 @@ namespace ForsakenPowerWheel
     {
         private readonly Action<string> _logError;
         private readonly List<PendingPowerSelection> _pendingSelections = [];
+        private readonly List<GameObject> _effects = [];
         private Player _player;
         private string _selectedPowerId;
 
@@ -52,17 +53,16 @@ namespace ForsakenPowerWheel
 
         internal void Update()
         {
-            if (!IsPending)
+            _effects.RemoveAll(effect => !effect);
+            if (!IsPending && (!_player || _effects.Count == 0))
             {
+                _player = null;
                 return;
             }
 
             if (!_player || _player.IsDead())
             {
-                // Death cancels selection deadlines without cutting off their effects.
-                _pendingSelections.Clear();
-                _player = null;
-                _selectedPowerId = null;
+                Dispose();
                 return;
             }
 
@@ -90,17 +90,14 @@ namespace ForsakenPowerWheel
             }
             if (!IsPending)
             {
-                _player = null;
                 _selectedPowerId = null;
             }
         }
 
         public void Dispose()
         {
-            foreach (var pendingPowerSelection in _pendingSelections)
-            {
-                DestroyEffects(pendingPowerSelection);
-            }
+            DestroyEffects(_effects);
+            _effects.Clear();
             _pendingSelections.Clear();
             _player = null;
             _selectedPowerId = null;
@@ -120,30 +117,38 @@ namespace ForsakenPowerWheel
                 Power = power,
                 ApplyAt = Time.time + Mathf.Max(itemStand.m_powerActivationDelay, 0.01f),
             };
+            var effects = new List<GameObject>();
             try
             {
-                pendingPowerSelection.Effects.AddRange(
-                    itemStand.m_activatePowerEffects.Create(player.transform.position, player.transform.rotation)
-                );
-                pendingPowerSelection.Effects.AddRange(
+                effects.AddRange(itemStand.m_activatePowerEffects.Create(player.transform.position, player.transform.rotation));
+                effects.AddRange(
                     itemStand.m_activatePowerEffectsPlayer.Create(player.transform.position, Quaternion.identity, player.transform)
                 );
             }
             catch (Exception exception)
             {
-                DestroyEffects(pendingPowerSelection);
+                DestroyEffects(effects);
                 _logError("Could not start power selection: " + exception);
                 return null;
             }
 
+            _effects.AddRange(effects);
             return pendingPowerSelection;
         }
 
-        private static void DestroyEffects(PendingPowerSelection pendingPowerSelection)
+        private static void DestroyEffects(IEnumerable<GameObject> effects)
         {
-            foreach (var effect in pendingPowerSelection.Effects)
+            foreach (var effect in effects)
             {
-                if (effect)
+                if (!effect)
+                {
+                    continue;
+                }
+                if (ZNetScene.instance)
+                {
+                    ZNetScene.instance.Destroy(effect);
+                }
+                else
                 {
                     UnityEngine.Object.Destroy(effect);
                 }
