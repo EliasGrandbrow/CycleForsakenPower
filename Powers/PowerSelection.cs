@@ -4,18 +4,16 @@ using UnityEngine;
 
 namespace ForsakenPowerWheel
 {
-    internal sealed class PowerSelection
+    internal sealed class PowerSelection : IDisposable
     {
         private readonly Action<string> _logError;
-        private readonly Action _onApplicationFailed;
         private readonly List<PendingPowerSelection> _pendingSelections = [];
         private Player _player;
         private string _selectedPowerId;
 
-        internal PowerSelection(Action<string> logError, Action onApplicationFailed)
+        internal PowerSelection(Action<string> logError)
         {
             _logError = logError;
-            _onApplicationFailed = onApplicationFailed;
         }
 
         internal bool IsPending => _pendingSelections.Count > 0;
@@ -72,17 +70,13 @@ namespace ForsakenPowerWheel
                     if (PowerCatalog.IsUnlocked(_player, pendingPowerSelection.Power.Id))
                     {
                         _player.SetGuardianPower(pendingPowerSelection.Power.Id);
-                        Game.instance.IncrementPlayerStat(PlayerStatType.SetGuardianPower);
                     }
                 }
                 catch (Exception exception)
                 {
-                    Cancel();
-                    _onApplicationFailed();
                     _logError("Could not apply selected power: " + exception);
-                    return;
                 }
-                // Completed effects retain their native lifetimes.
+                // Effects retain their native lifetimes even when applying the power fails.
                 _pendingSelections.RemoveAt(index);
             }
             if (!IsPending)
@@ -92,7 +86,7 @@ namespace ForsakenPowerWheel
             }
         }
 
-        internal void Cancel()
+        public void Dispose()
         {
             foreach (var pendingPowerSelection in _pendingSelections)
             {

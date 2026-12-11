@@ -12,7 +12,7 @@ namespace ForsakenPowerWheel
         internal Runtime(ModConfig modConfig, ManualLogSource manualLogSource)
         {
             _iconProvider = new IconProvider(modConfig, message => manualLogSource.LogError(message));
-            _powerSelection = new PowerSelection(message => manualLogSource.LogError(message), () => Controller.RefreshUnlockedPowers());
+            _powerSelection = new PowerSelection(message => manualLogSource.LogError(message));
             Controller = new Controller(_powerSelection, _iconProvider, message => manualLogSource.LogError(message));
             _wheelInput = new WheelInput(modConfig, Controller);
             PowerInput = new PowerInput(modConfig, Controller, _powerSelection);
@@ -35,7 +35,7 @@ namespace ForsakenPowerWheel
             PowerInput.Reset();
             try
             {
-                _powerSelection.Cancel();
+                _powerSelection.Dispose();
             }
             finally
             {
