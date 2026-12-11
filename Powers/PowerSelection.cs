@@ -39,31 +39,9 @@ namespace ForsakenPowerWheel
                 return true;
             }
 
-            var itemStand = power.ItemStand;
-            if (!itemStand)
+            var pendingPowerSelection = CreatePendingSelection(player, power);
+            if (pendingPowerSelection == null)
             {
-                _logError("Could not find the game's trophy-stand effects for " + power.Id + ".");
-                return false;
-            }
-
-            var pendingPowerSelection = new PendingPowerSelection
-            {
-                Power = power,
-                ApplyAt = Time.time + Mathf.Max(itemStand.m_powerActivationDelay, 0.01f),
-            };
-            try
-            {
-                pendingPowerSelection.Effects.AddRange(
-                    itemStand.m_activatePowerEffects.Create(player.transform.position, player.transform.rotation)
-                );
-                pendingPowerSelection.Effects.AddRange(
-                    itemStand.m_activatePowerEffectsPlayer.Create(player.transform.position, Quaternion.identity, player.transform)
-                );
-            }
-            catch (Exception exception)
-            {
-                DestroyEffects(pendingPowerSelection);
-                _logError("Could not start power selection: " + exception);
                 return false;
             }
 
@@ -139,6 +117,39 @@ namespace ForsakenPowerWheel
             _player = null;
             _selectedPowerId = null;
             _onApplied();
+        }
+
+        private PendingPowerSelection CreatePendingSelection(Player player, PowerDefinition power)
+        {
+            var itemStand = power.ItemStand;
+            if (!itemStand)
+            {
+                _logError("Could not find the game's trophy-stand effects for " + power.Id + ".");
+                return null;
+            }
+
+            var pendingPowerSelection = new PendingPowerSelection
+            {
+                Power = power,
+                ApplyAt = Time.time + Mathf.Max(itemStand.m_powerActivationDelay, 0.01f),
+            };
+            try
+            {
+                pendingPowerSelection.Effects.AddRange(
+                    itemStand.m_activatePowerEffects.Create(player.transform.position, player.transform.rotation)
+                );
+                pendingPowerSelection.Effects.AddRange(
+                    itemStand.m_activatePowerEffectsPlayer.Create(player.transform.position, Quaternion.identity, player.transform)
+                );
+            }
+            catch (Exception exception)
+            {
+                DestroyEffects(pendingPowerSelection);
+                _logError("Could not start power selection: " + exception);
+                return null;
+            }
+
+            return pendingPowerSelection;
         }
 
         private static void DestroyEffects(PendingPowerSelection pendingPowerSelection)
