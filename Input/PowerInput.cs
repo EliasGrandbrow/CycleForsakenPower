@@ -140,8 +140,22 @@ namespace ForsakenPowerWheel
                 return false;
             }
 
-            var gamepadPressed =
-                ZInput.IsGamepadActive()
+            if (!ZInput.GetButtonDown("GP") && !IsGamepadPowerPressed())
+            {
+                return false;
+            }
+
+            Reset();
+            Begin(player);
+            _consumed = true;
+            _wheelCloseArmed = false;
+            _controller.Toggle();
+            return true;
+        }
+
+        private static bool IsGamepadPowerPressed()
+        {
+            return ZInput.IsGamepadActive()
                 && !ZInput.GetButton("JoyAltKeys")
                 && (
                     ZInput.InputLayout switch
@@ -153,17 +167,6 @@ namespace ForsakenPowerWheel
                         _ => false,
                     }
                 );
-            if (!ZInput.GetButtonDown("GP") && !gamepadPressed)
-            {
-                return false;
-            }
-
-            Reset();
-            Begin(player);
-            _consumed = true;
-            _wheelCloseArmed = false;
-            _controller.Toggle();
-            return true;
         }
 
         private static bool IsPowerInputReleased()
