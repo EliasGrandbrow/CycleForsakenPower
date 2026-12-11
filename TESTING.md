@@ -45,7 +45,7 @@ spawn TrophyDragonQueen 1
 
 1. With The Elder selected, click Eikthyr. Expect the wheel to close, native stone-selection effects to play, and the power to change after the native delay. Repeat in the other direction. Selecting the current power closes without replaying effects. Empty-sector clicks do nothing.
 2. Switching selects a power; it must not activate its combat buff or independently reset cooldown. Compare behavior with selection at the stones.
-3. Start a switch and externally change the installed power before its deadline. The pending switch must still apply at its deadline. Automatic cancellation on death, teleport, sleep and player/world changes has been removed; record the resulting behavior separately.
+3. Start a switch and externally change the installed power before its deadline. The pending switch must still apply at its deadline. Death must clear all pending changes without destroying their effects. No change may apply to the dead player or resume after respawn; loading must complete and a fresh selection must work. Repeat with multiple pending changes and death on a selection deadline. Teleport, sleep and player/world changes require separate verification.
 
 ## Overlapping selections and activation blocking
 
@@ -58,7 +58,7 @@ spawn TrophyDragonQueen 1
 5. With cooldown ready, attempt activation before the first deadline, between deadlines and during a return to A. No ability, animation or cooldown may start until all deadlines finish. A blocked tap must never activate later; a new tap after completion must work. Repeat in all opening modes, on keyboard and supported controller layouts. Press just before the final deadline and release just afterward: no activation. Holding during a pending selection must still open the wheel.
 6. Externally change the installed power during overlapping selections: each pending selection must still apply at its deadline. Invalid or locked choices must leave pending selections intact. An application exception must log the failure and remove only that selection, leaving its effects to finish naturally. Later selections must still apply. Blocking must remain while any selections are pending and clear after the last is removed, including a failed last selection. Errors must not refresh the open wheel; reopening must show the installed power. Runtime disposal must clean up without refreshing the wheel. Check logs for errors.
 
-// [todo] Verify behavior after removing automatic cancellation on death, teleport, sleep, cutscene and player/world changes. Exercise independent application failures and disposal cleanup separately.
+// [todo] Verify the death/loading fix in game, including death during overlapping selection effects and on the application deadline. Existing effects must finish naturally and blocking must clear. Verify teleport, sleep, cutscene and player/world transitions separately; exercise independent application failures and disposal cleanup.
 
 ## Closing with the power input
 

@@ -57,6 +57,15 @@ namespace ForsakenPowerWheel
                 return;
             }
 
+            if (!_player || _player.IsDead())
+            {
+                // Death cancels selection deadlines without cutting off their effects.
+                _pendingSelections.Clear();
+                _player = null;
+                _selectedPowerId = null;
+                return;
+            }
+
             for (var index = 0; index < _pendingSelections.Count; )
             {
                 var pendingPowerSelection = _pendingSelections[index];
