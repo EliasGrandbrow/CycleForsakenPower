@@ -4,6 +4,10 @@ On 2026-12-11, the user confirmed that death and teleportation close the power w
 
 On 2026-12-11, the user also confirmed that pausing and then leaving the world cancels a pending power change as expected. This verifies the combined pause-and-exit scenario; pausing alone was not reported as cancelling a selection.
 
+On 2026-12-11, the user reported that respawn still stalls after death during a selection effect despite the death guard, while death without a pending selection respawns normally. The installed DLL matched the current built DLL by SHA-256. The inspected BepInEx log identifies Valheim 1.0.32 and ends its respawn progress at `Starting respawn` / `Local player destroyed`, without an exception. The player log later records a normal world save and exit; this is not evidence of a frozen process. The cause remains unresolved.
+
+// [todo] Reproduce with the diagnostic build: after death during selection, wait at least 30 seconds on the stuck loading screen. Inspect `[ForsakenPowerWheel respawn diagnostics]` for zone readiness and network objects lacking instances. Do not mark the death/loading fix verified yet.
+
 Set Controls.OpenMode to Both for the F8 checks below. Use a disposable character and two test worlds, A and B. Close the console before pressing F8. Record the game/mod build and results when repeating this regression plan.
 
 The user reported the current local in-game checks passed on 2026-12-10, including power-hold input, opening modes, pending-selection replacement and native wheel/controller interaction, using a 0.2-second hold. The default was subsequently set to 0.33 seconds to match the native radial opening threshold. Exact game/build identifiers were not recorded. This supersedes the earlier local-check report from 2026-12-09. Multiplayer has not been explicitly confirmed and remains pending below. The new 0.1-second lower bound was added after this report; verify it separately if used.

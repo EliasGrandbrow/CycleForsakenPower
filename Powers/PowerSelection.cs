@@ -59,6 +59,12 @@ namespace ForsakenPowerWheel
 
             if (!_player || _player.IsDead())
             {
+                // [todo] Remove this diagnostic after identifying the respawn stall.
+                Debug.Log(
+                    "[ForsakenPowerWheel respawn diagnostics] Clearing "
+                        + _pendingSelections.Count
+                        + " pending power changes for a dead or destroyed player; effects retain native lifetimes."
+                );
                 // Death cancels selection deadlines without cutting off their effects.
                 _pendingSelections.Clear();
                 _player = null;

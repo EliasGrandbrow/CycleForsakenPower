@@ -51,6 +51,8 @@ SetGuardianPower changes the local selected power/hash/status-effect reference w
 
 ## Native radial UI
 
+Temporary RespawnDiagnosticsPatch observes failed ZNetScene.IsAreaReady calls while no local player exists. Every ten seconds it reports whether the zone is loaded and names up to eight valid network objects without scene instances. It does not change the readiness result or spawn logic; diagnostic exceptions disable reporting. This investigates the unresolved death-during-selection respawn stall. Remove the diagnostic after establishing the cause.
+
 The wheel reuses Hud.instance.m_radialMenu, RadialBase, IRadialConfig, the emote-element prefab, segment shader, cursor capture, input blocking and animations. Root OpenRadialConfig initializes native state/death cleanup; a scoped patch redirects our opening to RadialConfig. Native RadialBase.Awake deactivates its object, so Toggle activates it before Open. EnsureRadialData finds RadialDataInitializer's serialized _dataObject under Hud and initializes it even when the UI is inactive.
 
 Seven equal segments override the native 8/12 layout only for our config. The wheel rotates clockwise by half a sector, putting Moder at the bottom; mouse/controller directions are transformed accordingly. Native reparenting preserves world rotation, so elements reset local rotation after ConstructRadial and icons are kept upright. Hover/release/flick auto-confirm is disabled, hints are hidden temporarily, and native LastUsed is not replaced. Closing/disposal restores owned UI changes; other radial menus retain their controls and layout.
