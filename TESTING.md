@@ -1,5 +1,7 @@
 # Manual in-game checks
 
+On 2026-12-11, the user confirmed that death and teleportation close the power wheel through the native game behavior. This confirms wheel closure only; it does not confirm the respawn/loading fix for death during a pending power change. Exact game/mod build identifiers were not recorded for this report.
+
 Set Controls.OpenMode to Both for the F8 checks below. Use a disposable character and two test worlds, A and B. Close the console before pressing F8. Record the game/mod build and results when repeating this regression plan.
 
 The user reported the current local in-game checks passed on 2026-12-10, including power-hold input, opening modes, pending-selection replacement and native wheel/controller interaction, using a 0.2-second hold. The default was subsequently set to 0.33 seconds to match the native radial opening threshold. Exact game/build identifiers were not recorded. This supersedes the earlier local-check report from 2026-12-09. Multiplayer has not been explicitly confirmed and remains pending below. The new 0.1-second lower bound was added after this report; verify it separately if used.
