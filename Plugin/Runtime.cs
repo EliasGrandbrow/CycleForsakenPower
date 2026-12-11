@@ -1,22 +1,21 @@
 using System;
 using BepInEx.Logging;
-using UnityEngine;
 
 namespace ForsakenPowerWheel
 {
     internal sealed class Runtime : IDisposable
     {
-        private readonly InputHandler _inputHandler;
+        private readonly WheelInput _wheelInput;
         private readonly IconProvider _iconProvider;
+        private readonly PowerSelection _powerSelection;
 
-        internal Runtime(MonoBehaviour monoBehaviour, ModConfig modConfig, ManualLogSource manualLogSource)
+        internal Runtime(ModConfig modConfig, ManualLogSource manualLogSource)
         {
             _iconProvider = new IconProvider(modConfig, message => manualLogSource.LogError(message));
-            Controller = new Controller(monoBehaviour, _iconProvider, InputHandler.IsInputBlocked, message =>
-                manualLogSource.LogError(message)
-            );
-            _inputHandler = new InputHandler(modConfig, Controller);
-            PowerInput = new PowerInput(modConfig, Controller);
+            _powerSelection = new PowerSelection(message => manualLogSource.LogError(message), () => Controller.RefreshUnlockedPowers());
+            Controller = new Controller(_powerSelection, _iconProvider, message => manualLogSource.LogError(message));
+            _wheelInput = new WheelInput(modConfig, Controller);
+            PowerInput = new PowerInput(modConfig, Controller, _powerSelection);
         }
 
         internal Controller Controller { get; }
@@ -26,15 +25,29 @@ namespace ForsakenPowerWheel
         internal void Update()
         {
             PowerInput.ResetIfContextChanged();
+            _powerSelection.Update();
             Controller.Update();
-            _inputHandler.Update();
+            _wheelInput.Update();
         }
 
         public void Dispose()
         {
             PowerInput.Reset();
-            Controller.Dispose();
-            _iconProvider.Dispose();
+            try
+            {
+                _powerSelection.Cancel();
+            }
+            finally
+            {
+                try
+                {
+                    Controller.Dispose();
+                }
+                finally
+                {
+                    _iconProvider.Dispose();
+                }
+            }
         }
     }
 }

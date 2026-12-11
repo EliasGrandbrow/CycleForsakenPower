@@ -47,15 +47,16 @@ spawn TrophyDragonQueen 1
 2. Switching selects a power; it must not activate its combat buff or independently reset cooldown. Compare behavior with selection at the stones.
 3. Start a switch and die, teleport, sleep or leave the world before completion. It must not be applied after context loss. A later selection must work normally. An externally changed selected power must not be overwritten when the delay expires.
 
-## Replacing a pending selection
+## Overlapping selections and activation blocking
 
-Local checks passed as reported above; keep these steps for regression testing.
+// [todo] Verify the independent selection deadlines, logical wheel selection and activation guard in game after this change.
 
-1. Start a switch and reopen the wheel through either enabled opening method. Opening and cancelling must preserve the pending selection and its delay.
-2. Confirm the same pending power: its timer and effects must not restart.
-3. Select another unlocked power: the old effects must finish naturally without being cut off, and the new selection must start its own effects and full native delay. Only the latest choice may apply. Repeat several replacements quickly.
-4. Select the currently installed power: cancel the pending replacement without new effects; existing effects must finish naturally. Invalid or locked choices must preserve the pending selection.
-5. Leave the wheel open until selection completes: center artwork and the current-power highlight must update without reconstruction or another opening animation.
+1. Start A -> B and reopen the wheel through either opening method. B must already be highlighted and displayed in the center, while the HUD still shows A. Opening or cancelling must preserve the pending selection.
+2. Confirm B again: no new effects or delay. With no pending selection, confirming the installed power must likewise produce no effects or blocking.
+3. Quickly select B then C. Both effects must play; the HUD must change to B at B's deadline and to C at C's deadline. Keep the wheel open: it must continue showing C as selected through B's completion. Repeat with several rapid choices.
+4. Starting on A, select B then A before B completes. Both choices must play effects. The game must install B and then A at their respective deadlines. Reconfirming the logically selected A must not create another selection.
+5. With cooldown ready, attempt activation before the first deadline, between deadlines and during a return to A. No ability, animation or cooldown may start until all deadlines finish. A blocked tap must never activate later; a new tap after completion must work. Repeat in all opening modes, on keyboard and supported controller layouts. Press just before the final deadline and release just afterward: no activation. Holding during a pending selection must still open the wheel.
+6. Die, teleport, sleep, leave the world or externally change the installed power during overlapping selections. All pending selections and their tracked effects must be cancelled, blocking must clear and later choices must work. Invalid or locked choices must leave pending selections intact. Check logs for errors.
 
 ## Layout, artwork and native wheel
 
@@ -86,7 +87,7 @@ Local checks passed as reported above; keep these steps for regression testing.
 1. In default HoldPower mode, F8 must do nothing. Tap the native power input: activation starts on release exactly once. Hold beyond PowerHoldSeconds: the wheel opens without activating the ability and stays open after release. Confirm or cancel, then keep holding: no reopening or ability activation. Repeat with an empty wheel and during a pending selection.
 2. Rebind the keyboard power action and repeat. Test default controller D-pad down and both stick buttons in Alternative1 and Alternative2. Release either stick first, then repress it while the other remains held: no second gesture until both have been released. Subsequent JoyAltKeys or active-device changes alone must not cancel an accepted gesture.
 3. During a press, open inventory, map, console or pause, die, teleport, change world or replace the local player. No delayed activation may occur on returning. Change the controller layout mid-gesture: cancel the gesture. Test just below and above the hold threshold.
-4. In SeparateKey, WheelKey opens/closes the wheel; native power activation remains immediate and holding it never opens our wheel. In Both, both opening methods work. Direct external StartGuardianPower calls must remain immediate in every mode. Native menus and individual stick-button actions must remain functional.
+4. In SeparateKey, WheelKey opens/closes the wheel; native power activation remains immediate and holding it never opens our wheel. In Both, both opening methods work. Direct external StartGuardianPower calls must remain immediate in every mode, including while selections are pending; the activation guard applies only to normal game input. Native menus and individual stick-button actions must remain functional.
 5. Change mode through console reload; new presses must use the new mode. The console itself cancels pending input through the normal control guard. With a live config editor and no blocking UI, changing mode must not cancel a tracked hold: short release still activates and long hold still opens the wheel. Test HoldPower to SeparateKey and HoldPower to Both, then verify new presses follow the new mode.
 6. With a fresh config, confirm PowerHoldSeconds defaults to 0.33 and IconPack to Rendered. Set PowerHoldSeconds to 0.1 and 2 seconds and verify the thresholds in hold-enabled modes. In HoldPower, WheelKey is ignored; in SeparateKey, PowerHoldSeconds is ignored. Restart and confirm mode, key, threshold and artwork settings persist. Existing configs retain their saved values.
 

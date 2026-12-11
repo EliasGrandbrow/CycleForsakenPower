@@ -18,7 +18,7 @@ namespace ForsakenPowerWheel
             try
             {
                 var modConfig = new ModConfig(Config);
-                Runtime = new Runtime(this, modConfig, Logger);
+                Runtime = new Runtime(modConfig, Logger);
                 _harmony = new Harmony(PluginId);
                 _harmony.PatchAll(typeof(Plugin).Assembly);
                 _ = new Terminal.ConsoleCommand("forsakenpowerwheel", "reload - reload settings from disk", ReloadSettings);

@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,23 +6,26 @@ namespace ForsakenPowerWheel
 {
     internal sealed class PowerSelection
     {
-        private readonly MonoBehaviour _monoBehaviour;
         private readonly Action<string> _logError;
         private readonly Action _onApplied;
-        private readonly List<GameObject> _effects = [];
-        private Coroutine _coroutine;
+        private readonly List<PendingPowerSelection> _pendingSelections = [];
         private Player _player;
         private long _worldUid;
-        private string _pendingPowerId;
+        private string _selectedPowerId;
+        private string _installedPowerId;
 
-        internal PowerSelection(MonoBehaviour monoBehaviour, Action<string> logError, Action onApplied)
+        internal PowerSelection(Action<string> logError, Action onApplied)
         {
-            _monoBehaviour = monoBehaviour;
             _logError = logError;
             _onApplied = onApplied;
         }
 
-        private bool IsPending => _coroutine != null;
+        internal bool IsPending => _pendingSelections.Count > 0;
+
+        internal string GetSelectedPowerId(Player player)
+        {
+            return IsPending && player == _player ? _selectedPowerId : player.GetGuardianPowerName();
+        }
 
         internal bool Begin(Player player, PowerDefinition power)
         {
@@ -32,15 +34,8 @@ namespace ForsakenPowerWheel
                 return false;
             }
 
-            Update();
-            if (IsPending && _pendingPowerId == power.Id)
+            if (GetSelectedPowerId(player) == power.Id)
             {
-                return true;
-            }
-
-            if (player.GetGuardianPowerName() == power.Id)
-            {
-                Cancel(preserveEffects: true);
                 return true;
             }
 
@@ -51,83 +46,109 @@ namespace ForsakenPowerWheel
                 return false;
             }
 
-            Cancel(preserveEffects: true);
-            _player = player;
-            _pendingPowerId = power.Id;
-            _worldUid = ZNet.instance.GetWorldUID();
-            var previousPower = player.GetGuardianPowerName();
+            var pendingPowerSelection = new PendingPowerSelection
+            {
+                Power = power,
+                ApplyAt = Time.time + Mathf.Max(itemStand.m_powerActivationDelay, 0.01f),
+            };
             try
             {
-                _effects.AddRange(itemStand.m_activatePowerEffects.Create(player.transform.position, player.transform.rotation));
-                _effects.AddRange(
+                pendingPowerSelection.Effects.AddRange(
+                    itemStand.m_activatePowerEffects.Create(player.transform.position, player.transform.rotation)
+                );
+                pendingPowerSelection.Effects.AddRange(
                     itemStand.m_activatePowerEffectsPlayer.Create(player.transform.position, Quaternion.identity, player.transform)
                 );
-                _coroutine = _monoBehaviour.StartCoroutine(ApplyAfterDelay(power, previousPower, itemStand.m_powerActivationDelay));
-                return true;
             }
             catch (Exception exception)
             {
-                Cancel();
+                DestroyEffects(pendingPowerSelection);
                 _logError("Could not start power selection: " + exception);
                 return false;
             }
+
+            if (!IsPending)
+            {
+                _player = player;
+                _worldUid = ZNet.instance.GetWorldUID();
+                _installedPowerId = player.GetGuardianPowerName();
+            }
+            _selectedPowerId = power.Id;
+            _pendingSelections.Add(pendingPowerSelection);
+            return true;
         }
 
         internal void Update()
         {
-            if (IsPending && !HasOriginalContext())
+            if (!IsPending)
+            {
+                return;
+            }
+            if (!HasOriginalContext() || _player.GetGuardianPowerName() != _installedPowerId)
             {
                 Cancel();
-            }
-        }
-
-        internal void Cancel(bool preserveEffects = false)
-        {
-            if (_coroutine != null)
-            {
-                _monoBehaviour.StopCoroutine(_coroutine);
-                _coroutine = null;
+                return;
             }
 
-            if (!preserveEffects)
+            var completed = false;
+            for (var index = 0; index < _pendingSelections.Count; )
             {
-                foreach (var effect in _effects)
+                var pendingPowerSelection = _pendingSelections[index];
+                if (Time.time < pendingPowerSelection.ApplyAt)
                 {
-                    if (effect)
+                    index++;
+                    continue;
+                }
+                try
+                {
+                    if (PowerCatalog.IsUnlocked(_player, pendingPowerSelection.Power.Id))
                     {
-                        UnityEngine.Object.Destroy(effect);
+                        _player.SetGuardianPower(pendingPowerSelection.Power.Id);
+                        _installedPowerId = pendingPowerSelection.Power.Id;
+                        Game.instance.IncrementPlayerStat(PlayerStatType.SetGuardianPower);
                     }
                 }
+                catch (Exception exception)
+                {
+                    Cancel();
+                    _logError("Could not apply selected power: " + exception);
+                    return;
+                }
+                // Completed effects retain their native lifetimes.
+                _pendingSelections.RemoveAt(index);
+                completed = true;
             }
-
-            _effects.Clear();
-            _player = null;
-            _pendingPowerId = null;
+            if (!IsPending)
+            {
+                _player = null;
+                _selectedPowerId = null;
+            }
+            if (completed)
+            {
+                _onApplied();
+            }
         }
 
-        private IEnumerator ApplyAfterDelay(PowerDefinition power, string previousPower, float delaySeconds)
+        internal void Cancel()
         {
-            yield return new WaitForSeconds(Mathf.Max(delaySeconds, 0.01f));
-            try
+            foreach (var pendingPowerSelection in _pendingSelections)
             {
-                if (HasOriginalContext() && _player.GetGuardianPowerName() == previousPower && PowerCatalog.IsUnlocked(_player, power.Id))
+                DestroyEffects(pendingPowerSelection);
+            }
+            _pendingSelections.Clear();
+            _player = null;
+            _selectedPowerId = null;
+            _onApplied();
+        }
+
+        private static void DestroyEffects(PendingPowerSelection pendingPowerSelection)
+        {
+            foreach (var effect in pendingPowerSelection.Effects)
+            {
+                if (effect)
                 {
-                    _player.SetGuardianPower(power.Id);
-                    Game.instance.IncrementPlayerStat(PlayerStatType.SetGuardianPower);
-                    _onApplied();
+                    UnityEngine.Object.Destroy(effect);
                 }
-            }
-            catch (Exception exception)
-            {
-                _logError("Could not apply selected power: " + exception);
-            }
-            finally
-            {
-                // The game's effects own their normal lifetimes after a completed selection.
-                _effects.Clear();
-                _player = null;
-                _coroutine = null;
-                _pendingPowerId = null;
             }
         }
 

@@ -10,7 +10,6 @@ namespace ForsakenPowerWheel
         private readonly PowerSelection _powerSelection;
         private readonly IconProvider _iconProvider;
         private readonly RadialConfig _radialConfig;
-        private readonly Func<bool> _isInputBlocked;
         private readonly Action<string> _logError;
         private readonly Dictionary<RadialMenuElement, PowerDefinition> _powersByElement = [];
         private readonly Dictionary<PowerDefinition, EmoteElement> _elementsByPower = [];
@@ -24,12 +23,11 @@ namespace ForsakenPowerWheel
         private Orientation _orientation;
         private IconLayout _iconLayout;
 
-        internal Controller(MonoBehaviour monoBehaviour, IconProvider iconProvider, Func<bool> isInputBlocked, Action<string> logError)
+        internal Controller(PowerSelection powerSelection, IconProvider iconProvider, Action<string> logError)
         {
             _iconProvider = iconProvider;
-            _powerSelection = new PowerSelection(monoBehaviour, logError, RefreshUnlockedPowers);
+            _powerSelection = powerSelection;
             _radialConfig = new RadialConfig(this);
-            _isInputBlocked = isInputBlocked;
             _logError = logError;
         }
 
@@ -52,7 +50,6 @@ namespace ForsakenPowerWheel
 
         internal void Update()
         {
-            _powerSelection.Update();
             if (!IsDisplaying(_radialBase))
             {
                 RestoreHints();
@@ -82,7 +79,7 @@ namespace ForsakenPowerWheel
                 || !Hud.instance
                 || !Hud.instance.m_radialMenu
                 || Hud.InRadial()
-                || _isInputBlocked()
+                || InputContext.IsInputBlocked()
             )
             {
                 return;
@@ -167,7 +164,7 @@ namespace ForsakenPowerWheel
             _getConfirm = radial.GetConfirm;
             radial.GetClose = () =>
             {
-                if (Time.frameCount <= _openFrame || (!nativeClose() && !_isInputBlocked()))
+                if (Time.frameCount <= _openFrame || (!nativeClose() && !InputContext.IsInputBlocked()))
                 {
                     return false;
                 }
@@ -225,7 +222,7 @@ namespace ForsakenPowerWheel
             {
                 _powersByElement.Remove(emoteElement);
             }
-            emoteElement.Activated = unlocked && _player.GetGuardianPowerName() == powerDefinition.Id ? 1f : 0f;
+            emoteElement.Activated = unlocked && _powerSelection.GetSelectedPowerId(_player) == powerDefinition.Id ? 1f : 0f;
         }
 
         internal void AfterRadialUpdate(RadialBase radial)
@@ -260,36 +257,29 @@ namespace ForsakenPowerWheel
         {
             try
             {
-                _powerSelection.Cancel();
+                if (_radialBase && (IsDisplaying(_radialBase) || IsOpening))
+                {
+                    RadialAccess.Close.Invoke(_radialBase, [true]);
+                }
             }
             finally
             {
+                _powersByElement.Clear();
+                _elementsByPower.Clear();
                 try
                 {
-                    if (_radialBase && (IsDisplaying(_radialBase) || IsOpening))
-                    {
-                        RadialAccess.Close.Invoke(_radialBase, [true]);
-                    }
+                    RestoreHints();
                 }
                 finally
                 {
-                    _powersByElement.Clear();
-                    _elementsByPower.Clear();
                     try
                     {
-                        RestoreHints();
+                        RestoreOrientation();
                     }
                     finally
                     {
-                        try
-                        {
-                            RestoreOrientation();
-                        }
-                        finally
-                        {
-                            _radialBase = null;
-                            _player = null;
-                        }
+                        _radialBase = null;
+                        _player = null;
                     }
                 }
             }
@@ -417,7 +407,7 @@ namespace ForsakenPowerWheel
             var power =
                 radial.Selected && _powersByElement.TryGetValue(radial.Selected, out var hoveredPower)
                     ? hoveredPower
-                    : PowerCatalog.GetPower(_player.GetGuardianPowerName());
+                    : PowerCatalog.GetPower(_powerSelection.GetSelectedPowerId(_player));
             var image = RadialAccess.CenterIcon(RadialAccess.ElementInfo(radial));
             image.sprite = power == null ? null : _iconProvider.GetIcon(power);
             _iconLayout.Apply(image, _iconProvider.UseOriginalSize, _orientation.Scale, 1.5f);

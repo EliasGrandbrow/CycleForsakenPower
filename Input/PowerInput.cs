@@ -10,17 +10,20 @@ namespace ForsakenPowerWheel
             AccessTools.MethodDelegate<Func<Player, bool>>(AccessTools.Method(typeof(Player), "TakeInput"));
         private readonly ModConfig _modConfig;
         private readonly Controller _controller;
+        private readonly PowerSelection _powerSelection;
         private Player _player;
         private PowerInputSource _source;
         private InputLayout _inputLayout;
         private long _worldUid;
         private float _pressedAt;
         private bool _consumed;
+        private bool _activationBlocked;
 
-        internal PowerInput(ModConfig modConfig, Controller controller)
+        internal PowerInput(ModConfig modConfig, Controller controller, PowerSelection powerSelection)
         {
             _modConfig = modConfig;
             _controller = controller;
+            _powerSelection = powerSelection;
         }
 
         internal bool HandlePowerInput(Player player)
@@ -37,7 +40,7 @@ namespace ForsakenPowerWheel
 
             if (!_modConfig.UsesPowerHold)
             {
-                return player.StartGuardianPower();
+                return !_powerSelection.IsPending && player.StartGuardianPower();
             }
 
             Begin(player);
@@ -59,6 +62,7 @@ namespace ForsakenPowerWheel
             _inputLayout = ZInput.InputLayout;
             _worldUid = ZNet.instance.GetWorldUID();
             _pressedAt = Time.unscaledTime;
+            _activationBlocked = _powerSelection.IsPending;
             _consumed = false;
         }
 
@@ -69,6 +73,7 @@ namespace ForsakenPowerWheel
                 return;
             }
 
+            _activationBlocked |= _powerSelection.IsPending;
             var held = IsHeld();
             var released = IsFullyReleased();
             if (ShouldCancel(player))
@@ -87,7 +92,10 @@ namespace ForsakenPowerWheel
                 else if (!held)
                 {
                     _consumed = true;
-                    player.StartGuardianPower();
+                    if (!_activationBlocked)
+                    {
+                        player.StartGuardianPower();
+                    }
                 }
             }
 
@@ -119,7 +127,7 @@ namespace ForsakenPowerWheel
                 || ZNet.instance.GetWorldUID() != _worldUid
                 || !TakeInput(player)
                 || player.IsSleeping()
-                || InputHandler.IsInputBlocked()
+                || InputContext.IsInputBlocked()
                 || Hud.InRadial()
                 || Hud.IsPieceSelectionVisible()
                 || (_source != PowerInputSource.Keyboard && ZInput.InputLayout != _inputLayout);
