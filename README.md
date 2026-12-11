@@ -18,7 +18,7 @@ Choose a power with the mouse or controller and confirm to equip it. Tap the pow
 
 To claim a power, select it at its stone and wait for the selection to finish.
 
-Your selected power stays with you when you enter another world. Powers available in the wheel are remembered separately for each character in each world.
+Powers available in the wheel are remembered separately for each character in each world.
 
 Choose between two icon styles: the game's original trophy icons or rendered trophy models.
 
@@ -36,7 +36,7 @@ Choose an opening mode with `Controls.OpenMode`:
 - **`SeparateKey`:** open the wheel with `WheelKey` (F8 by default). Power activation keeps its original timing. Choose this if you prefer activation on press.
 - **`Both`:** hold the power input or open the wheel instantly with `WheelKey`. Short presses of the power input still activate on release.
 
-`WheelKey` applies to SeparateKey and Both; an empty value disables the shortcut. `PowerHoldSeconds` sets the hold duration for HoldPower and Both, from 0.1 to 2 seconds (default 0.33).
+`WheelKey` applies to SeparateKey and Both. `PowerHoldSeconds` sets the hold duration for HoldPower and Both, from 0.1 to 2 seconds (default 0.33).
 
 Set `IconPack` to `Rendered` (default) for trophy model images or `Original` for the game's standard trophy icons.
 
@@ -46,5 +46,3 @@ Client-side only: no installation needed on the server or other players' clients
 
 - **Manual installation.** Install BepInEx 5 for Valheim, create a `ForsakenPowerWheel` folder under `BepInEx/plugins`, and copy `ForsakenPowerWheel.dll` into it.
 - **Mod manager.** Follow your mod manager's installation instructions.
-
-See [the manual test plan](TESTING.md) for current regression checks.
