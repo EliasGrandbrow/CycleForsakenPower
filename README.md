@@ -16,8 +16,6 @@ By default, hold the game's power input for 0.33 seconds to open the wheel: **F*
 
 Choose a power with the mouse or controller and confirm to equip it. Tap the power input to activate your current ability.
 
-The wheel immediately shows your latest choice. Each power change takes effect after its selection effect, even if you choose another power before it finishes. Ability activation is blocked until all pending changes finish; press again afterward to activate. Confirming the same selected power does not restart the effect.
-
 To claim a power, select it at its stone and wait for the selection to finish.
 
 Your selected power stays with you when you enter another world. Powers available in the wheel are remembered separately for each character in each world.
