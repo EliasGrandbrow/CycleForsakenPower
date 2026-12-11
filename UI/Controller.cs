@@ -139,7 +139,7 @@ namespace ForsakenPowerWheel
         internal void Construct(RadialBase radial)
         {
             RestoreOrientation();
-            _orientation = new Orientation(radial, _iconProvider.UseOriginalSize ? 0.6f : 1f);
+            _orientation = new Orientation(radial, _iconProvider.UsesVanillaIcons ? 0.6f : 1f);
             _iconLayout = new IconLayout();
             _powersByElement.Clear();
             _elementsByPower.Clear();
@@ -215,7 +215,7 @@ namespace ForsakenPowerWheel
             );
             if (unlocked)
             {
-                _iconLayout.Apply(emoteElement.Icon, _iconProvider.UseOriginalSize, _orientation.Scale);
+                _iconLayout.Apply(emoteElement.Icon, _iconProvider.UsesVanillaIcons, _orientation.Scale);
                 _powersByElement[emoteElement] = powerDefinition;
             }
             else
@@ -414,7 +414,7 @@ namespace ForsakenPowerWheel
                     : PowerCatalog.GetPower(_powerSelection.GetSelectedPowerId(_player));
             var image = RadialAccess.CenterIcon(RadialAccess.ElementInfo(radial));
             image.sprite = power == null ? null : _iconProvider.GetIcon(power);
-            _iconLayout.Apply(image, _iconProvider.UseOriginalSize, _orientation.Scale, 1.5f);
+            _iconLayout.Apply(image, _iconProvider.UsesVanillaIcons, _orientation.Scale, 1.5f);
             image.gameObject.SetActive(image.sprite);
         }
     }

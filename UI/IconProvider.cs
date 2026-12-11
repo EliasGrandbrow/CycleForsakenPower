@@ -19,7 +19,7 @@ namespace ForsakenPowerWheel
 
         internal Sprite GetIcon(PowerDefinition powerDefinition)
         {
-            if (UseOriginalSize)
+            if (UsesVanillaIcons)
             {
                 return powerDefinition.TrophyIcon;
             }
@@ -61,7 +61,7 @@ namespace ForsakenPowerWheel
             }
         }
 
-        internal bool UseOriginalSize => _modConfig.IconPack.Value == IconPack.Original;
+        internal bool UsesVanillaIcons => _modConfig.IconPack.Value == IconPack.Original;
 
         public void Dispose()
         {
