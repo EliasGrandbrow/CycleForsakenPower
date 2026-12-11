@@ -60,6 +60,16 @@ spawn TrophyDragonQueen 1
 
 // [todo] Verify behavior after removing automatic cancellation on death, teleport, sleep, cutscene and player/world changes. Exercise independent application failures and disposal cleanup separately.
 
+## Closing with the power input
+
+// [todo] Verify in game; isolated input checks passed for keyboard, SeparateKey/hold-enabled modes and all three supported controller layouts.
+
+1. Hold the power input to open the wheel. Continue holding and then release: it must stay open. Press again briefly: it must close immediately. Keep the closing press held beyond the opening threshold, then release: no ability activation or reopening. A subsequent fresh tap must activate normally when no selection is pending.
+2. Open with WheelKey in SeparateKey and Both modes, release any power input held at opening, and close with the power input. The closing press must be consumed in both modes. Rebind the native keyboard power action and repeat: behavior must follow the binding rather than hardcoded F.
+3. Repeat with JoyGP in Default layout and the two-stick combination in Alternative1 and Alternative2. Releasing only one stick after opening and pressing it again must not close; release both before a fresh combination can close. After closing, partial release and another stick press must not activate or reopen. JoyAltKeys must suppress controller power closing.
+4. Check F8 (when enabled), Escape and the native radial/emote opening keys, including the user's G binding: previous closing behavior must remain. Open the game's own radial menu and press the power input: our new close behavior must not affect that menu.
+5. Close during overlapping power selections: pending selections and their effects must continue. Closing must not activate the ability. After all deadlines and release of the closing press, a fresh activation must work.
+
 ## Layout, artwork and native wheel
 
 1. Check all seven equal sectors, clockwise from upper right: Eikthyr, The Elder, Bonemass, Moder, Yagluth, The Queen, Fader. Moder is centered at the bottom. Icons stay upright; sectors share one center and must not become displaced after using T.

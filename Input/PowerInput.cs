@@ -18,6 +18,7 @@ namespace ForsakenPowerWheel
         private float _pressedAt;
         private bool _consumed;
         private bool _activationBlocked;
+        private bool _wheelCloseArmed;
 
         internal PowerInput(ModConfig modConfig, Controller controller, PowerSelection powerSelection)
         {
@@ -33,7 +34,7 @@ namespace ForsakenPowerWheel
                 return player.StartGuardianPower();
             }
 
-            if (_player)
+            if (_player || _controller.IsOpen)
             {
                 return false;
             }
@@ -68,6 +69,11 @@ namespace ForsakenPowerWheel
 
         internal void Update(Player player)
         {
+            if (TryCloseWheel(player))
+            {
+                return;
+            }
+
             if (!_player || player != _player)
             {
                 return;
@@ -118,6 +124,61 @@ namespace ForsakenPowerWheel
             {
                 Reset();
             }
+        }
+
+        private bool TryCloseWheel(Player player)
+        {
+            if (!_controller.IsOpen)
+            {
+                _wheelCloseArmed = false;
+                return false;
+            }
+
+            if (!_wheelCloseArmed)
+            {
+                _wheelCloseArmed = IsPowerInputReleased();
+                return false;
+            }
+
+            var gamepadPressed =
+                ZInput.IsGamepadActive()
+                && !ZInput.GetButton("JoyAltKeys")
+                && (
+                    ZInput.InputLayout switch
+                    {
+                        InputLayout.Default => ZInput.GetButtonDown("JoyGP"),
+                        InputLayout.Alternative1 or InputLayout.Alternative2 => ZInput.GetButton("JoyLStick")
+                            && ZInput.GetButton("JoyRStick"),
+                        InputLayout.Count => false,
+                        _ => false,
+                    }
+                );
+            if (!ZInput.GetButtonDown("GP") && !gamepadPressed)
+            {
+                return false;
+            }
+
+            Reset();
+            Begin(player);
+            _consumed = true;
+            _wheelCloseArmed = false;
+            _controller.Toggle();
+            return true;
+        }
+
+        private static bool IsPowerInputReleased()
+        {
+            return !ZInput.GetButton("GP")
+                && (
+                    ZInput.InputLayout switch
+                    {
+                        InputLayout.Default => !ZInput.GetButton("JoyGP"),
+                        InputLayout.Alternative1 or InputLayout.Alternative2 => !ZInput.GetButton("JoyLStick")
+                            && !ZInput.GetButton("JoyRStick"),
+                        InputLayout.Count => true,
+                        _ => true,
+                    }
+                );
         }
 
         private bool ShouldCancel(Player player)

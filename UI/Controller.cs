@@ -33,6 +33,8 @@ namespace ForsakenPowerWheel
 
         internal bool IsOpening { get; private set; }
 
+        internal bool IsOpen => Owns(_radialBase) && _radialBase.Active && !_closing;
+
         internal bool IsOpeningFor(RadialBase radial)
         {
             return IsOpening && radial == _radialBase;
