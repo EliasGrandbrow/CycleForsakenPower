@@ -7,17 +7,15 @@ namespace ForsakenPowerWheel
     internal sealed class PowerSelection
     {
         private readonly Action<string> _logError;
-        private readonly Action _onApplied;
+        private readonly Action _onApplicationFailed;
         private readonly List<PendingPowerSelection> _pendingSelections = [];
         private Player _player;
-        private long _worldUid;
         private string _selectedPowerId;
-        private string _installedPowerId;
 
-        internal PowerSelection(Action<string> logError, Action onApplied)
+        internal PowerSelection(Action<string> logError, Action onApplicationFailed)
         {
             _logError = logError;
-            _onApplied = onApplied;
+            _onApplicationFailed = onApplicationFailed;
         }
 
         internal bool IsPending => _pendingSelections.Count > 0;
@@ -48,8 +46,6 @@ namespace ForsakenPowerWheel
             if (!IsPending)
             {
                 _player = player;
-                _worldUid = ZNet.instance.GetWorldUID();
-                _installedPowerId = player.GetGuardianPowerName();
             }
             _selectedPowerId = power.Id;
             _pendingSelections.Add(pendingPowerSelection);
@@ -60,11 +56,6 @@ namespace ForsakenPowerWheel
         {
             if (!IsPending)
             {
-                return;
-            }
-            if (!HasOriginalContext() || _player.GetGuardianPowerName() != _installedPowerId)
-            {
-                Cancel();
                 return;
             }
 
@@ -81,13 +72,13 @@ namespace ForsakenPowerWheel
                     if (PowerCatalog.IsUnlocked(_player, pendingPowerSelection.Power.Id))
                     {
                         _player.SetGuardianPower(pendingPowerSelection.Power.Id);
-                        _installedPowerId = pendingPowerSelection.Power.Id;
                         Game.instance.IncrementPlayerStat(PlayerStatType.SetGuardianPower);
                     }
                 }
                 catch (Exception exception)
                 {
                     Cancel();
+                    _onApplicationFailed();
                     _logError("Could not apply selected power: " + exception);
                     return;
                 }
@@ -110,7 +101,6 @@ namespace ForsakenPowerWheel
             _pendingSelections.Clear();
             _player = null;
             _selectedPowerId = null;
-            _onApplied();
         }
 
         private PendingPowerSelection CreatePendingSelection(Player player, PowerDefinition power)
@@ -155,11 +145,6 @@ namespace ForsakenPowerWheel
                     UnityEngine.Object.Destroy(effect);
                 }
             }
-        }
-
-        private bool HasOriginalContext()
-        {
-            return _player == Player.m_localPlayer && CanSelect(_player) && ZNet.instance.GetWorldUID() == _worldUid;
         }
 
         private static bool CanSelect(Player player)
