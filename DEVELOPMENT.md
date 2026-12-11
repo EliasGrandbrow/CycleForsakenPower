@@ -29,7 +29,7 @@ Build paths default to the standard Windows Steam installation and Thunderstore 
 
 The local format.ps1 and analyze.ps1 delegate to ../scripts. Keep that folder next to the repository. Formatting uses the pinned CSharpier version in ../scripts/.config/dotnet-tools.json. Analysis uses the shared diagnostics and discovers root C# projects and projects in folders ending in Checks. Build scripts remain local to each repository.
 
-The repository-root manifest.json contains package metadata and dependencies. ./manifest.ps1 synchronizes its version from ForsakenPowerWheel.csproj; a successful ./build.ps1 also runs it. BepInEx and assembly versions use the same project version. This does not create or publish a release ZIP. The mod has not had its first release; keep the current 1.0.0 version during development.
+The repository-root manifest.json contains package metadata and dependencies. ./manifest.ps1 synchronizes its version from ForsakenPowerWheel.csproj; a successful ./build.ps1 also runs it. BepInEx and assembly versions use the same project version. This does not create or publish a release ZIP.
 
 Thunderstore artwork is icon.png (256x256 with transparency); its source is docs/images/power-wheel-thumbnail.png. Include the root icon in release packages.
 
