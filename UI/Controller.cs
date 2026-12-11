@@ -5,7 +5,7 @@ using Valheim.UI;
 
 namespace ForsakenPowerWheel
 {
-    internal sealed class Controller
+    internal sealed class Controller : IDisposable
     {
         private readonly PowerSelection _powerSelection;
         private readonly IconProvider _iconProvider;
@@ -253,7 +253,7 @@ namespace ForsakenPowerWheel
             }
         }
 
-        internal void Dispose()
+        public void Dispose()
         {
             var errors = new List<Exception>();
             TryCleanup(() =>
