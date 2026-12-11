@@ -68,7 +68,6 @@ namespace ForsakenPowerWheel
                 return;
             }
 
-            var completed = false;
             for (var index = 0; index < _pendingSelections.Count; )
             {
                 var pendingPowerSelection = _pendingSelections[index];
@@ -94,16 +93,11 @@ namespace ForsakenPowerWheel
                 }
                 // Completed effects retain their native lifetimes.
                 _pendingSelections.RemoveAt(index);
-                completed = true;
             }
             if (!IsPending)
             {
                 _player = null;
                 _selectedPowerId = null;
-            }
-            if (completed)
-            {
-                _onApplied();
             }
         }
 
